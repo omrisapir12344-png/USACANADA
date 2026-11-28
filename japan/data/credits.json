@@ -137,6 +137,24 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Colorful_illuminated_facades_of_buildings_at_night,_with_green,_blue_and_pink_lights,_Kabukicho,_Shinjuku,_Tokyo.jpg"
       }
+    ],
+    "tmg-observatory": [
+      {
+        "file": "assets/img/tmg-observatory/1.webp",
+        "title": "File:Tokyo Metropolitan Government Building taken from Shinjuku NS Building.jpg",
+        "author": "Eavesdropper6735",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Metropolitan_Government_Building_taken_from_Shinjuku_NS_Building.jpg"
+      },
+      {
+        "file": "assets/img/tmg-observatory/2.webp",
+        "title": "File:Projection show at the Tokyo Metropolitan Government Building.jpg",
+        "author": "Insightwm",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Projection_show_at_the_Tokyo_Metropolitan_Government_Building.jpg"
+      }
     ]
   }
 }
