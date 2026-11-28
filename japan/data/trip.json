@@ -1,0 +1,1637 @@
+{
+  "meta": {
+    "title": "יפן 2027",
+    "subtitle": "סנדאי, מעיינות ושלג ביאמגאטה, וטוקיו.",
+    "start": "2027-01-20",
+    "end": "2027-02-04",
+    "version": 1,
+    "updated": "2026-11-28",
+    "travelers": 2,
+    "note": "אין בקובץ מספרי הזמנה, פרטי דרכון, שמות נוסעים או אמצעי תשלום – בכוונה.",
+    "googleMyMapsEmbed": null,
+    "heroImage": "ginzan",
+    "icsName": "japan-2027",
+    "currencies": [
+      "JPY",
+      "USD",
+      "ILS"
+    ],
+    "brand": "יפן 2027",
+    "otherTrips": [
+      {
+        "label": "ארה״ב וקנדה 2027",
+        "sub": "הרוקיז, קרוז לאלסקה ולוס אנג׳לס · ספטמבר 2027",
+        "url": "../"
+      }
+    ]
+  },
+  "statuses": {
+    "booked": {
+      "label": "הוזמן",
+      "color": "#2e7d5b"
+    },
+    "planning": {
+      "label": "בתכנון",
+      "color": "#3b6fb6"
+    },
+    "option": {
+      "label": "אופציה",
+      "color": "#8a6d3b"
+    },
+    "toclose": {
+      "label": "לסגור",
+      "color": "#c2410c"
+    },
+    "done": {
+      "label": "בוצע",
+      "color": "#5b6470"
+    }
+  },
+  "regions": [
+    {
+      "id": "sendai",
+      "name": "סנדאי",
+      "nameEn": "Sendai, Miyagi",
+      "from": "2027-01-21",
+      "to": "2027-01-26",
+      "color": "#3f73b5",
+      "tz": "Asia/Tokyo",
+      "tzLabel": "שעון יפן",
+      "image": "matsushima",
+      "arrive": "נחיתה בנריטה ב־21.1 ב־13:25, Narita Express לטוקיו ושינקנסן לסנדאי. מגיעים בערב.",
+      "lodging": "Mitsui Garden Hotel Sendai, ליד התחנה. 5 לילות, הוזמן ושולם.",
+      "lodgingStatus": "booked",
+      "summary": "בסיס לטיולי יום ברכבת ובאוטובוס: מקדש בהרים, קניון ומפרץ איים, ועוד יום גיבוי.",
+      "clothing": {
+        "summary": "קר: בערך ‎−3° עד 5°, לפעמים שלג. שכבות, מעיל חם ונעליים עם אחיזה.",
+        "bring": [
+          "מעיל חם",
+          "כובע וכפפות",
+          "קרמפונים קלים",
+          "נעליים עמידות למים"
+        ]
+      },
+      "beforeYouGo": [
+        "Visit Japan Web לפני הטיסה",
+        "כרטיסי רכבת או JR EAST PASS",
+        "שליחת מזוודות לריוקאן (takkyubin) ב־25.1"
+      ],
+      "transfer": "קו Senzan ליאמגאטה ב־26.1"
+    },
+    {
+      "id": "yamagata",
+      "name": "קמינויאמה וימגאטה",
+      "nameEn": "Kaminoyama Onsen, Yamagata",
+      "from": "2027-01-26",
+      "to": "2027-01-29",
+      "color": "#7b5ea7",
+      "tz": "Asia/Tokyo",
+      "tzLabel": "שעון יפן",
+      "image": "ginzan",
+      "arrive": "רכבת בקו Senzan ליאמגאטה והחלפה לקמינויאמה אונסן.",
+      "lodging": "Kaminoyama Azumaya, ריוקאן עם מעיינות חמים. סוויטה עם אמבט פתוח, 3 לילות, הוזמן.",
+      "lodgingStatus": "booked",
+      "summary": "שני ימי שלג: גינזאן אונסן עם החשכה, ומפלצות השלג של זאו.",
+      "clothing": {
+        "summary": "קר ומושלג. בזאו בפסגה סביב ‎−10°. הכי חם שיש.",
+        "bring": [
+          "פוך",
+          "שכבה תרמית",
+          "כפפות עבות",
+          "נעלי שלג",
+          "משקפי שמש"
+        ]
+      },
+      "beforeYouGo": [
+        "אוטובוס רשמי לגינזאן (ערב)",
+        "שאטל לזאו (נפתח כחודש מראש)",
+        "תזונה טבעונית: להודיע לריוקאן",
+        "איסוף מהתחנה: לתאם 24 שעות מראש"
+      ],
+      "transfer": "שינקנסן ישיר לטוקיו ב־29.1"
+    },
+    {
+      "id": "tokyo",
+      "name": "טוקיו",
+      "nameEn": "Tokyo",
+      "from": "2027-01-29",
+      "to": "2027-02-04",
+      "color": "#d4a017",
+      "tz": "Asia/Tokyo",
+      "tzLabel": "שעון יפן",
+      "image": "shinjuku",
+      "arrive": "שינקנסן יאמגאטה מקמינויאמה אונסן ישר לטוקיו.",
+      "lodging": "Shinjuku Prince Hotel, ליד תחנת שינג׳וקו. 6 לילות, משלמים במלון.",
+      "lodgingStatus": "booked",
+      "summary": "את טוקיו אתם כבר מכירים. כאן רק המלון, הטיסה הביתה ומה שצריך לזכור.",
+      "clothing": {
+        "summary": "קר ויבש, בערך 2°–10°.",
+        "bring": [
+          "מעיל",
+          "נעליים נוחות להליכה"
+        ]
+      },
+      "beforeYouGo": [
+        "תשלום במלון בהגעה"
+      ],
+      "transfer": "LY92 מנריטה ב־4.2"
+    }
+  ],
+  "points": [
+    {
+      "id": "nrt",
+      "name": "נמל התעופה נריטה",
+      "nameEn": "Narita International Airport",
+      "region": "tokyo",
+      "kind": "transport",
+      "lat": 35.772,
+      "lng": 140.3929,
+      "sub": "טרמינל 1",
+      "days": [
+        "2027-01-21",
+        "2027-02-04"
+      ]
+    },
+    {
+      "id": "sendai-st",
+      "name": "תחנת סנדאי",
+      "nameEn": "Sendai Station",
+      "region": "sendai",
+      "kind": "transport",
+      "lat": 38.2601,
+      "lng": 140.8821,
+      "sub": "שינקנסן וקווי JR",
+      "days": [
+        "2027-01-21",
+        "2027-01-26"
+      ]
+    },
+    {
+      "id": "mitsui-sendai",
+      "name": "Mitsui Garden Hotel Sendai",
+      "nameEn": "Mitsui Garden Hotel Sendai, 2-4-6 Honcho, Aoba-ku",
+      "region": "sendai",
+      "kind": "lodging",
+      "lat": 38.2622,
+      "lng": 140.8777,
+      "approx": true,
+      "visit": "לינה",
+      "summary": "המלון בסנדאי, כמה דקות הליכה מהתחנה.",
+      "see": "5 לילות, בסיס לטיולי היום.",
+      "days": [
+        "2027-01-21"
+      ]
+    },
+    {
+      "id": "kaminoyama-st",
+      "name": "תחנת קמינויאמה אונסן",
+      "nameEn": "Kaminoyama-Onsen Station",
+      "region": "yamagata",
+      "kind": "transport",
+      "lat": 38.1562,
+      "lng": 140.2777,
+      "sub": "שינקנסן יאמגאטה",
+      "days": [
+        "2027-01-26",
+        "2027-01-29"
+      ]
+    },
+    {
+      "id": "azumaya",
+      "name": "Kaminoyama Azumaya",
+      "nameEn": "Kaminoyama Azumaya ryokan, Shinyu 1-23, Kaminoyama",
+      "region": "yamagata",
+      "kind": "lodging",
+      "lat": 38.1527,
+      "lng": 140.2716,
+      "approx": true,
+      "visit": "לינה",
+      "summary": "ריוקאן עם מעיינות חמים בעיירה קמינויאמה אונסן.",
+      "see": "3 לילות בסוויטה עם אמבט פתוח.",
+      "days": [
+        "2027-01-26"
+      ]
+    },
+    {
+      "id": "yamagata-st",
+      "name": "תחנת יאמגאטה",
+      "nameEn": "Yamagata Station",
+      "region": "yamagata",
+      "kind": "transport",
+      "lat": 38.2486,
+      "lng": 140.3279,
+      "sub": "אוטובוסים לזאו",
+      "days": []
+    },
+    {
+      "id": "oishida-st",
+      "name": "תחנת Ōishida",
+      "nameEn": "Oishida Station",
+      "region": "yamagata",
+      "kind": "transport",
+      "lat": 38.5935,
+      "lng": 140.3724,
+      "sub": "האוטובוס לגינזאן",
+      "days": []
+    },
+    {
+      "id": "shinjuku-prince",
+      "name": "Shinjuku Prince Hotel",
+      "nameEn": "Shinjuku Prince Hotel, Kabukicho, Shinjuku",
+      "region": "tokyo",
+      "kind": "lodging",
+      "lat": 35.6943,
+      "lng": 139.7003,
+      "visit": "לינה",
+      "summary": "המלון בטוקיו, כחמש דקות הליכה מתחנת שינג׳וקו.",
+      "see": "6 לילות.",
+      "days": [
+        "2027-01-29",
+        "2027-02-04"
+      ]
+    },
+    {
+      "id": "yamadera",
+      "name": "יאמאדרה (Risshaku-ji)",
+      "nameEn": "Yamadera Risshakuji temple",
+      "region": "sendai",
+      "kind": "trail",
+      "lat": 38.3125,
+      "lng": 140.4378,
+      "sub": "על קו Senzan, כ־50 דקות מסנדאי",
+      "visit": "3–4 שעות",
+      "see": "מקדש על צלע הר: 1,015 מדרגות ביער עד אולמות ותצפית על העמק המושלג",
+      "imageQuery": "Yamadera Risshakuji Godaido snow",
+      "imageMatch": [
+        "yamadera"
+      ],
+      "hike": true,
+      "guide": {
+        "verified": false,
+        "activities": [
+          {
+            "name": "העלייה למקדש",
+            "required": true,
+            "note": "כ־1,015 מדרגות אבן בין ארזים ופסלים. בחורף חלקלק: קרמפונים קלים ונעליים עם אחיזה."
+          },
+          {
+            "name": "תצפית Godaido",
+            "required": true,
+            "note": "מרפסת עץ מעל העמק. הנוף הכי מצולם של המקום."
+          },
+          {
+            "name": "Konponchudo",
+            "required": false,
+            "note": "האולם הראשי בתחתית, ליד הכניסה."
+          }
+        ],
+        "duration": {
+          "min": "2 שעות",
+          "recommended": "3–4 שעות כולל הדרך",
+          "trails": [
+            {
+              "name": "עד Okunoin ו־Godaido",
+              "length": "כ־1,015 מדרגות",
+              "gain": "בערך 200 מ׳ (הערכה)"
+            }
+          ]
+        },
+        "clothing": [
+          "מעיל חם ושכבות",
+          "נעלי הליכה עמידות למים עם אחיזה",
+          "קרמפונים קלים (חנויות ציוד או 100 ין לא תמיד מחזיקות, עדיף להביא)"
+        ],
+        "expect": {
+          "crowds": "בחורף שקט יחסית.",
+          "parking": "לא רלוונטי, מגיעים ברכבת. מהתחנה כ־5 דקות הליכה לכניסה.",
+          "toilets": "בבסיס ההר.",
+          "signal": "יש בדרך כלל.",
+          "safety": "מדרגות קפואות. אם קפוא מאוד, מוותרים ומעבירים ליום הגיבוי.",
+          "tips": "רכבת מוקדמת. בחורף השעות קצרות יותר."
+        },
+        "bestTime": "בוקר",
+        "important": [
+          "שעות החורף והמצב בשלג: לבדוק באתר התיירות של יאמגאטה לפני היציאה."
+        ],
+        "weatherAlt": "בשלג כבד או קרח: מעבירים ליום הגיבוי (25.1).",
+        "links": [
+          {
+            "label": "Yamadera (Yamagata tourism)",
+            "url": "https://yamagatakanko.com/yamadera"
+          }
+        ]
+      },
+      "days": [
+        "2027-01-22"
+      ]
+    },
+    {
+      "id": "rairaikyo",
+      "name": "קניון Rairaikyo, אקיו",
+      "nameEn": "Rairaikyo Gorge, Akiu Onsen",
+      "region": "sendai",
+      "kind": "trail",
+      "lat": 38.2258,
+      "lng": 140.7255,
+      "approx": true,
+      "sub": "אקיו אונסן, כ־40–50 דקות באוטובוס",
+      "visit": "1–2 שעות",
+      "see": "שביל לאורך נהר בין סלעים, בתוך עיירת המעיינות אקיו",
+      "imageQuery": "Rairaikyo Akiu",
+      "imageMatch": [
+        "rairaikyo"
+      ],
+      "hike": true,
+      "guide": {
+        "verified": false,
+        "activities": [
+          {
+            "name": "שביל הקניון",
+            "required": true,
+            "note": "הליכה קצרה לאורך הנהר והסלעים."
+          },
+          {
+            "name": "אונסן לרחצת יום",
+            "required": false,
+            "note": "כמה מלונות באקיו מציעים רחצה למבקרי יום. לבדוק שעות."
+          }
+        ],
+        "duration": {
+          "min": "שעה",
+          "recommended": "2 שעות עם אונסן"
+        },
+        "clothing": [
+          "שכבות חמות",
+          "נעליים עם אחיזה"
+        ],
+        "expect": {
+          "crowds": "שקט בחורף.",
+          "parking": "מגיעים באוטובוס מתחנת סנדאי עד Akiu Sato Center.",
+          "toilets": "בעיירה.",
+          "signal": "יש.",
+          "safety": "השביל יכול להיות קפוא.",
+          "tips": "לבדוק את לוח האוטובוסים חזרה לפני שיוצאים."
+        },
+        "bestTime": "צהריים",
+        "important": [
+          "לוח האוטובוסים לאקיו ולמפל משתנה בין חול לסוף שבוע."
+        ],
+        "weatherAlt": "בגשם: אונסן ופחות הליכה.",
+        "links": [
+          {
+            "label": "Rairaikyo (Tohoku tourism)",
+            "url": "https://www.tohokukanko.jp/en/attractions/detail_1767.html"
+          },
+          {
+            "label": "לוח אוטובוסים, Akiu Sato Center",
+            "url": "https://akiusato.jp/en/kannai/timetable_bus.pdf"
+          }
+        ]
+      },
+      "days": [
+        "2027-01-23"
+      ]
+    },
+    {
+      "id": "akiu-otaki",
+      "name": "מפל Akiu Otaki",
+      "nameEn": "Akiu Otaki waterfall",
+      "region": "sendai",
+      "kind": "viewpoint",
+      "lat": 38.281,
+      "lng": 140.611,
+      "approx": true,
+      "optional": true,
+      "sub": "אקיו",
+      "visit": "45–60 דק׳",
+      "see": "אחד המפלים הגדולים באזור. בחורף לפעמים חלקית קפוא",
+      "imageQuery": "Akiu Otaki waterfall",
+      "imageMatch": [
+        "akiu"
+      ],
+      "summary": "רק אם האוטובוס חזרה מסתדר. בסופי שבוע יש יותר אוטובוסים.",
+      "days": [
+        "2027-01-23"
+      ]
+    },
+    {
+      "id": "matsushima",
+      "name": "מפרץ מצושימה",
+      "nameEn": "Matsushima Bay",
+      "region": "sendai",
+      "kind": "viewpoint",
+      "lat": 38.3684,
+      "lng": 141.0628,
+      "sub": "JR Senseki עד Matsushima-Kaigan, כ־40 דקות",
+      "visit": "4–5 שעות",
+      "see": "מפרץ עם מאות איים קטנים מכוסי אורנים, אחד משלושת הנופים המפורסמים של יפן",
+      "imageQuery": "Matsushima bay islands",
+      "imageMatch": [
+        "matsushima"
+      ],
+      "guide": {
+        "verified": false,
+        "activities": [
+          {
+            "name": "שיט במפרץ",
+            "required": true,
+            "note": "כ־50 דקות בין האיים. ברוח חזקה עלול להתבטל."
+          },
+          {
+            "name": "מקדש Zuiganji",
+            "required": true,
+            "note": "מקדש זן היסטורי ליד הנמל."
+          },
+          {
+            "name": "Godaido והגשר ל־Fukuurajima",
+            "required": false,
+            "note": "הליכה קצרה לאולם על אי קטן, ואי עם גשר אדום ארוך."
+          },
+          {
+            "name": "צדפות",
+            "required": false,
+            "note": "בחורף עונת הצדפות באזור."
+          }
+        ],
+        "duration": {
+          "min": "3 שעות",
+          "recommended": "חצי יום עד יום"
+        },
+        "clothing": [
+          "מעיל חם, רוח מהים",
+          "כפפות וכובע לשיט"
+        ],
+        "expect": {
+          "crowds": "ביום ראשון עמוס יותר.",
+          "parking": "מגיעים ברכבת לתחנת Matsushima-Kaigan.",
+          "toilets": "ליד הנמל.",
+          "signal": "יש.",
+          "safety": "רוח חזקה בסיפון.",
+          "tips": "לבדוק את לוח השיט בחורף לפני שיוצאים."
+        },
+        "bestTime": "בוקר עד צהריים",
+        "important": [
+          "לוח השיט בחורף שונה מהקיץ."
+        ],
+        "weatherAlt": "ברוח חזקה: מוותרים על השיט, ונשארים במקדשים ובטיילת.",
+        "links": [
+          {
+            "label": "שיט וגישה (Matsushima)",
+            "url": "https://www.matsushima.or.jp/en/platform/"
+          },
+          {
+            "label": "לוח החורף",
+            "url": "https://www.matsushima.or.jp/en/timesheet/"
+          }
+        ]
+      },
+      "days": [
+        "2027-01-24"
+      ]
+    },
+    {
+      "id": "zuiganji",
+      "name": "מקדש Zuiganji",
+      "nameEn": "Zuiganji temple Matsushima",
+      "region": "sendai",
+      "kind": "attraction",
+      "lat": 38.3714,
+      "lng": 141.0603,
+      "sub": "מצושימה",
+      "visit": "45–60 דק׳",
+      "see": "מקדש זן היסטורי עם מערות חצובות בשביל הכניסה",
+      "imageQuery": "Zuiganji Matsushima",
+      "imageMatch": [
+        "zuiganji"
+      ],
+      "days": [
+        "2027-01-24"
+      ]
+    },
+    {
+      "id": "zuihoden",
+      "name": "Zuihoden",
+      "nameEn": "Zuihoden mausoleum Sendai",
+      "region": "sendai",
+      "kind": "attraction",
+      "lat": 38.2508,
+      "lng": 140.8807,
+      "sub": "סנדאי, אוטובוס Loople",
+      "visit": "1 שעה",
+      "see": "מאוזוליאום מעוטר של שושלת Date ביער ארזים",
+      "imageQuery": "Zuihoden Sendai",
+      "imageMatch": [
+        "zuihoden"
+      ],
+      "days": [
+        "2027-01-25"
+      ]
+    },
+    {
+      "id": "aoba-castle",
+      "name": "תצפית טירת Aoba",
+      "nameEn": "Aoba Castle ruins Sendai",
+      "region": "sendai",
+      "kind": "viewpoint",
+      "lat": 38.2527,
+      "lng": 140.8562,
+      "sub": "סנדאי, אוטובוס Loople",
+      "visit": "45 דק׳",
+      "see": "אתר הטירה על הגבעה, עם תצפית על העיר ופסל Date Masamune",
+      "imageQuery": "Sendai Castle Aoba Date Masamune statue",
+      "imageMatch": [
+        "sendai castle",
+        "date masamune",
+        "aoba"
+      ],
+      "days": [
+        "2027-01-25"
+      ]
+    },
+    {
+      "id": "chusonji",
+      "name": "Chuson-ji, הירייזומי",
+      "nameEn": "Chusonji Hiraizumi",
+      "region": "sendai",
+      "kind": "attraction",
+      "lat": 39.0016,
+      "lng": 141.1003,
+      "optional": true,
+      "sub": "שינקנסן לאיצ׳ינוסקי ואוטובוס",
+      "visit": "2–3 שעות",
+      "see": "מתחם מקדשים באתר מורשת עולמית, עם האולם המוזהב Konjikido",
+      "imageQuery": "Chusonji Konjikido Hiraizumi",
+      "imageMatch": [
+        "chusonji",
+        "chuson"
+      ],
+      "summary": "אופציה ליום הגיבוי, אם הכול הסתדר בימים אחרים.",
+      "days": [
+        "2027-01-25"
+      ]
+    },
+    {
+      "id": "geibikei",
+      "name": "נקיק Geibikei",
+      "nameEn": "Geibikei Gorge boat",
+      "region": "sendai",
+      "kind": "viewpoint",
+      "lat": 38.9905,
+      "lng": 141.2509,
+      "approx": true,
+      "optional": true,
+      "sub": "ליד איצ׳ינוסקי",
+      "visit": "1.5 שעות",
+      "see": "שיט בנקיק בין צוקים. בחורף סירות עם שולחנות מחוממים (kotatsu)",
+      "imageQuery": "Geibikei gorge boat",
+      "imageMatch": [
+        "geibikei"
+      ],
+      "summary": "אופציה עם הירייזומי ביום הגיבוי. לבדוק שהסירות המחוממות פועלות בסוף ינואר.",
+      "days": [
+        "2027-01-25"
+      ]
+    },
+    {
+      "id": "kaminoyama-castle",
+      "name": "טירת קמינויאמה",
+      "nameEn": "Kaminoyama Castle",
+      "region": "yamagata",
+      "kind": "attraction",
+      "lat": 38.1534,
+      "lng": 140.2758,
+      "sub": "קמינויאמה, הליכה",
+      "visit": "45–60 דק׳",
+      "see": "טירה משוחזרת עם מוזיאון קטן ותצפית על העיירה",
+      "imageQuery": "Kaminoyama Castle",
+      "imageMatch": [
+        "kaminoyama"
+      ],
+      "days": [
+        "2027-01-26"
+      ]
+    },
+    {
+      "id": "ginzan",
+      "name": "גינזאן אונסן",
+      "nameEn": "Ginzan Onsen",
+      "region": "yamagata",
+      "kind": "attraction",
+      "lat": 38.57,
+      "lng": 140.5296,
+      "sub": "Ōishida ואוטובוס רשמי",
+      "visit": "כ־3 שעות בכפר",
+      "see": "בתי עץ ישנים לאורך נהר בשלג, ופנסי גז שנדלקים עם החשכה",
+      "imageQuery": "Ginzan Onsen snow night",
+      "imageMatch": [
+        "ginzan"
+      ],
+      "guide": {
+        "verified": false,
+        "activities": [
+          {
+            "name": "הכפר עם החשכה",
+            "required": true,
+            "note": "הפנסים נדלקים אחרי השקיעה. זה הרגע שבשבילו באים."
+          },
+          {
+            "name": "גשרים ותצפית על הנהר",
+            "required": true,
+            "note": "הליכה קצרה לאורך הנהר."
+          },
+          {
+            "name": "מפל Shirogane",
+            "required": false,
+            "note": "כמה דקות הליכה מקצה הכפר, אם השביל פתוח."
+          }
+        ],
+        "duration": {
+          "min": "שעתיים",
+          "recommended": "כ־3 שעות (16:10–19:00 לפי התוכנית)"
+        },
+        "clothing": [
+          "מעיל חם מאוד ושכבות",
+          "נעליים עמידות למים עם אחיזה",
+          "כפפות וכובע"
+        ],
+        "expect": {
+          "crowds": "עמוס מאוד בחורף. לכן יש הגבלות למבקרי יום.",
+          "parking": "אין כניסה ברכב פרטי בחורף. מגיעים ברכבת ל־Ōishida ובאוטובוס הרשמי.",
+          "toilets": "בכפר.",
+          "signal": "יש בדרך כלל.",
+          "safety": "שלג וקרח בשבילים.",
+          "tips": "להזמין מראש את האוטובוס הרשמי. בערב יש מכסה."
+        },
+        "bestTime": "שעת החשכה",
+        "important": [
+          "בחורף מבקרי יום מוגבלים בערב (17:00–20:00) ונדרש כרטיס מראש. כללי 2026–27 לבדוק באתר הרשמי.",
+          "לפי התוכנית: רכבת מקמינויאמה 14:33, Ōishida 15:15, אוטובוס 16:10, חזרה מהכפר 19:00, רכבת 20:12, קמינויאמה 20:52. לאמת בלוח של ינואר 2027."
+        ],
+        "weatherAlt": "בסופת שלג חזקה האוטובוסים יכולים להתעכב. לבדוק בבוקר.",
+        "links": [
+          {
+            "label": "האוטובוס הרשמי (Ginzan Onsen)",
+            "url": "https://www.ginzanonsen.jp/blog/archives/281"
+          },
+          {
+            "label": "רכבת הלוך (JR East)",
+            "url": "https://timetables.jreast.co.jp/en/2612/train/030/030141.html"
+          },
+          {
+            "label": "רכבת חזור (JR East)",
+            "url": "https://timetables.jreast.co.jp/en/2612/train/030/030161.html"
+          }
+        ]
+      },
+      "days": [
+        "2027-01-27"
+      ]
+    },
+    {
+      "id": "zao-juhyo",
+      "name": "מפלצות השלג של זאו (Juhyo)",
+      "nameEn": "Zao snow monsters juhyo",
+      "region": "yamagata",
+      "kind": "viewpoint",
+      "lat": 38.1366,
+      "lng": 140.4417,
+      "sub": "שאטל מהתחנה ושני רכבלים",
+      "visit": "יום",
+      "see": "עצים שהשלג והקרח מכסים בצורות ענקיות בראש ההר",
+      "imageQuery": "Zao juhyo snow monsters",
+      "imageMatch": [
+        "zao"
+      ],
+      "guide": {
+        "verified": false,
+        "activities": [
+          {
+            "name": "עלייה ברכבלים לפסגה",
+            "required": true,
+            "note": "שני רכבלים עד אזור המפלצות. לא צריך סקי."
+          },
+          {
+            "name": "כפר Zao Onsen",
+            "required": false,
+            "note": "מעיינות חמים בכפר בדרך חזרה."
+          }
+        ],
+        "duration": {
+          "min": "3 שעות",
+          "recommended": "יום (שאטל 09:05–16:20)"
+        },
+        "clothing": [
+          "הכי חם שיש: שכבה תרמית, פוך, כובע, כפפות",
+          "נעלי שלג עמידות למים",
+          "משקפי שמש"
+        ],
+        "expect": {
+          "crowds": "ביום חול פחות עמוס.",
+          "parking": "שאטל ישיר מהתחנה, לפי התוכנית 09:05→09:45, וחזור 15:40→16:20.",
+          "toilets": "בתחנות הרכבל.",
+          "signal": "חלקית.",
+          "safety": "בפסגה קר מאוד, סביב ‎−10° ויותר ברוח. ברוח חזקה הרכבל נסגר.",
+          "tips": "בבוקר לבדוק מצלמות ומצב הרכבלים."
+        },
+        "bestTime": "בוקר עד צהריים",
+        "important": [
+          "הזמנת השאטל נפתחת כחודש מראש.",
+          "לפי המחירים שפורסמו: שאטל ורכבל לפסגה כ־¥16,800 לזוג. לאמת.",
+          "תאורת הלילה לא פועלת ב־27–28.1 (לפי הרשימה שפורסמה)."
+        ],
+        "weatherAlt": "ברוח חזקה או בלי ראות: מוותרים על הפסגה, ונשארים בכפר Zao Onsen עם אונסן.",
+        "links": [
+          {
+            "label": "שאטל (Japan Bus Online)",
+            "url": "https://japanbusonline.com/en/CourseDetail/index/10600060001"
+          },
+          {
+            "label": "מחירי הרכבל",
+            "url": "https://zaoropeway.co.jp/winter/en/ticket_en.php"
+          },
+          {
+            "label": "מצלמות ומצב רכבלים",
+            "url": "https://zaomountainresort.com/live-camera/"
+          }
+        ]
+      },
+      "days": [
+        "2027-01-28"
+      ]
+    },
+    {
+      "id": "shinjuku",
+      "name": "שינג׳וקו",
+      "nameEn": "Shinjuku Tokyo",
+      "region": "tokyo",
+      "kind": "city",
+      "lat": 35.6938,
+      "lng": 139.7034,
+      "sub": "טוקיו",
+      "visit": "",
+      "see": "הבסיס בטוקיו. את התוכנית בטוקיו אתם כבר מכירים.",
+      "imageQuery": "Shinjuku night",
+      "imageMatch": [
+        "shinjuku"
+      ],
+      "days": [
+        "2027-01-30",
+        "2027-01-31",
+        "2027-02-01",
+        "2027-02-02",
+        "2027-02-03"
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-01-20",
+      "type": "transit",
+      "region": null,
+      "title": "טיסה ליפן",
+      "points": [],
+      "lodging": "plane-out",
+      "summary": "LY91 ממריאה ב־19:00 מטרמינל 3 לנריטה. טיסת לילה, כ־11.5 שעות."
+    },
+    {
+      "date": "2027-01-21",
+      "type": "transit",
+      "region": "sendai",
+      "title": "נחיתה ונסיעה לסנדאי",
+      "points": [
+        "nrt",
+        "sendai-st",
+        "mitsui-sendai"
+      ],
+      "lodging": "sendai",
+      "summary": "נחיתה בנריטה ב־13:25. Narita Express לטוקיו (כשעה), ומשם שינקנסן Tohoku לסנדאי (כשעה וחצי). מגיעים בערב, רק להגיע ולהתאושש.",
+      "notes": "בערב: לשון בקר צלויה (gyutan), המאכל של סנדאי. לבדוק אפשרות טבעונית מראש.",
+      "estTime": "יום מעבר"
+    },
+    {
+      "date": "2027-01-22",
+      "type": "explore",
+      "region": "sendai",
+      "title": "יאמאדרה, המקדש בהרים",
+      "points": [
+        "yamadera"
+      ],
+      "lodging": "sendai",
+      "summary": "רכבת ישירה בקו Senzan, כ־50 דקות. עולים ביער כ־1,015 מדרגות למקדש ולתצפית על העמק. חצי יום, כשעה וחצי למסלול עצמו.",
+      "weatherAlt": "אם המדרגות קפואות, מחליפים עם יום הגיבוי (25.1).",
+      "estTime": "חצי יום"
+    },
+    {
+      "date": "2027-01-23",
+      "type": "explore",
+      "region": "sendai",
+      "title": "אקיו: קניון Rairaikyo ואונסן",
+      "points": [
+        "rairaikyo",
+        "akiu-otaki"
+      ],
+      "lodging": "sendai",
+      "summary": "אוטובוס מתחנת סנדאי, כ־40–50 דקות עד Akiu Sato Center. הולכים לאורך הקניון ומשלבים אונסן. את המפל רק אם השביל והאוטובוס חזרה מסתדרים. בשבת יש אוטובוסים למפל.",
+      "estTime": "יום (הערכה)"
+    },
+    {
+      "date": "2027-01-24",
+      "type": "explore",
+      "region": "sendai",
+      "title": "מפרץ מצושימה",
+      "points": [
+        "matsushima",
+        "zuiganji"
+      ],
+      "lodging": "sendai",
+      "summary": "כ־40 דקות ברכבת ל־Matsushima-Kaigan. שיט של 50 דקות בין האיים, מקדש Zuiganji והליכה קצרה במפרץ. לא יום חוף.",
+      "weatherAlt": "ברוח חזקה לא בונים על השיט. נשארים במקדשים ובטיילת.",
+      "estTime": "חצי יום עד יום"
+    },
+    {
+      "date": "2027-01-25",
+      "type": "free",
+      "region": "sendai",
+      "title": "יום גיבוי",
+      "points": [
+        "zuihoden",
+        "aoba-castle",
+        "chusonji",
+        "geibikei"
+      ],
+      "lodging": "sendai",
+      "summary": "אם מזג האוויר שיבש משהו, מעבירים לכאן את יאמאדרה או מצושימה. אם הכול הסתדר: בוקר רגוע בסנדאי (Zuihoden ותצפית מטירת Aoba באוטובוס Loople), או יום טבע בהירייזומי ונקיק Geibikei עם סירה מחוממת.",
+      "notes": "היום לשלוח את המזוודות מהמלון לריוקאן (takkyubin), כדי לנסוע מחר עם תיק קטן."
+    },
+    {
+      "date": "2027-01-26",
+      "type": "transit",
+      "region": "yamagata",
+      "title": "מעבר לקמינויאמה אונסן",
+      "points": [
+        "sendai-st",
+        "kaminoyama-st",
+        "azumaya",
+        "kaminoyama-castle"
+      ],
+      "lodging": "yamagata",
+      "summary": "רכבת בקו Senzan ליאמגאטה והחלפה לקמינויאמה אונסן. אחרי הצ׳ק־אין (15:00–19:00): אונסן והליכה בעיירה.",
+      "notes": "אם יאמאדרה בוטלה בגלל מזג האוויר, היא בדרך, אבל רק אם המזוודות נשלחו מראש."
+    },
+    {
+      "date": "2027-01-27",
+      "type": "explore",
+      "region": "yamagata",
+      "title": "גינזאן אונסן עם החשכה",
+      "points": [
+        "ginzan"
+      ],
+      "lodging": "yamagata",
+      "summary": "רכבת מקמינויאמה 14:33, Ōishida 15:15, אוטובוס רשמי 16:10. בכפר עד 19:00, רכבת חזור 20:12, קמינויאמה 20:52. האוטובוס כ־¥5,500 לאדם הלוך־חזור.",
+      "notes": "חוזרים אחרי שעת ארוחת הערב בריוקאן. לבדוק אם ארוחת ערב כלולה, ולתאם עם הריוקאן מראש. לדאוג לארוחה טבעונית.",
+      "estTime": "אחר הצהריים וערב"
+    },
+    {
+      "date": "2027-01-28",
+      "type": "explore",
+      "region": "yamagata",
+      "title": "מפלצות השלג של זאו",
+      "points": [
+        "zao-juhyo"
+      ],
+      "lodging": "yamagata",
+      "summary": "שאטל ישיר מהתחנה 09:05→09:45. שני רכבלים לעצים המכוסים שלג וקרח. לא צריך סקי. חזור 15:40→16:20.",
+      "weatherAlt": "בבוקר לבדוק רוח וראות. ברוח חזקה הרכבל נסגר, ונשארים בכפר Zao Onsen.",
+      "estTime": "יום"
+    },
+    {
+      "date": "2027-01-29",
+      "type": "transit",
+      "region": "tokyo",
+      "title": "לטוקיו",
+      "points": [
+        "kaminoyama-st",
+        "shinjuku-prince"
+      ],
+      "lodging": "tokyo",
+      "summary": "צ׳ק־אאוט עד 10:00. שינקנסן יאמגאטה ישר לטוקיו, כ־2.5–3 שעות. צ׳ק־אין ב־Shinjuku Prince מ־13:00.",
+      "notes": "אם הרכבת מאוחרת, אפשר בבוקר את טירת קמינויאמה."
+    },
+    {
+      "date": "2027-01-30",
+      "type": "free",
+      "region": "tokyo",
+      "title": "טוקיו",
+      "points": [
+        "shinjuku"
+      ],
+      "lodging": "tokyo",
+      "summary": "יום בטוקיו לפי התוכנית שלכם."
+    },
+    {
+      "date": "2027-01-31",
+      "type": "free",
+      "region": "tokyo",
+      "title": "טוקיו",
+      "points": [
+        "shinjuku"
+      ],
+      "lodging": "tokyo",
+      "summary": "יום בטוקיו לפי התוכנית שלכם."
+    },
+    {
+      "date": "2027-02-01",
+      "type": "free",
+      "region": "tokyo",
+      "title": "טוקיו",
+      "points": [
+        "shinjuku"
+      ],
+      "lodging": "tokyo",
+      "summary": "יום בטוקיו לפי התוכנית שלכם."
+    },
+    {
+      "date": "2027-02-02",
+      "type": "free",
+      "region": "tokyo",
+      "title": "טוקיו",
+      "points": [
+        "shinjuku"
+      ],
+      "lodging": "tokyo",
+      "summary": "יום בטוקיו לפי התוכנית שלכם."
+    },
+    {
+      "date": "2027-02-03",
+      "type": "free",
+      "region": "tokyo",
+      "title": "טוקיו",
+      "points": [
+        "shinjuku"
+      ],
+      "lodging": "tokyo",
+      "summary": "יום בטוקיו לפי התוכנית שלכם."
+    },
+    {
+      "date": "2027-02-04",
+      "type": "transit",
+      "region": "tokyo",
+      "title": "LY92 הביתה",
+      "points": [
+        "shinjuku-prince",
+        "nrt"
+      ],
+      "lodging": null,
+      "summary": "צ׳ק־אאוט עד 11:00. LY92 ממריאה מנריטה, טרמינל 1, ב־15:45 ונוחתת בתל אביב ב־22:05.",
+      "notes": "מטוקיו לנריטה בערך שעה ב־Narita Express. להגיע לשדה כ־3 שעות לפני."
+    }
+  ],
+  "flights": [
+    {
+      "id": "ly91",
+      "date": "2027-01-20",
+      "flight": "LY91",
+      "carrier": "אל על",
+      "from": "TLV",
+      "fromTerminal": "3",
+      "fromTz": "Asia/Jerusalem",
+      "to": "NRT",
+      "toTerminal": "1",
+      "toTz": "Asia/Tokyo",
+      "dep": "19:00",
+      "arr": "13:25",
+      "arrDate": "2027-01-21",
+      "status": "booked",
+      "notes": "פרימיום. 2 מזוודות לנוסע."
+    },
+    {
+      "id": "ly92",
+      "date": "2027-02-04",
+      "flight": "LY92",
+      "carrier": "אל על",
+      "from": "NRT",
+      "fromTerminal": "1",
+      "fromTz": "Asia/Tokyo",
+      "to": "TLV",
+      "toTerminal": "3",
+      "toTz": "Asia/Jerusalem",
+      "dep": "15:45",
+      "arr": "22:05",
+      "arrDate": "2027-02-04",
+      "status": "booked",
+      "notes": "פרימיום."
+    }
+  ],
+  "hotels": [
+    {
+      "id": "plane-out",
+      "city": "בטיסה",
+      "name": "LY91",
+      "checkIn": "2027-01-20",
+      "checkOut": "2027-01-21",
+      "status": "booked"
+    },
+    {
+      "id": "sendai",
+      "city": "סנדאי",
+      "name": "Mitsui Garden Hotel Sendai",
+      "point": "mitsui-sendai",
+      "checkIn": "2027-01-21",
+      "checkOut": "2027-01-26",
+      "room": "חדר סטנדרט, מיטת קינג, לינה בלבד",
+      "price": {
+        "amount": 1299.99,
+        "currency": "ILS"
+      },
+      "cancelBy": "דמי ביטול מלאים (לפי ההזמנה ב־Flyall)",
+      "payment": "שולם: 104.82$ בכרטיס ו־974 נקודות Flyall.",
+      "notes": "2-4-6 Honcho, Aoba-ku. כמה דקות הליכה מתחנת סנדאי.",
+      "status": "booked"
+    },
+    {
+      "id": "yamagata",
+      "city": "קמינויאמה אונסן",
+      "name": "Kaminoyama Azumaya",
+      "point": "azumaya",
+      "checkIn": "2027-01-26",
+      "checkOut": "2027-01-29",
+      "room": "Jr. Suite עם אמבט פתוח, כניסה לספא",
+      "checkTimes": "צ׳ק־אין 15:00–19:00 · צ׳ק־אאוט עד 10:00",
+      "price": {
+        "amount": 787.25,
+        "currency": "USD"
+      },
+      "cancelBy": "ביטול חינם עד 25.1.2027 23:59. אחר כך: 100%",
+      "payment": "שולם 775.95$ דרך Expedia. 11.30$ (מס עירוני) משלמים במקום.",
+      "notes": "Shinyu 1-23, Kaminoyama. איסוף מהתחנה בתיאום 24 שעות מראש. בלי צ׳ק־אין עד 19:00 אין ארוחת ערב, אם כלולה.",
+      "status": "booked"
+    },
+    {
+      "id": "tokyo",
+      "city": "טוקיו",
+      "name": "Shinjuku Prince Hotel",
+      "point": "shinjuku-prince",
+      "checkIn": "2027-01-29",
+      "checkOut": "2027-02-04",
+      "room": "חדר זוגי סטנדרט, לינה בלבד",
+      "checkTimes": "צ׳ק־אין מ־13:00 · צ׳ק־אאוט עד 11:00",
+      "price": {
+        "amount": 135840,
+        "currency": "JPY"
+      },
+      "cancelBy": "ביטול חינם עד 6 ימים לפני ההגעה (23.1.2027)",
+      "payment": "משלמים במלון בהגעה. אי אפשר לשלם מראש.",
+      "notes": "כחמש דקות הליכה מתחנת שינג׳וקו.",
+      "status": "booked"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-zao-shuttle",
+      "title": "להזמין את השאטל לזאו (28.1)",
+      "category": "הזמנות",
+      "due": "2026-12-28",
+      "status": "toclose",
+      "priority": true,
+      "notes": "ההזמנה נפתחת כחודש מראש. שאטל 09:05 מהתחנה, חזור 15:40.",
+      "url": "https://japanbusonline.com/en/CourseDetail/index/10600060001"
+    },
+    {
+      "id": "t-ginzan-bus",
+      "title": "להזמין את האוטובוס הרשמי לגינזאן בערב (27.1)",
+      "category": "הזמנות",
+      "status": "toclose",
+      "priority": true,
+      "notes": "כ־¥5,500 לאדם הלוך־חזור. בערב יש מכסה. לבדוק מתי נפתחת ההזמנה.",
+      "url": "https://www.ginzanonsen.jp/blog/archives/281"
+    },
+    {
+      "id": "t-ryokan",
+      "title": "לכתוב לריוקאן: תזונה טבעונית, ארוחת ערב ב־27.1 ואיסוף מהתחנה",
+      "category": "מלונות",
+      "due": "2026-12-31",
+      "status": "toclose",
+      "notes": "ביפן כמעט כל רוטב ומרק מבוסס על ציר דגים (דאשי), אז צריך להודיע מראש. ב־27.1 חוזרים מגינזאן ב־20:52. איסוף מהתחנה בתיאום 24 שעות מראש."
+    },
+    {
+      "id": "t-jrpass",
+      "title": "להחליט: JR EAST PASS או כרטיסים בנפרד",
+      "category": "תחבורה",
+      "status": "planning",
+      "notes": "הכרטיס ¥35,000 לאדם ל־5 ימים. בתוכנית הזאת הנסיעות בערך באותו סכום, אז כנראה לא משתלם. לבדוק אם הימים צריכים להיות רצופים.",
+      "url": "https://www.jreast.co.jp/en/multi/pass/eastpass.html"
+    },
+    {
+      "id": "t-vjw",
+      "title": "להירשם ל־Visit Japan Web (הגירה ומכס)",
+      "category": "מסמכים",
+      "due": "2027-01-15",
+      "status": "toclose",
+      "notes": "קוד QR לביקורת הגבולות והמכס בנריטה.",
+      "url": "https://www.vjw.digital.go.jp/"
+    },
+    {
+      "id": "t-takkyubin",
+      "title": "לשלוח את המזוודות מסנדאי לריוקאן (25.1)",
+      "category": "תחבורה",
+      "status": "planning",
+      "notes": "שואלים בקבלה במלון בסנדאי (takkyubin). ככה ב־26.1 נוסעים עם תיק קטן."
+    },
+    {
+      "id": "t-crampons",
+      "title": "לקנות קרמפונים קלים לנעליים",
+      "category": "ציוד",
+      "status": "planning",
+      "notes": "ליאמאדרה ולזאו."
+    },
+    {
+      "id": "t-geibikei",
+      "title": "אם רוצים את Geibikei ביום הגיבוי: לבדוק שהסירות המחוממות פועלות",
+      "category": "הזמנות",
+      "status": "planning",
+      "notes": "מקורות סותרים: עד סוף ינואר או עד סוף פברואר."
+    },
+    {
+      "id": "t-suica",
+      "title": "כרטיס Suica בטלפון לתחבורה ולחנויות",
+      "category": "תחבורה",
+      "status": "planning",
+      "notes": "בטוקיו ובסנדאי. בכפרים לפעמים רק מזומן."
+    },
+    {
+      "id": "t-offline-maps",
+      "title": "מפות אופליין ב־Google Maps לסנדאי, יאמגאטה וטוקיו",
+      "category": "הכנות",
+      "status": "toclose"
+    }
+  ],
+  "entry": {
+    "checkedOn": "2026-11-28",
+    "disclaimer": "זו לא חוות דעת משפטית. לבדוק שוב במקור הרשמי לפני הטיסה.",
+    "items": [
+      {
+        "id": "e-passport",
+        "title": "דרכון בתוקף",
+        "status": "toclose",
+        "order": 1,
+        "what": "לבדוק את תוקף שני הדרכונים לכל תקופת השהייה.",
+        "facts": [
+          {
+            "text": "דרישות הכניסה ליפן באתר משרד החוץ היפני.",
+            "source": "https://www.mofa.go.jp/j_info/visit/visa/"
+          }
+        ],
+        "deadline": "עכשיו"
+      },
+      {
+        "id": "e-visa",
+        "title": "פטור מוויזה לתיירות",
+        "status": "toclose",
+        "order": 2,
+        "what": "לבעלי דרכון ישראלי יש פטור מוויזה לביקור תיירותי קצר. לוודא ברשימה העדכנית של משרד החוץ היפני.",
+        "facts": [
+          {
+            "text": "רשימת המדינות הפטורות מוויזה.",
+            "source": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"
+          }
+        ],
+        "deadline": "חודש לפני הטיסה"
+      },
+      {
+        "id": "e-vjw",
+        "title": "Visit Japan Web",
+        "status": "toclose",
+        "order": 3,
+        "what": "רישום מקוון לביקורת הגבולות והמכס, מקבלים קוד QR.",
+        "facts": [
+          {
+            "text": "האתר הרשמי.",
+            "source": "https://www.vjw.digital.go.jp/"
+          }
+        ],
+        "deadline": "שבוע לפני הטיסה"
+      },
+      {
+        "id": "e-insurance",
+        "title": "ביטוח נסיעות",
+        "status": "toclose",
+        "order": 4,
+        "what": "ביטוח רפואי לחו״ל, כולל פעילות בשלג.",
+        "deadline": "לפני הטיסה"
+      },
+      {
+        "id": "e-warnings",
+        "title": "אזהרות מסע (המל״ל)",
+        "status": "planning",
+        "order": 5,
+        "what": "לבדוק שוב לפני הטיסה.",
+        "deadline": "שבוע לפני הטיסה"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "date": "2026-12-28",
+      "label": "נפתחת הזמנת השאטל לזאו (בערך)",
+      "taskId": "t-zao-shuttle"
+    },
+    {
+      "date": "2027-01-20T19:00",
+      "label": "המראה LY91 לנריטה"
+    },
+    {
+      "date": "2027-01-26",
+      "label": "מעבר לקמינויאמה אונסן"
+    },
+    {
+      "date": "2027-01-29",
+      "label": "לטוקיו"
+    },
+    {
+      "date": "2027-02-04T15:45",
+      "label": "המראה LY92 הביתה"
+    }
+  ],
+  "cars": [],
+  "attractions": [
+    {
+      "id": "a-zao",
+      "name": "שאטל ורכבל לזאו",
+      "region": "yamagata",
+      "point": "zao-juhyo",
+      "date": "2027-01-28",
+      "booking": "required",
+      "status": "toclose",
+      "url": "https://japanbusonline.com/en/CourseDetail/index/10600060001",
+      "cost": {
+        "amount": 16800,
+        "currency": "JPY"
+      },
+      "notes": "כ־¥16,800 לזוג לפי המחירים שפורסמו. השאטל נפתח להזמנה כחודש מראש."
+    },
+    {
+      "id": "a-ginzan",
+      "name": "אוטובוס רשמי לגינזאן",
+      "region": "yamagata",
+      "point": "ginzan",
+      "date": "2027-01-27",
+      "booking": "required",
+      "status": "toclose",
+      "url": "https://www.ginzanonsen.jp/blog/archives/281",
+      "cost": {
+        "amount": 11000,
+        "currency": "JPY"
+      },
+      "notes": "כ־¥5,500 לאדם הלוך־חזור. בערב יש מכסה."
+    },
+    {
+      "id": "a-matsushima",
+      "name": "שיט במפרץ מצושימה",
+      "region": "sendai",
+      "point": "matsushima",
+      "date": "2027-01-24",
+      "booking": "none",
+      "status": "planning",
+      "url": "https://www.matsushima.or.jp/en/platform/",
+      "notes": "קונים בנמל. ברוח חזקה יכול להתבטל."
+    },
+    {
+      "id": "a-geibikei",
+      "name": "סירה מחוממת בנקיק Geibikei",
+      "region": "sendai",
+      "point": "geibikei",
+      "date": "2027-01-25",
+      "booking": "check",
+      "status": "option",
+      "notes": "אופציה ליום הגיבוי. לבדוק שהסירות פועלות בסוף ינואר."
+    }
+  ],
+  "budget": {
+    "note": "הסכומים לפי אישורי ההזמנה. ההמרה לשקלים משוערת.",
+    "rates": {
+      "USD": 3.31,
+      "JPY": 0.024,
+      "note": "שער משוער. אפשר לעדכן ב״הוצאות בזמן הטיול״."
+    },
+    "categories": [
+      {
+        "id": "flights-intl",
+        "label": "טיסות אל על",
+        "budget": null,
+        "items": [
+          {
+            "label": "LY91 + LY92 פרימיום לשניים (לפי כרטיס אחד: 2,120.70$ ו־31,104 נקודות לנוסע)",
+            "short": "טיסות אל על",
+            "amount": 4241.4,
+            "currency": "USD",
+            "status": "booked",
+            "paid": 4241.4,
+            "approx": true
+          }
+        ]
+      },
+      {
+        "id": "hotels",
+        "label": "מלונות",
+        "budget": null,
+        "items": [
+          {
+            "label": "Mitsui Garden Hotel Sendai (5 לילות)",
+            "short": "Mitsui Garden, סנדאי",
+            "amount": 1299.99,
+            "currency": "ILS",
+            "status": "booked",
+            "paid": 1299.99
+          },
+          {
+            "label": "Kaminoyama Azumaya (3 לילות)",
+            "short": "Azumaya, קמינויאמה",
+            "amount": 787.25,
+            "currency": "USD",
+            "status": "booked",
+            "paid": 775.95,
+            "due": "2027-01-29",
+            "payNote": "מס עירוני במקום"
+          },
+          {
+            "label": "Shinjuku Prince Hotel (6 לילות)",
+            "short": "Shinjuku Prince, טוקיו",
+            "amount": 135840,
+            "currency": "JPY",
+            "status": "booked",
+            "paid": 0,
+            "task": "pay-prince",
+            "due": "2027-01-29",
+            "payNote": "משלמים במלון בהגעה"
+          }
+        ]
+      },
+      {
+        "id": "trains",
+        "label": "רכבות ואוטובוסים",
+        "budget": null,
+        "items": [
+          {
+            "label": "רכבות: נריטה, סנדאי, יאמגאטה וחזרה לטוקיו",
+            "amount": null,
+            "status": "planning"
+          },
+          {
+            "label": "אוטובוס רשמי לגינזאן (לזוג)",
+            "amount": 11000,
+            "currency": "JPY",
+            "status": "planning",
+            "approx": true
+          },
+          {
+            "label": "שאטל ורכבל לזאו (לזוג)",
+            "amount": 16800,
+            "currency": "JPY",
+            "status": "planning",
+            "approx": true
+          }
+        ]
+      },
+      {
+        "id": "docs",
+        "label": "ביטוח ומסמכים",
+        "budget": null,
+        "items": [
+          {
+            "label": "ביטוח נסיעות",
+            "amount": null,
+            "status": "toclose"
+          }
+        ]
+      }
+    ]
+  },
+  "hotelsNote": "הסכומים לפי אישורי ההזמנה.",
+  "packing": [
+    {
+      "id": "docs",
+      "label": "מסמכים וכסף",
+      "hint": "בתיק היד",
+      "items": [
+        {
+          "t": "דרכונים בתוקף",
+          "who": "each",
+          "q": 1
+        },
+        {
+          "t": "קוד QR של Visit Japan Web",
+          "who": "each",
+          "q": 1,
+          "n": "בטלפון"
+        },
+        {
+          "t": "אישורי מלונות וטיסות אופליין",
+          "who": "shared",
+          "q": 1
+        },
+        {
+          "t": "כרטיסי אשראי (שניים לפחות)",
+          "who": "shared",
+          "q": 2
+        },
+        {
+          "t": "מזומן ביין",
+          "who": "shared",
+          "n": "בכפרים ובאונסנים לפעמים רק מזומן"
+        },
+        {
+          "t": "ארנק למטבעות",
+          "who": "each",
+          "q": 1
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "label": "ביגוד חורף",
+      "hint": "‎−10° בזאו, 0° בערך בשאר",
+      "items": [
+        {
+          "t": "שכבה תרמית עליונה",
+          "who": "each",
+          "q": 2
+        },
+        {
+          "t": "שכבה תרמית תחתונה",
+          "who": "each",
+          "q": 2
+        },
+        {
+          "t": "פליז או סוודר",
+          "who": "each",
+          "q": 2
+        },
+        {
+          "t": "מעיל פוך חם",
+          "who": "each",
+          "q": 1,
+          "tag": "carry"
+        },
+        {
+          "t": "מכנסיים חמים",
+          "who": "each",
+          "q": 2
+        },
+        {
+          "t": "כובע צמר",
+          "who": "each",
+          "q": 1
+        },
+        {
+          "t": "כפפות עבות",
+          "who": "each",
+          "q": 1
+        },
+        {
+          "t": "צעיף או באף",
+          "who": "each",
+          "q": 1
+        },
+        {
+          "t": "גרבי צמר",
+          "who": "each",
+          "q": 5
+        },
+        {
+          "t": "תחתונים",
+          "who": "each",
+          "q": 8,
+          "n": "לשבוע ועוד רזרבה, עם כביסה באמצע"
+        },
+        {
+          "t": "חולצות",
+          "who": "each",
+          "q": 5
+        }
+      ]
+    },
+    {
+      "id": "shoes",
+      "label": "נעליים",
+      "items": [
+        {
+          "t": "נעלי שלג או הליכה עמידות למים",
+          "who": "each",
+          "q": 1
+        },
+        {
+          "t": "קרמפונים קלים",
+          "who": "each",
+          "q": 1,
+          "n": "ליאמאדרה ולזאו"
+        },
+        {
+          "t": "נעליים נוחות לעיר",
+          "who": "each",
+          "q": 1,
+          "n": "בטוקיו הולכים הרבה"
+        }
+      ]
+    },
+    {
+      "id": "onsen",
+      "label": "אונסן וריוקאן",
+      "items": [
+        {
+          "t": "מגבת קטנה",
+          "who": "each",
+          "q": 1,
+          "n": "בריוקאן בדרך כלל יש"
+        },
+        {
+          "t": "גומיית שיער",
+          "who": "each",
+          "q": 1
+        },
+        {
+          "t": "פלסטרים לכיסוי קעקועים",
+          "who": "each",
+          "n": "בחלק מהאונסנים יש הגבלה על קעקועים"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "אלקטרוניקה",
+      "items": [
+        {
+          "t": "מתאם חשמל לשקע יפני (Type A)",
+          "who": "shared",
+          "q": 2,
+          "n": "השקע הישראלי לא מתאים"
+        },
+        {
+          "t": "מטענים ומטען נייד",
+          "who": "each",
+          "q": 1,
+          "tag": "carry"
+        },
+        {
+          "t": "eSIM ליפן",
+          "who": "each",
+          "q": 1
+        },
+        {
+          "t": "מפות אופליין",
+          "who": "shared"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "label": "בריאות",
+      "items": [
+        {
+          "t": "תרופות קבועות באריזה המקורית",
+          "who": "each",
+          "tag": "carry"
+        },
+        {
+          "t": "קרם לחות ושפתון",
+          "who": "each",
+          "q": 1,
+          "n": "האוויר יבש וקר"
+        },
+        {
+          "t": "מחממי ידיים (kairo)",
+          "who": "shared",
+          "tag": "buy",
+          "n": "קונים בכל סופר או קונביני ביפן"
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "label": "תיק יד לטיסה",
+      "hint": "כ־11.5 שעות",
+      "items": [
+        {
+          "t": "כרית צוואר ומסכת עיניים",
+          "who": "each",
+          "q": 1
+        },
+        {
+          "t": "בקבוק ריק",
+          "who": "each",
+          "q": 1
+        },
+        {
+          "t": "החלפת בגדים",
+          "who": "each",
+          "q": 1
+        }
+      ]
+    }
+  ],
+  "paymentPlan": {
+    "note": "",
+    "items": []
+  },
+  "packingNote": "הכמויות לשבוע עם כביסה באמצע.",
+  "baggageNote": "בפרימיום: 2 מזוודות לנוסע."
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download freely licensed photos from Wikimedia Commons for every point in data/trip.json.
 
-Run once (no API key needed):   python3 scripts/fetch-images.py [--per 3] [--only id1,id2] [--force]
+Run once (no API key needed):   python3 scripts/fetch-images.py [--per 3] [--only id1,id2] [--force] [--site japan]
 
 - Uses the public Commons API, honours rate limits (HTTP 429 / Retry-After).
 - Keeps only CC BY, CC BY-SA, CC0 and public-domain images, landscape, >= 1200 px wide.
@@ -83,7 +83,12 @@ def main():
     ap.add_argument("--per", type=int, default=3)
     ap.add_argument("--only", default="")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--site", default="", help="sub-folder of another trip site, e.g. japan")
     a = ap.parse_args()
+    global TRIP, CREDITS, IMG
+    if a.site:
+        base = ROOT / a.site
+        TRIP, CREDITS, IMG = base / "data" / "trip.json", base / "data" / "credits.json", base / "assets" / "img"
 
     trip = json.loads(TRIP.read_text(encoding="utf-8"))
     credits = json.loads(CREDITS.read_text(encoding="utf-8")) if CREDITS.exists() else {}

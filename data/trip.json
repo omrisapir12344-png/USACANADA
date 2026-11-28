@@ -9,7 +9,21 @@
     "travelers": 2,
     "note": "אין בקובץ מספרי הזמנה, פרטי דרכון, שמות נוסעים או אמצעי תשלום – בכוונה.",
     "googleMyMapsEmbed": null,
-    "heroImage": "moraine-lake"
+    "heroImage": "moraine-lake",
+    "icsName": "usa-canada-2027",
+    "currencies": [
+      "USD",
+      "CAD",
+      "ILS"
+    ],
+    "brand": "ארה״ב וקנדה 2027",
+    "otherTrips": [
+      {
+        "label": "יפן 2027",
+        "sub": "סנדאי, יאמגאטה וטוקיו · ינואר 2027",
+        "url": "japan/"
+      }
+    ]
   },
   "statuses": {
     "booked": {

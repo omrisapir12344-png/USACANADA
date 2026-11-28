@@ -1,0 +1,48 @@
+{
+  "checkedOn": "2026-11-28",
+  "numbers": [
+    {
+      "label": "משטרה",
+      "value": "110"
+    },
+    {
+      "label": "אמבולנס וכבאות",
+      "value": "119"
+    },
+    {
+      "label": "Japan Visitor Hotline (JNTO), 24/7, באנגלית",
+      "value": "050-3816-2787",
+      "note": "לאמת באתר JNTO"
+    }
+  ],
+  "missions": [
+    {
+      "name": "שגרירות ישראל ביפן",
+      "city": "טוקיו",
+      "url": "https://embassies.gov.il/tokyo",
+      "covers": "כל יפן"
+    }
+  ],
+  "hospitals": [
+    {
+      "area": "סנדאי",
+      "name": "Tohoku University Hospital",
+      "note": "בית החולים הגדול בעיר, כ־2 ק״מ מהמלון (הערכה). בחירום: 119."
+    },
+    {
+      "area": "קמינויאמה / יאמגאטה",
+      "name": "Yamagata Prefectural Central Hospital",
+      "note": "ביאמגאטה (הערכה). בחירום: 119."
+    },
+    {
+      "area": "טוקיו",
+      "name": "Tokyo Medical University Hospital, Nishi-Shinjuku",
+      "note": "בשינג׳וקו, קרוב למלון (הערכה). בחירום: 119."
+    }
+  ],
+  "tips": [
+    "בשיחת חירום אומרים \"English please\". 119 מחברים לתרגום ברוב המקומות.",
+    "לשמור את כתובת המלון ביפנית בטלפון, להראות לנהג מונית.",
+    "בשלג: לבדוק מצב רכבות באפליקציה של JR East לפני שיוצאים."
+  ]
+}

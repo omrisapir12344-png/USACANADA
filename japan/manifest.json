@@ -1,0 +1,17 @@
+{
+  "name": "יפן 2027",
+  "short_name": "יפן 2027",
+  "description": "מדריך טיול אישי – יפן",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./#/journey",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#13233d",
+  "icons": [
+    { "src": "../assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "../assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

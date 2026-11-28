@@ -1,0 +1,96 @@
+{
+  "points": {
+    "rairaikyo": [
+      {
+        "file": "assets/img/rairaikyo/1.webp",
+        "title": "File:Akiu Rairaikyo 2008B.jpg",
+        "author": "No machine-readable author provided. Crown of Lenten rose assumed (based on copyright claims).",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Akiu_Rairaikyo_2008B.jpg"
+      }
+    ],
+    "akiu-otaki": [
+      {
+        "file": "assets/img/akiu-otaki/1.webp",
+        "title": "File:Akiu waterfalls (51962914612).jpg",
+        "author": "Raita Futo from Tokyo, Japan",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Akiu_waterfalls_(51962914612).jpg"
+      },
+      {
+        "file": "assets/img/akiu-otaki/2.webp",
+        "title": "File:Akiu waterfalls (51964200144).jpg",
+        "author": "Raita Futo from Tokyo, Japan",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Akiu_waterfalls_(51964200144).jpg"
+      }
+    ],
+    "matsushima": [
+      {
+        "file": "assets/img/matsushima/1.webp",
+        "title": "File:Matsushima miyagi z.JPG",
+        "author": "Chensiyuan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Matsushima_miyagi_z.JPG"
+      },
+      {
+        "file": "assets/img/matsushima/2.webp",
+        "title": "File:Matsushima Bay - Matsushima6233.jpg",
+        "author": "lumoplank",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Matsushima_Bay_-_Matsushima6233.jpg"
+      }
+    ],
+    "zuihoden": [
+      {
+        "file": "assets/img/zuihoden/1.webp",
+        "title": "File:Nehan-mon, Zuihoden.jpg",
+        "author": "掬茶",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nehan-mon,_Zuihoden.jpg"
+      }
+    ],
+    "chusonji": [
+      {
+        "file": "assets/img/chusonji/1.webp",
+        "title": "File:Konjikido shelter hall - Chusonji, Hiraizumi, Iwate - DSC04951.jpg",
+        "author": "Daderot",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Konjikido_shelter_hall_-_Chusonji,_Hiraizumi,_Iwate_-_DSC04951.jpg"
+      },
+      {
+        "file": "assets/img/chusonji/2.webp",
+        "title": "File:Hiraizumi Chusonji Konjikido new hall.jpg",
+        "author": "Ymblanter",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hiraizumi_Chusonji_Konjikido_new_hall.jpg"
+      }
+    ],
+    "kaminoyama-castle": [
+      {
+        "file": "assets/img/kaminoyama-castle/1.webp",
+        "title": "File:Kaminoyama Castle 20230806b.jpg",
+        "author": "掬茶",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kaminoyama_Castle_20230806b.jpg"
+      },
+      {
+        "file": "assets/img/kaminoyama-castle/2.webp",
+        "title": "File:Vineyard in Kaminoyama, Yamagata (1).jpg",
+        "author": "掬茶",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Vineyard_in_Kaminoyama,_Yamagata_(1).jpg"
+      }
+    ]
+  }
+}

@@ -4,9 +4,13 @@
 
   const $ = (s, el = document) => el.querySelector(s);
   const view = $('#view');
+  // each trip site keeps its own storage (window.TG_NS, e.g. 'jp.') so two sites on one domain don't mix
+  const NS = window.TG_NS || '';
   const LS = {
-    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } }
+    get(k, d) { try { const v = localStorage.getItem(NS + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
+    raw(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
+    del(k) { try { localStorage.removeItem(NS + k); } catch { /* ignore */ } }
   };
   let D = null, CR = {}, RT = { days: {} }, maps = [];
 
@@ -80,10 +84,11 @@
   const attrOf = (p) => D.attractions.filter(a => a.point === p.id);
   const bookingLabel = (b) => ({ required: 'חובה להזמין מראש', recommended: 'מומלץ להזמין מראש', check: 'לבדוק אם צריך להזמין', optional: 'אפשר להזמין מראש', none: 'לא נדרשת הזמנה (לבדוק)' }[b] || '');
   const done = () => LS.get('tg.done', {});
+  const CURS = () => D.meta.currencies || ['USD', 'CAD', 'ILS'];
   function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
   const EDIT = () => LS.get('tg.editMode', false);
   function saveDraft(msg) { D.meta.updated = new Date().toISOString().slice(0, 10); LS.set('tg.draft', D); if (msg) toast(msg); }
-  const LODGE_PTS = ['hampton-yyc', 'forest-park', 'douglas-fir', 'marqueen', 'park-plaza'];
+  let LODGE_PTS = []; // filled from the hotels list after the data loads
 
   /* ---------- weather (Open-Meteo, no key) ---------- */
   const WMO = (c) => c == null ? ['', ''] : c === 0 ? ['☀️', 'בהיר'] : c <= 2 ? ['🌤️', 'מעונן חלקית'] : c === 3 ? ['☁️', 'מעונן'] : c <= 48 ? ['🌫️', 'ערפל'] : c <= 57 ? ['🌦️', 'טפטוף'] : c <= 67 ? ['🌧️', 'גשם'] : c <= 77 ? ['🌨️', 'שלג'] : c <= 82 ? ['🌧️', 'ממטרים'] : c <= 86 ? ['🌨️', 'ממטרי שלג'] : ['⛈️', 'סופות רעמים'];
@@ -117,7 +122,7 @@
   }
 
   /* ---------- shared blocks ---------- */
-  const topnav = (back, title) => `<div class="topnav">${back ? `<a class="round" href="${back}" aria-label="חזרה">${I('back')}</a>` : `<a class="brandmark" href="#/journey">ארה״ב וקנדה 2027</a>`}${title ? `<span class="brandmark">${esc(title)}</span>` : ''}<a class="round" href="#/more" aria-label="עוד">${I('menu')}</a></div>`;
+  const topnav = (back, title) => `<div class="topnav">${back ? `<a class="round" href="${back}" aria-label="חזרה">${I('back')}</a>` : `<a class="brandmark" href="#/journey">${esc(D.meta.brand || D.meta.title)}</a>`}${title ? `<span class="brandmark">${esc(title)}</span>` : ''}<a class="round" href="#/more" aria-label="עוד">${I('menu')}</a></div>`;
   const pagehead = (kicker, title, back) => `<header class="pagehead">${back ? `<a class="backlink" href="${back}">${I('back')} חזרה</a>` : ''}<div class="kicker">${esc(kicker)}</div><h1>${esc(title)}</h1></header>`;
   function datedItems() {
     const dn = done(), out = [];
@@ -152,7 +157,7 @@
       <section class="hero" style="${bg(c)}">${topnav()}
         <div class="in"><div class="eyebrow num">${dm(D.meta.start)} — ${fFull(D.meta.end)} · ${totalNights} לילות</div>
           <h1>${esc(D.meta.title)}</h1><p>${esc(D.meta.subtitle)}</p><div class="credit">${credit(c, 'אגם מוריין')}</div></div></section>
-      <div class="stats"><div><b class="num">${Math.max(0, daysTo(D.meta.start))}</b><span>ימים לטיסה</span></div><div><b>${D.regions.length}</b><span>אזורים</span></div><div><b class="num">${km ? km.toLocaleString('en-US') : '—'}</b><span>ק״מ ברכב</span></div></div>
+      <div class="stats"><div><b class="num">${Math.max(0, daysTo(D.meta.start))}</b><span>ימים לטיסה</span></div><div><b>${D.regions.length}</b><span>אזורים</span></div>${km ? `<div><b class="num">${km.toLocaleString('en-US')}</b><span>ק״מ ברכב</span></div>` : `<div><b class="num">${totalNights}</b><span>לילות</span></div>`}</div>
       <div class="body">
         <div class="h2"><small>מה עכשיו</small>הצעד הבא</div>
         ${n1 ? `<a class="now" href="#/tasks"><div class="cd"><b class="num">${daysTo(n1.date)}</b><span>ימים</span></div><div><div class="t">${esc(n1.title)}</div><div class="s">${esc(n1.sub)}</div></div><span class="go">למשימה</span></a>` : ''}
@@ -160,8 +165,8 @@
         <div class="h2"><small>המסלול</small>${D.regions.length} פרקים</div>
         <div class="chapters">${D.regions.map((r, i) => { const n = nights(r.from, r.to); return `<div class="chap"><div class="rail"><span class="dot">${i + 1}</span><span class="ln"></span></div><div class="g">
           <a class="rcard" href="#/region/${r.id}"><span class="ph" style="${bg(regionImg(r))}"></span><div><b>${esc(r.name)}</b><div class="s"><span class="num">${dm(r.from)}–${dm(r.to)}</span> · ${n} ${n === 1 ? 'לילה' : 'לילות'}</div>${r.lodgingStatus === 'booked' ? pill('booked', 'הוזמן') : r.lodgingStatus === 'toclose' ? pill('toclose', 'לינה לסגור') : pill('option', 'לינה באופציה')}</div></a>
-          ${r.transfer ? `<div class="transfer">${I(/טיסה/.test(r.transfer) ? 'plane' : /אונייה/.test(r.transfer) ? 'ship' : 'car')}${esc(r.transfer)}</div>` : ''}</div></div>`; }).join('')}</div>
-        <p class="est" style="margin-top:14px">ק״מ ברכב לפי OSRM (נתוני OpenStreetMap). זמני הנסיעה הם הערכה.</p>
+          ${r.transfer ? `<div class="transfer">${I(/טיסה|LY\d/.test(r.transfer) ? 'plane' : /אונייה/.test(r.transfer) ? 'ship' : /רכבת|שינקנסן|קו /.test(r.transfer) ? 'bus' : 'car')}${esc(r.transfer)}</div>` : ''}</div></div>`; }).join('')}</div>
+        ${km ? `<p class="est" style="margin-top:14px">ק״מ ברכב לפי OSRM (נתוני OpenStreetMap). זמני הנסיעה הם הערכה.</p>` : ''}
       </div>`;
   };
 
@@ -175,7 +180,7 @@
     return `
       <section class="hero md" style="${bg(c)}">${topnav('#/journey')}
         <div class="in"><div class="eyebrow"><span class="num">${dm(r.from)}–${dm(r.to)}</span> · ${esc(r.tzLabel)}</div><h1>${esc(r.name)}</h1><p>${esc(subs.length ? subs.join(' · ') : r.summary)}</p><div class="credit">${credit(c)}</div></div></section>
-      <div class="stats"><div><b>${n}</b><span>${n === 1 ? 'לילה' : 'לילות'}</span></div><div><b>${days.length}</b><span>ימים</span></div><div><b class="num">${km || '—'}</b><span>ק״מ ברכב</span></div></div>
+      <div class="stats"><div><b>${n}</b><span>${n === 1 ? 'לילה' : 'לילות'}</span></div><div><b>${days.length}</b><span>ימים</span></div>${km ? `<div><b class="num">${km}</b><span>ק״מ ברכב</span></div>` : `<div><b>${(D.points.filter(p => p.region === r.id && !['transport', 'lodging'].includes(p.kind))).length}</b><span>מקומות</span></div>`}</div>
       <div class="body">
         <div class="facts">
           <div class="fact wide"><div class="k">${I('plane')}איך מגיעים</div><div class="v">${esc(r.arrive)}</div></div>
@@ -419,7 +424,7 @@
       ${finished.length ? `<details><summary class="grp gray" style="cursor:pointer">בוצעו (${finished.length})</summary>${finished.map(t => row(t.id, t.title, '', pill('done'))).join('')}</details>` : ''}`;
     const docs = `<div class="notice">נבדק במקורות רשמיים ב־${esc(fFull(D.entry.checkedOn))}. ${esc(D.entry.disclaimer)}</div>
       ${D.entry.items.filter(i => i.status !== 'done').sort((a, b) => a.order - b.order).map(i => row(i.id, i.title, i.deadline ? `<b>מתי:</b> ${esc(i.deadline)}` : '', pill(i.status), false,
-        `<details><summary>פרטים ומקורות רשמיים</summary><p class="s" style="margin-top:6px">${esc(i.what)}</p>${i.tip ? `<p class="s">${esc(i.tip)}</p>` : ''}${i.facts.map(f => `<a class="src" href="${esc(f.source)}" target="_blank" rel="noopener">${esc(f.text)} · ${esc(new URL(f.source).hostname.replace(/^www\./, ''))} ›</a>`).join('')}</details>`)).join('')}`;
+        `<details><summary>פרטים ומקורות רשמיים</summary><p class="s" style="margin-top:6px">${esc(i.what)}</p>${i.tip ? `<p class="s">${esc(i.tip)}</p>` : ''}${(i.facts || []).map(f => `<a class="src" href="${esc(f.source)}" target="_blank" rel="noopener">${esc(f.text)} · ${esc(new URL(f.source).hostname.replace(/^www\./, ''))} ›</a>`).join('')}</details>`)).join('')}`;
     const attr = D.attractions.slice().sort((a, b) => (a.booking === 'required' ? 0 : 1) - (b.booking === 'required' ? 0 : 1)).map(attrRow).join('');
     return `${pagehead('לפני הטיול', 'מה נשאר לסגור')}
       <div class="body" style="padding-top:8px">
@@ -457,6 +462,7 @@
         <div class="list">
           ${li('#/more/offline', 'download', 'שמירה לאופליין ועריכה', LS.get('tg.offlineAt') ? 'נשמר במכשיר' : 'עוד לא נשמר במכשיר הזה')}
           ${li('#/more/credits', 'image', 'קרדיטים', 'תמונות, מפות ונתונים')}
+          ${(D.meta.otherTrips || []).map(t => li(t.url, 'pin', esc(t.label), esc(t.sub || 'מדריך נפרד'))).join('')}
         </div>
       </div>`;
   };
@@ -501,7 +507,7 @@
     view.querySelectorAll('[data-booked]').forEach(b => b.addEventListener('click', () => { const m = LS.get('tg.done', {}); m[b.dataset.booked] = !m[b.dataset.booked]; LS.set('tg.done', m); route(); }));
   };
   V.more_budget = () => {
-    const user = LS.get('tg.rates', {}) || {}, R = { ILS: 1, USD: +user.USD || D.budget.rates?.USD || 0, CAD: +user.CAD || D.budget.rates?.CAD || 0 };
+    const user = LS.get('tg.rates', {}) || {}, R = { ILS: 1 }; CURS().forEach(c => { if (c !== 'ILS') R[c] = +user[c] || D.budget.rates?.[c] || 0; });
     const dn = done(), ils = (i, amt) => i.ils != null && Math.abs(amt - i.amount) < .01 ? i.ils : amt * (R[i.currency] || 0);
     const cats = D.budget.categories.map(c => ({ ...c, items: c.items.map(i => ({ ...i, cat: c.id })) }));
     const items = cats.flatMap(c => c.items), booked = items.filter(i => i.status === 'booked' && i.amount != null);
@@ -539,7 +545,7 @@
       <div class="sect"><div class="stack">${catTot.map((c, k) => `<i style="width:${(100 * c.v / totB).toFixed(1)}%;background:${COL[k % COL.length]}"></i>`).join('')}</div>
         <div class="lg3">${catTot.map((c, k) => `<span style="--c:${COL[k % COL.length]}">${esc(c.label)} <b class="num">${shek(c.v)}</b></span>`).join('')}</div></div>
       ${notYet.length ? `<div class="todo"><b>עוד לא בחישוב</b> · יתווספו כשיוזמנו<div class="chips" style="margin-top:8px">${notYet.map(i => `<span>${esc(i.label)}</span>`).join('')}</div></div>` : ''}
-      <p class="tiny" style="margin-top:12px">${esc(D.budget.rates?.note || '')} שער: דולר ${R.USD} · דולר קנדי ${R.CAD}. סימון ״שולם״ כאן מסמן גם את המשימה, ועובר בסנכרון.</p>
+      <p class="tiny" style="margin-top:12px">${esc(D.budget.rates?.note || '')} שער: ${CURS().filter(c => c !== 'ILS').map(c => `${({ USD: 'דולר', CAD: 'דולר קנדי', JPY: 'ין' })[c] || c} ${R[c]}`).join(' · ')}. סימון ״שולם״ כאן מסמן גם את המשימה, ועובר בסנכרון.</p>
       <details class="sect" style="margin-top:10px"><summary><b>פירוט מלא לפי קטגוריה</b></summary>
         ${cats.map(c => `<div class="line-item" style="border:0;padding-top:14px"><b>${esc(c.label)}</b></div>${c.items.length ? c.items.map(i => `<div class="line-item"><span>${esc(i.label)} ${pill(i.status)}</span><span class="v">${i.approx && i.amount != null ? '~' : ''}${money(i.amount, i.currency)}</span></div>`).join('') : '<p class="small muted">אין עדיין פריטים.</p>'}`).join('')}
         <p class="tiny">${esc(D.hotelsNote)}</p></details></div>`;
@@ -550,24 +556,24 @@
     view.querySelector('[data-paid-btn]')?.addEventListener('click', (e) => set(e.currentTarget.dataset.paidBtn, true));
   };
   V.more_transport = () => {
-    const tzn = (tz) => ({ 'Asia/Jerusalem': 'שעון ישראל', 'America/Los_Angeles': 'שעון האוקיינוס השקט', 'America/Edmonton': 'שעון ההרים' }[tz] || tz);
+    const tzn = (tz) => ({ 'Asia/Jerusalem': 'שעון ישראל', 'America/Los_Angeles': 'שעון האוקיינוס השקט', 'America/Edmonton': 'שעון ההרים', 'Asia/Tokyo': 'שעון יפן' }[tz] || tz);
     const c = D.cruise;
-    return `${pagehead('תחבורה', 'טיסות, קרוז ורכב', '#/more')}<div class="body" style="padding-top:8px">
+    return `${pagehead('תחבורה', D.cruise ? 'טיסות, קרוז ורכב' : 'טיסות ורכבות', '#/more')}<div class="body" style="padding-top:8px">
       ${D.flights.map(f => `<div class="sect"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="small muted" style="font-weight:600">${esc(fDay(f.date))} · ${esc(f.flight)} · ${esc(f.carrier)}</span>${pill(f.status)}</div>
         <div class="seg-route"><span>${esc(f.from)}</span><i>→</i><span>${esc(f.to)}</span></div>
         <div class="facts" style="margin:8px 0 0"><div class="fact" style="background:var(--bg)"><div class="k">יציאה · ${esc(tzn(f.fromTz))}</div><div class="v num" style="font-size:20px;font-weight:700;text-align:right">${esc(f.dep || 'טרם נקבע')}</div>${f.fromTerminal ? `<div class="tiny">טרמינל ${esc(f.fromTerminal)}</div>` : ''}</div>
           <div class="fact" style="background:var(--bg)"><div class="k">נחיתה · ${esc(tzn(f.toTz))}</div><div class="v num" style="font-size:20px;font-weight:700;text-align:right">${esc(f.arr || 'טרם נקבע')}</div><div class="tiny">${f.toTerminal ? 'טרמינל ' + esc(f.toTerminal) : ''}${f.arrDate && f.arrDate !== f.date ? ' · ' + esc(fDay(f.arrDate)) : ''}</div></div></div>
         ${f.notes ? `<p class="small muted" style="margin-top:6px">${esc(f.notes)}</p>` : ''}</div>`).join('')}
-      <div class="sect"><h4>${I('plane')}עלות טיסות אל על</h4>${D.flightsInfo.costPerTraveler.map(x => `<div class="line-item"><span>${esc(x.label)} (לנוסע)</span><span class="v">${money(x.amount, x.currency)}</span></div>`).join('')}<div class="line-item"><b>סה״כ לזוג</b><b class="v">${money(D.flightsInfo.totalCouple.amount, 'USD')}</b></div><p class="small muted">${esc(D.flightsInfo.baggage)}</p></div>
-      <div class="h2"><small>הוזמן</small>${esc(c.ship)}</div>
+      ${D.flightsInfo?.costPerTraveler ? `<div class="sect"><h4>${I('plane')}עלות טיסות אל על</h4>${D.flightsInfo.costPerTraveler.map(x => `<div class="line-item"><span>${esc(x.label)} (לנוסע)</span><span class="v">${money(x.amount, x.currency)}</span></div>`).join('')}<div class="line-item"><b>סה״כ לזוג</b><b class="v">${money(D.flightsInfo.totalCouple.amount, 'USD')}</b></div><p class="small muted">${esc(D.flightsInfo.baggage)}</p></div>` : ''}
+      ${c ? `      <div class="h2"><small>הוזמן</small>${esc(c.ship)}</div>
       <div class="sect"><div class="facts"><div class="fact" style="background:var(--bg)"><div class="k">הפלגה</div><div class="v">${esc(fDay(c.embark.date))} · <b class="num">${esc(c.embark.time)}</b></div>${c.embark.note ? `<div class="tiny">${esc(c.embark.note)}</div>` : ''}</div><div class="fact" style="background:var(--bg)"><div class="k">הגעה לסיאטל</div><div class="v">${esc(fDay(c.arrival.date))} · <b class="num">${esc(c.arrival.time)}</b></div></div></div>
         <div class="notice">${esc(c.arrival.note)} ${esc(c.verify)}</div>
         <ul class="timeline">${c.itinerary.map(s => `<li><span class="when">${esc(fDay(s.date))}</span><span>${esc(s.place)}</span></li>`).join('')}</ul>
         <div class="line-item"><span>סה״כ</span><span class="v">${money(c.total.amount, c.total.currency || 'ILS')}</span></div><div class="line-item"><span>שולם (${esc(c.paid.note)})</span><span class="v">${money(c.paid.amount, c.paid.currency || 'ILS')}</span></div>
         <div class="line-item"><b>יתרה עד ${esc(fFull(c.balance.due))}</b><b class="v">${money(c.balance.amount, c.balance.currency || 'ILS')}</b></div><div class="line-item"><span>דמי שירות (${esc(c.gratuities.note)})</span><span class="v">~${money(c.gratuities.approxTotal, 'USD')}</span></div>
-        ${(c.extras || []).map(x => `<div class="line-item"><span>${esc(x.label)} (שולם)</span><span class="v">${money(x.amount, x.currency)}</span></div>`).join('')}${c.cabin ? `<p class="small">תא: ${esc(c.cabin)}</p>` : ''}<p class="small muted">${esc(c.balance.note)}</p></div>
-      <div class="h2"><small>לסגור</small>רכב שכור</div>
-      ${D.cars.map(r => `<div class="sect"><h4 style="justify-content:space-between"><span>${esc(r.where)}</span>${pill(r.status)}</h4><div class="line-item"><span>איסוף</span><span class="v">${esc(fDay(r.pickup))} · ${esc(r.pickupPlace)}</span></div><div class="line-item"><span>החזרה</span><span class="v">${esc(fDay(r.dropoff))}</span></div><p class="tiny">${esc(r.dropoffPlace)}</p><div class="line-item"><span>מחיר</span><span class="v">${r.price ? money(r.price.amount, r.price.currency) : '<span class="muted">טרם נקבע</span>'}</span></div></div>`).join('')}
+        ${(c.extras || []).map(x => `<div class="line-item"><span>${esc(x.label)} (שולם)</span><span class="v">${money(x.amount, x.currency)}</span></div>`).join('')}${c.cabin ? `<p class="small">תא: ${esc(c.cabin)}</p>` : ''}<p class="small muted">${esc(c.balance.note)}</p></div>` : ''}
+      ${D.cars?.length ? `      <div class="h2"><small>לסגור</small>רכב שכור</div>
+      ${D.cars.map(r => `<div class="sect"><h4 style="justify-content:space-between"><span>${esc(r.where)}</span>${pill(r.status)}</h4><div class="line-item"><span>איסוף</span><span class="v">${esc(fDay(r.pickup))} · ${esc(r.pickupPlace)}</span></div><div class="line-item"><span>החזרה</span><span class="v">${esc(fDay(r.dropoff))}</span></div><p class="tiny">${esc(r.dropoffPlace)}</p><div class="line-item"><span>מחיר</span><span class="v">${r.price ? money(r.price.amount, r.price.currency) : '<span class="muted">טרם נקבע</span>'}</span></div></div>`).join('')}` : ''}
     </div>`;
   };
   V.more_hotels = () => `${pagehead('לינה', 'מלונות', '#/more')}<div class="body" style="padding-top:8px">
@@ -625,7 +631,7 @@
     let armed = false;
     $('#resetDraft')?.addEventListener('click', (e) => {
       if (!armed) { armed = true; e.target.textContent = 'ללחוץ שוב כדי למחוק את הטיוטה'; return; }
-      try { localStorage.removeItem('tg.draft'); } catch { /* ignore */ }
+      LS.del('tg.draft');
       location.reload();
     });
   };
@@ -785,7 +791,7 @@
     const escI = (s) => String(s).replace(/[\\,;]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
     const alarm = (trig, txt) => `BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${escI(txt)}\r\nTRIGGER:${trig}\r\nEND:VALARM`;
     const ev = [];
-    const add = (uid, lines, alarms) => ev.push(`BEGIN:VEVENT\r\nUID:${uid}@usacanada2027\r\nDTSTAMP:${stamp}\r\n${lines.join('\r\n')}\r\n${alarms.join('\r\n')}\r\nEND:VEVENT`);
+    const add = (uid, lines, alarms) => ev.push(`BEGIN:VEVENT\r\nUID:${uid}@${D.meta.icsName || 'trip'}\r\nDTSTAMP:${stamp}\r\n${lines.join('\r\n')}\r\n${alarms.join('\r\n')}\r\nEND:VEVENT`);
     D.tasks.forEach(t => {
       if (t.status === 'done') return;
       if (t.opens) { const [dd, tt] = t.opens.split('T'); add(t.id, [`DTSTART;TZID=Asia/Jerusalem:${ymd(dd)}T${tt.replace(':', '')}00`, 'DURATION:PT30M', `SUMMARY:${escI(t.title)}`, `DESCRIPTION:${escI((t.opensNote || '') + (t.url ? '\n' + t.url : ''))}`], [alarm('-P1D', t.title), alarm('-PT1H', t.title)]); }
@@ -798,9 +804,9 @@
     });
     D.flights.filter(f => f.dep).forEach(f => add('flight-' + f.id, [`DTSTART;TZID=${f.fromTz}:${ymd(f.date)}T${f.dep.replace(':', '')}00`, 'DURATION:PT2H', `SUMMARY:${escI(`טיסה ${f.flight} ${f.from}→${f.to}`)}`], [alarm('-PT3H', `טיסה ${f.flight}`)]));
     const c = D.cruise;
-    add('cruise-embark', [`DTSTART;TZID=America/Los_Angeles:${ymd(c.embark.date)}T${c.embark.time.replace(':', '')}00`, 'DURATION:PT1H', `SUMMARY:${escI('ההפלגה יוצאת: ' + c.ship)}`, `DESCRIPTION:${escI(c.embark.note || '')}`], [alarm('-P1D', 'מחר הפלגה. להגיע לנמל לפי חלון העלייה'), alarm('-PT7H', 'להגיע לנמל לפי חלון העלייה')]);
-    const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//usacanada2027//he\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:${escI(D.meta.title)}\r\n${ev.join('\r\n')}\r\nEND:VCALENDAR\r\n`;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'usa-canada-2027.ics'; a.click();
+    if (c) add('cruise-embark', [`DTSTART;TZID=America/Los_Angeles:${ymd(c.embark.date)}T${c.embark.time.replace(':', '')}00`, 'DURATION:PT1H', `SUMMARY:${escI('ההפלגה יוצאת: ' + c.ship)}`, `DESCRIPTION:${escI(c.embark.note || '')}`], [alarm('-P1D', 'מחר הפלגה. להגיע לנמל לפי חלון העלייה'), alarm('-PT7H', 'להגיע לנמל לפי חלון העלייה')]);
+    const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//tripguide//he\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:${escI(D.meta.title)}\r\n${ev.join('\r\n')}\r\nEND:VCALENDAR\r\n`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = (D.meta.icsName || 'trip') + '.ics'; a.click();
     toast(`${ev.length} מועדים ירדו כקובץ יומן. פותחים אותו כדי להוסיף ליומן.`);
   }
 
@@ -815,7 +821,7 @@
     const row = (x) => { const q = qty[x.k] ?? x.q; return `<div class="pk ${got[x.k] ? 'done' : ''}"><label class="pk-l"><input type="checkbox" data-pack="${x.k}" ${got[x.k] ? 'checked' : ''}><div class="g"><b>${esc(x.t)}</b>${x.tag ? `<span class="tag ${x.tag}">${x.tag === 'buy' ? 'לקנות שם' : 'תיק יד'}</span>` : ''}${x.n ? `<div>${esc(x.n)}</div>` : ''}</div></label>
       ${q != null ? `<div class="qty" data-q="${x.k}" data-base="${x.q ?? ''}"><button type="button" data-d="-1" aria-label="פחות">−</button><span class="num">${q}</span><button type="button" data-d="1" aria-label="יותר">+</button></div>` : ''}</div>`; };
     return `${pagehead('לפני הטיסה', 'אריזה', '#/more')}<div class="body" style="padding-top:8px">
-      <div class="sect pk-sum"><div><b id="packSum" style="font-size:17px">ארזת ${n} מתוך ${all.length}</b><div class="small muted">${esc(D.packingNote || '')} מזוודה עד 23 ק״ג.</div></div><span class="ring" id="packRing" style="background:conic-gradient(var(--blue) 0 ${pct}%, var(--line) 0 100%)"><i class="num">${pct}%</i></span></div>
+      <div class="sect pk-sum"><div><b id="packSum" style="font-size:17px">ארזת ${n} מתוך ${all.length}</b><div class="small muted">${esc(D.packingNote || '')} ${esc(D.baggageNote ?? 'מזוודה עד 23 ק״ג.')}</div></div><span class="ring" id="packRing" style="background:conic-gradient(var(--blue) 0 ${pct}%, var(--line) 0 100%)"><i class="num">${pct}%</i></span></div>
       <div class="who">${['a', 'b', 's'].map(w => `<button type="button" data-who="${w}" class="${w === who ? 'on' : ''}">${esc(names[w])}</button>`).join('')}</div>
       ${who !== 's' ? `<p class="small muted" style="margin:-4px 2px 10px">רשימה של ${esc(names[who])}. <a href="#" class="link" id="packRename">שינוי שם</a></p>` : ''}
       <div class="seg">${[['', 'הכול'], ...cats.map(c => [c.id, c.label])].map(([id, l]) => `<button type="button" data-cat="${id}" class="${id === cat ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
@@ -897,7 +903,7 @@
 
   /* ---------- expenses ---------- */
   V.more_expenses = () => {
-    const ex = LS.get('tg.expenses', []), rates = LS.get('tg.rates', { USD: '', CAD: '' });
+    const ex = LS.get('tg.expenses', []), rates = LS.get('tg.rates', {}) || {};
     const cats = [{ id: 'food', label: 'אוכל' }, { id: 'fuel', label: 'דלק' }, { id: 'parking', label: 'חניה' }, { id: 'attractions', label: 'אטרקציות וכניסות' }, { id: 'shopping', label: 'קניות' }, { id: 'transport', label: 'תחבורה ומוניות' }, { id: 'other', label: 'שונות' }];
     const tot = {}; ex.forEach(e => { tot[e.cur] = (tot[e.cur] || 0) + e.amt; });
     const toILS = (a, c) => c === 'ILS' ? a : (+rates[c] ? a * +rates[c] : null);
@@ -906,12 +912,12 @@
     return `${pagehead('בזמן הטיול', 'הוצאות', '#/more')}<div class="body" style="padding-top:8px">
       <div class="tot"><div><b>סה״כ</b>${Object.keys(tot).length ? Object.entries(tot).map(([c, a]) => money(a, c)).join('<br>') : '<span class="muted">—</span>'}</div><div><b>בשקלים</b>${ex.length ? (ils == null ? '<span class="tiny">להזין שערים</span>' : money(ils, 'ILS')) : '<span class="muted">—</span>'}</div><div><b>רשומות</b><span class="num">${ex.length}</span></div></div>
       <div class="sect form"><h4>${I('wallet')}הוצאה חדשה</h4>
-        <div class="row2"><label class="fld"><span>סכום</span><input id="x-amt" type="number" step="0.01" inputmode="decimal"></label><label class="fld"><span>מטבע</span><select id="x-cur"><option>USD</option><option>CAD</option><option>ILS</option></select></label></div>
+        <div class="row2"><label class="fld"><span>סכום</span><input id="x-amt" type="number" step="0.01" inputmode="decimal"></label><label class="fld"><span>מטבע</span><select id="x-cur">${CURS().map(c => `<option>${c}</option>`).join('')}</select></label></div>
         <div class="row2"><label class="fld"><span>קטגוריה</span><select id="x-cat">${cats.map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join('')}</select></label><label class="fld"><span>תאריך</span><input id="x-date" type="date" value="${today}"></label></div>
         <label class="fld"><span>הערה</span><input id="x-note" placeholder="למשל: ארוחת ערב בבאנף"></label>
         <button class="btn dark" id="x-add">הוספה</button></div>
       <div class="sect form"><h4>${I('wallet')}שערי המרה לשקל</h4><p class="small muted">מזינים ידנית. האתר לא מושך שערים.</p>
-        <div class="row2"><label class="fld"><span>1 USD =</span><input id="r-USD" type="number" step="0.001" value="${esc(rates.USD)}"></label><label class="fld"><span>1 CAD =</span><input id="r-CAD" type="number" step="0.001" value="${esc(rates.CAD)}"></label></div>
+        <div class="row2">${CURS().filter(c => c !== 'ILS').map(c => `<label class="fld"><span>1 ${c} =</span><input id="r-${c}" type="number" step="0.0001" value="${esc(rates[c] || '')}"></label>`).join('')}</div>
         <button class="btn" id="r-save">שמירת שערים</button></div>
       ${cats.map(c => { const list = ex.filter(e => e.cat === c.id); if (!list.length) return ''; const sum = list.reduce((s, e) => { const v = toILS(e.amt, e.cur); return v == null || s == null ? null : s + v; }, 0); return `<div class="sect"><h4 style="justify-content:space-between"><span>${esc(c.label)}</span><span class="small muted" style="font-weight:600">${sum != null ? money(sum, 'ILS') : ''}</span></h4>
         ${list.slice().reverse().map(e => `<div class="line-item"><span>${esc(e.note || '—')}<br><span class="tiny">${esc(fFull(e.date))}</span></span><span class="v">${money(e.amt, e.cur)} <button class="link" data-xdel="${e.id}" aria-label="מחיקה" style="color:var(--alert)">×</button></span></div>`).join('')}</div>`; }).join('')}
@@ -924,7 +930,7 @@
       const ex = LS.get('tg.expenses', []); ex.push({ id: Date.now().toString(36), amt, cur: $('#x-cur').value, cat: $('#x-cat').value, date: $('#x-date').value, note: $('#x-note').value.trim() });
       LS.set('tg.expenses', ex); toast('נוסף'); route();
     });
-    $('#r-save').addEventListener('click', () => { LS.set('tg.rates', { USD: $('#r-USD').value, CAD: $('#r-CAD').value }); toast('השערים נשמרו'); route(); });
+    $('#r-save').addEventListener('click', () => { LS.set('tg.rates', Object.fromEntries(CURS().filter(c => c !== 'ILS').map(c => [c, $('#r-' + c).value]))); toast('השערים נשמרו'); route(); });
     view.querySelectorAll('[data-xdel]').forEach(b => b.addEventListener('click', () => { LS.set('tg.expenses', LS.get('tg.expenses', []).filter(e => e.id !== b.dataset.xdel)); route(); }));
     $('#x-csv')?.addEventListener('click', () => {
       const rows = [['date', 'category', 'amount', 'currency', 'note'], ...LS.get('tg.expenses', []).map(e => [e.date, e.cat, e.amt, e.cur, (e.note || '').replace(/"/g, '""')])];
@@ -959,14 +965,14 @@
     SYNC_MAPS.forEach(k => {
       const mine = LS.get(k, {}) || {}, theirs = inc.data[k] || {};
       Object.keys(theirs).forEach(id => { const key = k + ':' + id; if ((its[key] || 0) > (ts[key] || 0) || (!(key in ts) && !(id in mine))) { if (mine[id] !== theirs[id]) changed++; mine[id] = theirs[id]; ts[key] = its[key] || inc.t; } });
-      localStorage.setItem(k, JSON.stringify(mine));
+      LS.raw(k, mine);
     });
-    SYNC_OBJ.forEach(k => { if (inc.data[k] && (its[k] || 0) > (ts[k] || 0)) { localStorage.setItem(k, JSON.stringify(inc.data[k])); ts[k] = its[k]; changed++; } });
+    SYNC_OBJ.forEach(k => { if (inc.data[k] && (its[k] || 0) > (ts[k] || 0)) { LS.raw(k, inc.data[k]); ts[k] = its[k]; changed++; } });
     const del = new Set([...(LS.get('tg.expDel', []) || []), ...(inc.del || [])]);
     const byId = {}; [...(LS.get('tg.expenses', []) || []), ...(inc.data['tg.expenses'] || [])].forEach(e => { if (!del.has(e.id)) { if (!byId[e.id]) changed += (LS.get('tg.expenses', []) || []).some(x => x.id === e.id) ? 0 : 1; byId[e.id] = e; } });
-    localStorage.setItem('tg.expenses', JSON.stringify(Object.values(byId).sort((a, b) => a.id < b.id ? -1 : 1)));
-    localStorage.setItem('tg.expDel', JSON.stringify([...del]));
-    localStorage.setItem('tg.ts', JSON.stringify(ts));
+    LS.raw('tg.expenses', Object.values(byId).sort((a, b) => a.id < b.id ? -1 : 1));
+    LS.raw('tg.expDel', [...del]);
+    LS.raw('tg.ts', ts);
     return changed;
   }
   // stamp every change so merges keep the newest value
@@ -974,9 +980,9 @@
   LS.set = (k, v) => {
     try {
       const ts = LS.get('tg.ts', {}), now = Date.now();
-      if (SYNC_MAPS.includes(k)) { const old = LS.get(k, {}) || {}; new Set([...Object.keys(old), ...Object.keys(v || {})]).forEach(id => { if (old[id] !== (v || {})[id]) ts[k + ':' + id] = now; }); localStorage.setItem('tg.ts', JSON.stringify(ts)); }
-      else if (SYNC_OBJ.includes(k)) { ts[k] = now; localStorage.setItem('tg.ts', JSON.stringify(ts)); }
-      else if (k === 'tg.expenses') { const ids = new Set((v || []).map(e => e.id)); const gone = (LS.get('tg.expenses', []) || []).filter(e => !ids.has(e.id)).map(e => e.id); if (gone.length) localStorage.setItem('tg.expDel', JSON.stringify([...(LS.get('tg.expDel', []) || []), ...gone])); }
+      if (SYNC_MAPS.includes(k)) { const old = LS.get(k, {}) || {}; new Set([...Object.keys(old), ...Object.keys(v || {})]).forEach(id => { if (old[id] !== (v || {})[id]) ts[k + ':' + id] = now; }); LS.raw('tg.ts', ts); }
+      else if (SYNC_OBJ.includes(k)) { ts[k] = now; LS.raw('tg.ts', ts); }
+      else if (k === 'tg.expenses') { const ids = new Set((v || []).map(e => e.id)); const gone = (LS.get('tg.expenses', []) || []).filter(e => !ids.has(e.id)).map(e => e.id); if (gone.length) LS.raw('tg.expDel', [...(LS.get('tg.expDel', []) || []), ...gone]); }
     } catch { /* ignore */ }
     _set(k, v);
   };
@@ -1036,7 +1042,7 @@
       const get = (u) => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
       const [trip, credits, routes, em, food] = await Promise.all([fetch('data/trip.json').then(r => r.json()), get('data/credits.json'), get('data/routes.json'), get('data/emergency.json'), get('data/food.json')]);
       window.__EM = em.numbers ? em : null; window.__FOOD = food.areas ? food : null;
-      D = (EDIT() && LS.get('tg.draft')) || trip; CR = credits.points || {}; RT = routes.days ? routes : { days: {} };
+      D = (EDIT() && LS.get('tg.draft')) || trip; CR = credits.points || {}; LODGE_PTS = (D.hotels || []).map(h => h.point).filter(Boolean); RT = routes.days ? routes : { days: {} };
     } catch { view.innerHTML = '<div class="body"><div class="notice">לא הצלחתי לטעון את נתוני הטיול. נסו לרענן כשיש חיבור.</div></div>'; return; }
     addEventListener('hashchange', route);
     route();
