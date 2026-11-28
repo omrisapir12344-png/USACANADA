@@ -263,6 +263,96 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Sunshine_City_Tokyo.jpg"
       }
+    ],
+    "teamlab-planets": [
+      {
+        "file": "assets/img/teamlab-planets/1.webp",
+        "title": "File:Photos at teamlab planets tokyo.jpg",
+        "author": "Sasa0403",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Photos_at_teamlab_planets_tokyo.jpg"
+      },
+      {
+        "file": "assets/img/teamlab-planets/2.webp",
+        "title": "File:Teamlab toyosu.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Teamlab_toyosu.jpg"
+      }
+    ],
+    "teamlab-borderless": [
+      {
+        "file": "assets/img/teamlab-borderless/1.webp",
+        "title": "File:TeamLab Borderless, Odaiba, Tokyo, Japan (49070645226).jpg",
+        "author": "Domenico Convertini from Zurich, Schweiz",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:TeamLab_Borderless,_Odaiba,_Tokyo,_Japan_(49070645226).jpg"
+      },
+      {
+        "file": "assets/img/teamlab-borderless/2.webp",
+        "title": "File:TeamLab Borderless, Odaiba, Tokyo, Japan (49070835722).jpg",
+        "author": "Domenico Convertini from Zurich, Schweiz",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:TeamLab_Borderless,_Odaiba,_Tokyo,_Japan_(49070835722).jpg"
+      }
+    ],
+    "shinjuku-gyoen": [
+      {
+        "file": "assets/img/shinjuku-gyoen/1.webp",
+        "title": "File:Shinjuku Gyoen National Garden and NTT DoCoMo Yoyogi Building, Tokyo, Japan.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden_and_NTT_DoCoMo_Yoyogi_Building,_Tokyo,_Japan.jpg"
+      },
+      {
+        "file": "assets/img/shinjuku-gyoen/2.webp",
+        "title": "File:Wooden footbridge in Shinjuku Gyoen National Garden, Tokyo, Japan, a sunny day with blue sky.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wooden_footbridge_in_Shinjuku_Gyoen_National_Garden,_Tokyo,_Japan,_a_sunny_day_with_blue_sky.jpg"
+      }
+    ],
+    "meiji-jingu": [
+      {
+        "file": "assets/img/meiji-jingu/1.webp",
+        "title": "File:September 2024 Meiji Jingu 10.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:September_2024_Meiji_Jingu_10.jpg"
+      },
+      {
+        "file": "assets/img/meiji-jingu/2.webp",
+        "title": "File:September 2024 Meiji Jingu 14.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:September_2024_Meiji_Jingu_14.jpg"
+      }
+    ],
+    "takeshita": [
+      {
+        "file": "assets/img/takeshita/1.webp",
+        "title": "File:Marion Crêpes in Harajuku Takeshita 2.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Marion_Cr%C3%AApes_in_Harajuku_Takeshita_2.jpg"
+      },
+      {
+        "file": "assets/img/takeshita/2.webp",
+        "title": "File:Marion Crêpes in Harajuku Takeshita.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Marion_Cr%C3%AApes_in_Harajuku_Takeshita.jpg"
+      }
     ]
   }
 }
