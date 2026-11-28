@@ -452,3 +452,4 @@ details.sect summary::-webkit-details-marker { display: none; }
 .recbox { background: var(--goldbg); }
 .recbox ul { margin: 0; padding-inline-start: 18px; line-height: 1.7; }
 .act .wn { width: 26px; height: 26px; border-radius: 50%; background: var(--bluebg); color: var(--blue); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+.reccard .dayplan { list-style: none; padding: 0; } .reccard .dayplan li { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; } .reccard .dayplan b { color: #c9d3e3; min-width: 64px; }
