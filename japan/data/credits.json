@@ -659,6 +659,24 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Shibamata_Taishakuten_-02.jpg"
       }
+    ],
+    "gotemba": [
+      {
+        "file": "assets/img/gotemba/1.webp",
+        "title": "File:Gotemba premium outlets1.jpg",
+        "author": "myself",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gotemba_premium_outlets1.jpg"
+      },
+      {
+        "file": "assets/img/gotemba/2.webp",
+        "title": "File:Gotemba premium outlets2.jpg",
+        "author": "myself",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gotemba_premium_outlets2.jpg"
+      }
     ]
   }
 }
