@@ -61,7 +61,7 @@
       "arrive": "נחיתה בנריטה ב־21.1 ב־13:25, Narita Express לטוקיו ושינקנסן לסנדאי. מגיעים בערב.",
       "lodging": "Mitsui Garden Hotel Sendai, ליד התחנה. 5 לילות, הוזמן ושולם.",
       "lodgingStatus": "booked",
-      "summary": "בסיס לטיולי יום ברכבת ובאוטובוס: מקדש בהרים, קניון ומפרץ איים, ועוד יום גיבוי.",
+      "summary": "7 מסלולי יום לבחירה: יאמאדרה, אקיו, מצושימה, הירייזומי ו־Geibikei, העיר, Naruko ומזקקת Nikka. לכל יום כבר מוצע מסלול, ואפשר להחליף.",
       "clothing": {
         "summary": "קר: בערך ‎−3° עד 5°, לפעמים שלג. שכבות, מעיל חם ונעליים עם אחיזה.",
         "bring": [
@@ -323,9 +323,7 @@
           }
         ]
       },
-      "days": [
-        "2027-01-22"
-      ]
+      "days": []
     },
     {
       "id": "rairaikyo",
@@ -390,9 +388,7 @@
           }
         ]
       },
-      "days": [
-        "2027-01-23"
-      ]
+      "days": []
     },
     {
       "id": "akiu-otaki",
@@ -412,9 +408,7 @@
         "akiu"
       ],
       "summary": "רק אם האוטובוס חזרה מסתדר. בסופי שבוע יש יותר אוטובוסים.",
-      "days": [
-        "2027-01-23"
-      ]
+      "days": []
     },
     {
       "id": "matsushima",
@@ -487,9 +481,7 @@
           }
         ]
       },
-      "days": [
-        "2027-01-24"
-      ]
+      "days": []
     },
     {
       "id": "zuiganji",
@@ -506,9 +498,7 @@
       "imageMatch": [
         "zuiganji"
       ],
-      "days": [
-        "2027-01-24"
-      ]
+      "days": []
     },
     {
       "id": "zuihoden",
@@ -525,9 +515,7 @@
       "imageMatch": [
         "zuihoden"
       ],
-      "days": [
-        "2027-01-25"
-      ]
+      "days": []
     },
     {
       "id": "aoba-castle",
@@ -546,9 +534,7 @@
         "date masamune",
         "aoba"
       ],
-      "days": [
-        "2027-01-25"
-      ]
+      "days": []
     },
     {
       "id": "chusonji",
@@ -568,9 +554,7 @@
         "chuson"
       ],
       "summary": "אופציה ליום הגיבוי, אם הכול הסתדר בימים אחרים.",
-      "days": [
-        "2027-01-25"
-      ]
+      "days": []
     },
     {
       "id": "geibikei",
@@ -590,9 +574,7 @@
         "geibikei"
       ],
       "summary": "אופציה עם הירייזומי ביום הגיבוי. לבדוק שהסירות המחוממות פועלות בסוף ינואר.",
-      "days": [
-        "2027-01-25"
-      ]
+      "days": []
     },
     {
       "id": "kaminoyama-castle",
@@ -1581,6 +1563,100 @@
         "kanda"
       ],
       "days": []
+    },
+    {
+      "id": "osaki-hachimangu",
+      "name": "מקדש Ōsaki Hachimangū",
+      "nameEn": "Osaki Hachimangu shrine Sendai",
+      "region": "sendai",
+      "kind": "attraction",
+      "lat": 38.2758,
+      "lng": 140.8565,
+      "see": "מקדש שחור־זהב מהמאה ה־17, אוצר לאומי, ביער קטן",
+      "visit": "45 דק׳",
+      "sub": "סנדאי, אוטובוס Loople",
+      "imageQuery": "Osaki Hachimangu shrine Sendai",
+      "imageMatch": [
+        "osaki",
+        "ōsaki"
+      ],
+      "days": []
+    },
+    {
+      "id": "sendai-arcades",
+      "name": "Ichibanchō ו־Clis Road",
+      "nameEn": "Ichibancho shopping arcade Sendai",
+      "region": "sendai",
+      "kind": "city",
+      "lat": 38.261,
+      "lng": 140.8723,
+      "see": "רחובות קניות מקורים במרכז סנדאי, עם מסעדות גיוטאן וזונדה",
+      "visit": "1–2 שעות",
+      "sub": "מרכז סנדאי",
+      "imageQuery": "Ichibancho shopping arcade Sendai",
+      "imageMatch": [
+        "ichibancho",
+        "ichibanchō",
+        "sendai"
+      ],
+      "days": []
+    },
+    {
+      "id": "naruko",
+      "name": "Naruko Onsen ונקיק Naruko",
+      "nameEn": "Naruko Onsen gorge",
+      "region": "sendai",
+      "kind": "attraction",
+      "lat": 38.7407,
+      "lng": 140.7197,
+      "see": "עיירת מעיינות חמים עם בובות עץ מסורתיות (kokeshi), ונקיק עמוק שרואים מהגשר",
+      "visit": "חצי יום",
+      "sub": "קו JR Rikuu East, כשעה וחצי",
+      "imageQuery": "Naruko Onsen gorge",
+      "imageMatch": [
+        "naruko"
+      ],
+      "optional": true,
+      "days": []
+    },
+    {
+      "id": "miyagikyo",
+      "name": "מזקקת Nikka Miyagikyo",
+      "nameEn": "Nikka Miyagikyo distillery",
+      "region": "sendai",
+      "kind": "attraction",
+      "lat": 38.3069,
+      "lng": 140.6401,
+      "see": "מזקקת הוויסקי של Nikka בין ההרים, עם סיור וטעימות",
+      "visit": "1.5–2 שעות",
+      "sub": "קו Senzan ל־Sakunami ואוטובוס",
+      "imageQuery": "Nikka Miyagikyo distillery",
+      "imageMatch": [
+        "miyagikyo",
+        "nikka"
+      ],
+      "approx": true,
+      "optional": true,
+      "days": []
+    },
+    {
+      "id": "sakunami",
+      "name": "Sakunami Onsen",
+      "nameEn": "Sakunami Onsen",
+      "region": "sendai",
+      "kind": "attraction",
+      "lat": 38.3109,
+      "lng": 140.6493,
+      "see": "עיירת מעיינות בעמק, עם מלונות שמציעים רחצת יום",
+      "visit": "1–2 שעות",
+      "sub": "קו Senzan",
+      "imageQuery": "Sakunami Onsen",
+      "imageMatch": [
+        "sakunami"
+      ],
+      "approx": true,
+      "optional": true,
+      "days": []
     }
   ],
   "days": [
@@ -1610,58 +1686,48 @@
     },
     {
       "date": "2027-01-22",
-      "type": "explore",
+      "type": "free",
       "region": "sendai",
-      "title": "יאמאדרה, המקדש בהרים",
-      "points": [
-        "yamadera"
-      ],
+      "title": "סנדאי: מסלול לבחירה",
+      "points": [],
       "lodging": "sendai",
-      "summary": "רכבת ישירה בקו Senzan, כ־50 דקות. עולים ביער כ־1,015 מדרגות למקדש ולתצפית על העמק. חצי יום, כשעה וחצי למסלול עצמו.",
-      "weatherAlt": "אם המדרגות קפואות, מחליפים עם יום הגיבוי (25.1).",
-      "estTime": "חצי יום"
+      "summary": "בוחרים מסלול מהרשימה. התחנות יופיעו כאן.",
+      "estTime": "חצי יום",
+      "defaultRoute": "s-yamadera"
     },
     {
       "date": "2027-01-23",
-      "type": "explore",
+      "type": "free",
       "region": "sendai",
-      "title": "אקיו: קניון Rairaikyo ואונסן",
-      "points": [
-        "rairaikyo",
-        "akiu-otaki"
-      ],
+      "title": "סנדאי: מסלול לבחירה",
+      "points": [],
       "lodging": "sendai",
-      "summary": "אוטובוס מתחנת סנדאי, כ־40–50 דקות עד Akiu Sato Center. הולכים לאורך הקניון ומשלבים אונסן. את המפל רק אם השביל והאוטובוס חזרה מסתדרים. בשבת יש אוטובוסים למפל.",
-      "estTime": "יום (הערכה)"
+      "summary": "בוחרים מסלול מהרשימה. התחנות יופיעו כאן.",
+      "estTime": "יום (הערכה)",
+      "defaultRoute": "s-akiu",
+      "notes": "בסוף שבוע (23–24.1) יש יותר אוטובוסים לאקיו ולמפל."
     },
     {
       "date": "2027-01-24",
-      "type": "explore",
+      "type": "free",
       "region": "sendai",
-      "title": "מפרץ מצושימה",
-      "points": [
-        "matsushima",
-        "zuiganji"
-      ],
+      "title": "סנדאי: מסלול לבחירה",
+      "points": [],
       "lodging": "sendai",
-      "summary": "כ־40 דקות ברכבת ל־Matsushima-Kaigan. שיט של 50 דקות בין האיים, מקדש Zuiganji והליכה קצרה במפרץ. לא יום חוף.",
-      "weatherAlt": "ברוח חזקה לא בונים על השיט. נשארים במקדשים ובטיילת.",
-      "estTime": "חצי יום עד יום"
+      "summary": "בוחרים מסלול מהרשימה. התחנות יופיעו כאן.",
+      "estTime": "חצי יום עד יום",
+      "defaultRoute": "s-matsushima"
     },
     {
       "date": "2027-01-25",
       "type": "free",
       "region": "sendai",
-      "title": "יום גיבוי",
-      "points": [
-        "zuihoden",
-        "aoba-castle",
-        "chusonji",
-        "geibikei"
-      ],
+      "title": "סנדאי: מסלול לבחירה",
+      "points": [],
       "lodging": "sendai",
-      "summary": "אם מזג האוויר שיבש משהו, מעבירים לכאן את יאמאדרה או מצושימה. אם הכול הסתדר: בוקר רגוע בסנדאי (Zuihoden ותצפית מטירת Aoba באוטובוס Loople), או יום טבע בהירייזומי ונקיק Geibikei עם סירה מחוממת.",
-      "notes": "היום לשלוח את המזוודות מהמלון לריוקאן (takkyubin), כדי לנסוע מחר עם תיק קטן."
+      "summary": "בוחרים מסלול מהרשימה. התחנות יופיעו כאן.",
+      "notes": "היום לשלוח את המזוודות מהמלון לריוקאן (takkyubin), כדי לנסוע מחר עם תיק קטן. אם מזג האוויר שיבש יום קודם, אפשר לבחור כאן את המסלול שבוטל.",
+      "defaultRoute": ""
     },
     {
       "date": "2027-01-26",
@@ -1990,6 +2056,13 @@
       "category": "הזמנות",
       "status": "planning",
       "notes": "כחודש מראש. המקומות נגמרים מהר."
+    },
+    {
+      "id": "t-nikka",
+      "title": "אם בוחרים מזקקת Nikka: להזמין סיור",
+      "category": "הזמנות",
+      "status": "planning",
+      "notes": "סיורים במזקקה בהזמנה מראש."
     }
   ],
   "entry": {
@@ -2759,7 +2832,123 @@
       "time": "חצי יום",
       "from": "ברגל מהמלון",
       "summary": "בצהריים גן Shinjuku Gyoen, לקראת שקיעה תצפית חינם מבניין העירייה, ובערב Omoide Yokocho ו־Golden Gai."
+    },
+    {
+      "id": "s-yamadera",
+      "region": "sendai",
+      "tag": "מקדש בהרים",
+      "title": "יאמאדרה",
+      "sub": "1,015 מדרגות ביער",
+      "stops": [
+        "yamadera"
+      ],
+      "time": "חצי יום",
+      "from": "קו Senzan, כ־50 דקות",
+      "summary": "עולים ביער כ־1,015 מדרגות למקדש ולתצפית Godaido על העמק המושלג. כשעה וחצי למסלול עצמו.",
+      "tips": [
+        "במדרגות קפואות צריך קרמפונים. בקרח כבד עדיף יום אחר."
+      ]
+    },
+    {
+      "id": "s-akiu",
+      "region": "sendai",
+      "tag": "טבע",
+      "title": "אקיו: קניון ומפל",
+      "sub": "Rairaikyo, אונסן ומפל Akiu Otaki",
+      "stops": [
+        "rairaikyo",
+        "akiu-otaki"
+      ],
+      "time": "יום",
+      "from": "אוטובוס מתחנת סנדאי, כ־40–50 דקות",
+      "summary": "הליכה לאורך קניון Rairaikyo, רחצה באונסן, ואם האוטובוס מסתדר גם מפל Akiu Otaki.",
+      "tips": [
+        "למפל יש יותר אוטובוסים בסוף שבוע (23–24.1). לבדוק את הלוח."
+      ]
+    },
+    {
+      "id": "s-matsushima",
+      "region": "sendai",
+      "tag": "מפרץ",
+      "title": "מצושימה",
+      "sub": "שיט בין איים ומקדש זן",
+      "stops": [
+        "matsushima",
+        "zuiganji"
+      ],
+      "time": "חצי יום עד יום",
+      "from": "JR Senseki ל־Matsushima-Kaigan, כ־40 דקות",
+      "summary": "שיט של 50 דקות בין האיים, מקדש Zuiganji, ה־Godaido והגשר האדום ל־Fukuurajima. בחורף עונת הצדפות.",
+      "tips": [
+        "ברוח חזקה השיט יכול להתבטל."
+      ]
+    },
+    {
+      "id": "s-hiraizumi",
+      "region": "sendai",
+      "tag": "טבע ומורשת",
+      "title": "הירייזומי ונקיק Geibikei",
+      "sub": "אולם מוזהב וסירה מחוממת בשלג",
+      "stops": [
+        "chusonji",
+        "geibikei"
+      ],
+      "time": "יום",
+      "from": "שינקנסן לאיצ׳ינוסקי (כ־30 דקות) ומשם אוטובוס או רכבת",
+      "summary": "בבוקר מתחם המקדשים Chūson-ji עם האולם המוזהב, ואחר הצהריים שיט בנקיק Geibikei בסירה עם שולחנות מחוממים.",
+      "tips": [
+        "לבדוק שהסירות המחוממות (kotatsu) פועלות בסוף ינואר."
+      ]
+    },
+    {
+      "id": "s-city",
+      "region": "sendai",
+      "tag": "העיר",
+      "title": "סנדאי העיר",
+      "sub": "מקדשים, תצפית וגיוטאן",
+      "stops": [
+        "osaki-hachimangu",
+        "zuihoden",
+        "aoba-castle",
+        "sendai-arcades"
+      ],
+      "time": "חצי יום עד יום",
+      "from": "אוטובוס התיירים Loople מהתחנה",
+      "summary": "מקדש Ōsaki Hachimangū, המאוזוליאום Zuihōden, תצפית מאתר טירת Aoba, ובערב הרחובות המקורים עם גיוטאן."
+    },
+    {
+      "id": "s-naruko",
+      "region": "sendai",
+      "tag": "אונסן",
+      "title": "Naruko Onsen",
+      "sub": "עיירת מעיינות ונקיק",
+      "stops": [
+        "naruko"
+      ],
+      "time": "יום",
+      "from": "שינקנסן ל־Furukawa וקו JR Rikuu East, כשעה וחצי",
+      "summary": "עיירת אונסן ותיקה עם בובות kokeshi, רחצת יום, ותצפית על הנקיק מהגשר.",
+      "tips": [
+        "בחורף חלק משבילי הנקיק סגורים. לבדוק לפני."
+      ]
+    },
+    {
+      "id": "s-whisky",
+      "region": "sendai",
+      "tag": "רגוע",
+      "title": "מזקקת Nikka ו־Sakunami",
+      "sub": "ויסקי ואונסן בעמק",
+      "stops": [
+        "miyagikyo",
+        "sakunami"
+      ],
+      "time": "חצי יום עד יום",
+      "from": "קו Senzan ל־Sakunami, כ־40 דקות",
+      "summary": "סיור וטעימות במזקקת Nikka Miyagikyo, ואחר כך אונסן ב־Sakunami.",
+      "tips": [
+        "לסיור במזקקה צריך להזמין מראש."
+      ]
     }
   ],
-  "routesNote": "מסלולי יום בטוקיו. כל יום פנוי בוחרים מסלול (מכאן או מעמוד היום), והאתר מראה את התחנות ביום שבחרתם. PokéPark ב־1.2 קבוע."
+  "routesNote": "מסלולי יום בסנדאי ובטוקיו. בכל יום פנוי בוחרים מסלול (מכאן או מעמוד היום). בסנדאי כבר מוצעת בחירה ברירת מחדל, ואפשר להחליף."
 }

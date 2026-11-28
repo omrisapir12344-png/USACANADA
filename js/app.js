@@ -196,7 +196,7 @@
   };
 
   // free days can take a day-route picked from the routes list (stored per device, synced)
-  const pickOf = (date) => (LS.get('tg.routePick', {}) || {})[date] || '';
+  const pickOf = (date) => { const m = LS.get('tg.routePick', {}) || {}; return date in m ? m[date] : (D.days.find(x => x.date === date)?.defaultRoute || ''); };
   const routesFor = (rid) => (D.routes || []).filter(x => !x.region || x.region === rid);
   const routeChooser = (base) => {
     const list = base.type === 'free' ? routesFor(base.region) : []; if (!list.length) return '';
@@ -522,13 +522,13 @@
   };
   V.more_routes = () => {
     const picks = LS.get('tg.routePick', {}) || {};
-    const daysOf = (id) => Object.entries(picks).filter(([, v]) => v === id).map(([k]) => fDay(k));
+    const daysOf = (id) => D.days.filter(x => x.type === 'free' && pickOf(x.date) === id).map(x => fDay(x.date));
     return `${pagehead('לבחירה', 'מסלולי יום', '#/more')}<div class="body" style="padding-top:8px">
       <p class="lead" style="margin-top:0">${esc(D.routesNote || 'בוחרים מסלול לכל יום פנוי. הבחירה נשמרת ועוברת בסנכרון.')}</p>
-      ${(D.routes || []).map(o => { const im = o.stops.map(firstImg).find(Boolean), on = daysOf(o.id);
+      ${D.regions.filter(rg => (D.routes || []).some(o => o.region === rg.id)).map(rg => `<div class="h2 bh"><span>${esc(rg.name)}</span><small>${(D.routes || []).filter(o => o.region === rg.id).length} מסלולים</small></div>` + (D.routes || []).filter(o => o.region === rg.id).map(o => { const im = o.stops.map(firstImg).find(Boolean), on = daysOf(o.id);
         return `<a class="sect rcard" href="#/plan/${o.id}"><span class="rimg" style="${bg(im)}"></span><div class="g"><span class="rtag">${esc(o.tag || '')}</span><b>${esc(o.title)}</b>
           <div class="small muted">${esc(o.sub || '')}</div><div class="tiny">${esc(o.stops.map(s => point(s)?.name).filter(Boolean).join(' · '))}</div>
-          ${on.length ? `<span class="badge b-ok">נבחר ל־${esc(on.join(', '))}</span>` : ''}</div></a>`; }).join('')}</div>`;
+          ${on.length ? `<span class="badge b-ok">נבחר ל־${esc(on.join(', '))}</span>` : ''}</div></a>`; }).join('')).join('')}</div>`;
   };
   V.plan = (id) => {
     const o = (D.routes || []).find(x => x.id === id); if (!o) return pagehead('', 'המסלול לא נמצא', '#/more/routes');
@@ -542,12 +542,12 @@
         <div class="h2 bh"><span>התחנות</span><small>${o.stops.length}</small></div>
         <div class="list">${o.stops.map(point).filter(Boolean).map((p, k) => `<a class="li" href="#/point/${p.id}">${firstImg(p.id) ? `<img src="${esc(firstImg(p.id).file)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="g"><b>${k + 1}. ${esc(p.name)}</b><div class="s">${esc([p.visit, p.see].filter(Boolean).join(' · '))}</div></div>${I('chev', 'i chev')}</a>`).join('')}</div>
         <a class="btn" style="width:100%;margin-top:10px" href="${gDir(o.stops, o.mode || 'transit')}" target="_blank" rel="noopener">${I('pin')}המסלול בגוגל מפות</a>
-        ${free.length ? `<div class="sect" style="margin-top:12px"><h4>${I('cal')}לבחור ליום</h4><div class="aact">${free.map(x => `<button data-assign="${x.date}" class="${picks[x.date] === o.id ? 'go' : ''}">${esc(fDay(x.date))}${picks[x.date] === o.id ? ' ✓' : ''}</button>`).join('')}</div>
+        ${free.length ? `<div class="sect" style="margin-top:12px"><h4>${I('cal')}לבחור ליום</h4><div class="aact">${free.map(x => `<button data-assign="${x.date}" class="${pickOf(x.date) === o.id ? 'go' : ''}">${esc(fDay(x.date))}${pickOf(x.date) === o.id ? ' ✓' : ''}</button>`).join('')}</div>
           <p class="tiny" style="margin-top:6px">לחיצה נוספת מבטלת. ימים שכבר נבחר להם מסלול אחר יוחלפו.</p></div>` : ''}
       </div>`;
   };
   V.plan.after = (id) => {
-    view.querySelectorAll('[data-assign]').forEach(b => b.addEventListener('click', () => { const m = LS.get('tg.routePick', {}) || {}, dt = b.dataset.assign; m[dt] = m[dt] === id ? '' : id; LS.set('tg.routePick', m); route(); }));
+    view.querySelectorAll('[data-assign]').forEach(b => b.addEventListener('click', () => { const m = LS.get('tg.routePick', {}) || {}, dt = b.dataset.assign; m[dt] = pickOf(dt) === id ? '' : id; LS.set('tg.routePick', m); route(); }));
   };
   V.more_budget = () => {
     const user = LS.get('tg.rates', {}) || {}, R = { ILS: 1 }; CURS().forEach(c => { if (c !== 'ILS') R[c] = +user[c] || D.budget.rates?.[c] || 0; });
