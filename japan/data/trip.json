@@ -123,7 +123,7 @@
       "arrive": "שינקנסן יאמגאטה מקמינויאמה אונסן ישר לטוקיו.",
       "lodging": "Shinjuku Prince Hotel, ליד תחנת שינג׳וקו. 6 לילות, משלמים במלון.",
       "lodgingStatus": "booked",
-      "summary": "פעם שלישית בטוקיו, אז בלי הקלאסיקות: ערב בשינג׳וקו, שיבויה עם שימוקיטזאווה, יום באקיהברה, PokéPark KANTO ו־teamLab. יום אחד נשאר חופשי.",
+      "summary": "פעם שלישית בטוקיו: 15 מסלולי יום לבחירה, ובכל יום פנוי בוחרים מה בא לכם. PokéPark KANTO ב־1.2 קבוע.",
       "clothing": {
         "summary": "קר ויבש, בערך 2°–10°.",
         "bring": [
@@ -132,8 +132,8 @@
         ]
       },
       "beforeYouGo": [
-        "כרטיסים ל־PokéPark KANTO",
-        "כרטיסים ל־teamLab",
+        "כרטיסים ל־PokéPark KANTO (חובה)",
+        "במסלולים שבחרתם: teamLab, ג׳יבלי או Pokémon Café מזמינים מראש",
         "תשלום במלון בהגעה"
       ],
       "transfer": "LY92 מנריטה ב־4.2"
@@ -831,9 +831,7 @@
       "imageMatch": [
         "shibuya"
       ],
-      "days": [
-        "2027-01-30"
-      ]
+      "days": []
     },
     {
       "id": "shimokitazawa",
@@ -851,9 +849,7 @@
       "imageMatch": [
         "shimokitazawa"
       ],
-      "days": [
-        "2027-01-30"
-      ]
+      "days": []
     },
     {
       "id": "akihabara",
@@ -914,9 +910,7 @@
         "weatherAlt": "מקום מקורה ברובו, מתאים גם בגשם.",
         "links": []
       },
-      "days": [
-        "2027-01-31"
-      ]
+      "days": []
     },
     {
       "id": "pokepark",
@@ -1006,10 +1000,7 @@
       "imageMatch": [
         "sunshine"
       ],
-      "days": [
-        "2027-02-02",
-        "2027-02-03"
-      ]
+      "days": []
     },
     {
       "id": "teamlab-planets",
@@ -1028,9 +1019,7 @@
         "teamlab"
       ],
       "summary": "אם עוד לא הייתם. כרטיסים לשעה מסוימת, מראש.",
-      "days": [
-        "2027-02-02"
-      ]
+      "days": []
     },
     {
       "id": "teamlab-borderless",
@@ -1049,9 +1038,549 @@
         "teamlab"
       ],
       "summary": "אם הייתם ב־Planets או במיקום הישן ב־Odaiba. כרטיסים מראש.",
-      "days": [
-        "2027-02-02"
-      ]
+      "days": []
+    },
+    {
+      "id": "shinjuku-gyoen",
+      "name": "גן שינג׳וקו גיואן",
+      "nameEn": "Shinjuku Gyoen garden",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.6852,
+      "lng": 139.7101,
+      "see": "גן ענק ושקט באמצע העיר, עם חממה. בסוף ינואר לפעמים מתחילה פריחת שזיפים",
+      "visit": "1.5–2 שעות",
+      "sub": "שינג׳וקו",
+      "imageQuery": "Shinjuku Gyoen garden",
+      "imageMatch": [
+        "shinjuku gyoen",
+        "gyoen"
+      ],
+      "days": []
+    },
+    {
+      "id": "meiji-jingu",
+      "name": "מקדש מייג׳י",
+      "nameEn": "Meiji Jingu shrine",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6764,
+      "lng": 139.6993,
+      "see": "מקדש שינטו ביער ענק, ליד הראג׳וקו",
+      "visit": "1 שעה",
+      "sub": "הראג׳וקו",
+      "imageQuery": "Meiji Jingu shrine",
+      "imageMatch": [
+        "meiji"
+      ],
+      "days": []
+    },
+    {
+      "id": "takeshita",
+      "name": "רחוב Takeshita",
+      "nameEn": "Takeshita Street Harajuku",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6716,
+      "lng": 139.7031,
+      "see": "הרחוב הצבעוני של הראג׳וקו: אופנה, קרפים וממתקים",
+      "visit": "45 דק׳",
+      "sub": "הראג׳וקו",
+      "imageQuery": "Takeshita Street Harajuku",
+      "imageMatch": [
+        "takeshita"
+      ],
+      "days": []
+    },
+    {
+      "id": "omotesando",
+      "name": "שדרות Omotesando",
+      "nameEn": "Omotesando avenue",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6654,
+      "lng": 139.712,
+      "see": "שדרה עם אדריכלות מודרנית וחנויות מעצבים, ובסמטאות הצדדיות (Ura-Harajuku) חנויות קטנות",
+      "visit": "1 שעה",
+      "sub": "בין הראג׳וקו לשיבויה",
+      "imageQuery": "Omotesando avenue",
+      "imageMatch": [
+        "omotesando"
+      ],
+      "days": []
+    },
+    {
+      "id": "shibuya-parco",
+      "name": "Shibuya Parco: Nintendo ו־Pokémon Center",
+      "nameEn": "Shibuya Parco Nintendo Tokyo Pokemon Center",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6619,
+      "lng": 139.6985,
+      "see": "בקומה 6: Nintendo Tokyo ו־Pokémon Center Shibuya",
+      "visit": "1 שעה",
+      "sub": "שיבויה",
+      "imageQuery": "Shibuya Parco",
+      "imageMatch": [
+        "parco"
+      ],
+      "days": []
+    },
+    {
+      "id": "gotokuji",
+      "name": "מקדש Gotokuji",
+      "nameEn": "Gotokuji temple maneki neko",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6487,
+      "lng": 139.6474,
+      "see": "מקדש שקט עם אלפי פסלוני חתולי מזל (maneki-neko)",
+      "visit": "45 דק׳",
+      "sub": "סטאגאיה",
+      "imageQuery": "Gotokuji temple maneki neko",
+      "imageMatch": [
+        "gotokuji",
+        "gōtoku"
+      ],
+      "days": []
+    },
+    {
+      "id": "nakano-broadway",
+      "name": "Nakano Broadway",
+      "nameEn": "Nakano Broadway",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7092,
+      "lng": 139.6656,
+      "see": "קניון ישן עם עשרות חנויות אספנות: אנימה, צעצועים, משחקי רטרו וקלפים. אותנטי יותר מאקיהברה",
+      "visit": "2–3 שעות",
+      "sub": "נאקאנו, 5 דקות משינג׳וקו",
+      "imageQuery": "Nakano Broadway",
+      "imageMatch": [
+        "nakano"
+      ],
+      "days": []
+    },
+    {
+      "id": "koenji",
+      "name": "Kōenji",
+      "nameEn": "Koenji Tokyo",
+      "region": "tokyo",
+      "kind": "city",
+      "lat": 35.7054,
+      "lng": 139.6496,
+      "see": "שכונת וינטג׳ ומוזיקה, עם ברים קטנים ובתי קפה",
+      "visit": "1–2 שעות",
+      "sub": "תחנה אחת מנאקאנו",
+      "imageQuery": "Koenji Tokyo",
+      "imageMatch": [
+        "koenji",
+        "kōenji"
+      ],
+      "days": []
+    },
+    {
+      "id": "sensoji",
+      "name": "Sensō-ji, אסאקוסה",
+      "nameEn": "Sensoji temple Asakusa",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7148,
+      "lng": 139.7967,
+      "see": "המקדש העתיק של טוקיו, עם רחוב Nakamise. ב־3.2 (סטסובון) זורקים כאן פולים לגירוש שדים",
+      "visit": "1–1.5 שעות",
+      "sub": "אסאקוסה",
+      "imageQuery": "Sensoji temple Asakusa",
+      "imageMatch": [
+        "sensō-ji",
+        "sensoji",
+        "senso-ji"
+      ],
+      "days": []
+    },
+    {
+      "id": "kappabashi",
+      "name": "Kappabashi",
+      "nameEn": "Kappabashi kitchen street",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.713,
+      "lng": 139.788,
+      "see": "רחוב שכולו כלי מטבח, סכינים יפניים ודגמי אוכל מפלסטיק",
+      "visit": "1 שעה",
+      "sub": "10 דקות הליכה מאסאקוסה",
+      "imageQuery": "Kappabashi kitchen street",
+      "imageMatch": [
+        "kappabashi"
+      ],
+      "days": []
+    },
+    {
+      "id": "ueno-ameyoko",
+      "name": "Ueno ו־Ameyoko",
+      "nameEn": "Ameyoko market Ueno",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7101,
+      "lng": 139.7745,
+      "see": "שוק רחוב ססגוני מתחת לפסי הרכבת, ופארק אואנו",
+      "visit": "1–2 שעות",
+      "sub": "אואנו",
+      "imageQuery": "Ameyoko market Ueno",
+      "imageMatch": [
+        "ameyoko",
+        "ameya"
+      ],
+      "days": []
+    },
+    {
+      "id": "yanaka",
+      "name": "Yanaka Ginza",
+      "nameEn": "Yanaka Ginza Tokyo",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7266,
+      "lng": 139.7671,
+      "see": "רחוב קניות ישן ושקט, חתולים ובתי עץ. טוקיו של לפני 60 שנה",
+      "visit": "1–2 שעות",
+      "sub": "Yanesen",
+      "imageQuery": "Yanaka Ginza Tokyo",
+      "imageMatch": [
+        "yanaka"
+      ],
+      "days": []
+    },
+    {
+      "id": "nezu-shrine",
+      "name": "מקדש Nezu",
+      "nameEn": "Nezu Shrine Tokyo",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7202,
+      "lng": 139.7605,
+      "see": "מקדש עם מנהרת שערי טורי אדומים, בלי ההמונים של קיוטו",
+      "visit": "45 דק׳",
+      "sub": "Yanesen",
+      "imageQuery": "Nezu Shrine Tokyo",
+      "imageMatch": [
+        "nezu"
+      ],
+      "days": []
+    },
+    {
+      "id": "kagurazaka",
+      "name": "Kagurazaka",
+      "nameEn": "Kagurazaka Tokyo",
+      "region": "tokyo",
+      "kind": "city",
+      "lat": 35.7018,
+      "lng": 139.74,
+      "see": "סמטאות אבן עם בתי תה ומסעדות קטנות. תחושה של קיוטו בתוך העיר",
+      "visit": "1.5–2 שעות",
+      "sub": "אידאבאשי",
+      "imageQuery": "Kagurazaka Tokyo",
+      "imageMatch": [
+        "kagurazaka"
+      ],
+      "days": []
+    },
+    {
+      "id": "koishikawa",
+      "name": "גן Koishikawa Kōrakuen",
+      "nameEn": "Koishikawa Korakuen garden",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.7056,
+      "lng": 139.7495,
+      "see": "אחד הגנים היפניים העתיקים בעיר. בסוף ינואר ובפברואר פריחת שזיפים (לא מובטח)",
+      "visit": "1 שעה",
+      "sub": "אידאבאשי",
+      "imageQuery": "Koishikawa Korakuen garden",
+      "imageMatch": [
+        "koishikawa",
+        "kōrakuen",
+        "korakuen"
+      ],
+      "days": []
+    },
+    {
+      "id": "tsukiji",
+      "name": "השוק החיצוני של Tsukiji",
+      "nameEn": "Tsukiji Outer Market",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6655,
+      "lng": 139.7707,
+      "see": "דוכני סושי, טמאגויאקי ופירות ים. מגיעים בבוקר",
+      "visit": "1.5 שעות",
+      "sub": "צוקיג׳י",
+      "imageQuery": "Tsukiji Outer Market",
+      "imageMatch": [
+        "tsukiji"
+      ],
+      "days": []
+    },
+    {
+      "id": "ginza",
+      "name": "גינזה",
+      "nameEn": "Ginza Tokyo",
+      "region": "tokyo",
+      "kind": "city",
+      "lat": 35.6717,
+      "lng": 139.765,
+      "see": "שדרות הקניות היוקרתיות, Itoya לכלי כתיבה, ו־Ginza Six",
+      "visit": "1–2 שעות",
+      "sub": "גינזה",
+      "imageQuery": "Ginza Tokyo",
+      "imageMatch": [
+        "ginza"
+      ],
+      "days": []
+    },
+    {
+      "id": "tsukishima",
+      "name": "Tsukishima, רחוב המונג׳ה",
+      "nameEn": "Tsukishima Monja Street",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6627,
+      "lng": 139.7826,
+      "see": "רחוב שלם של מסעדות מונג׳ה, מעין פנקייק שמכינים לבד על פלטה",
+      "visit": "ארוחה",
+      "sub": "צוקישימה",
+      "imageQuery": "Tsukishima Monja Street",
+      "imageMatch": [
+        "tsukishima"
+      ],
+      "days": []
+    },
+    {
+      "id": "tokyo-tower",
+      "name": "מגדל טוקיו",
+      "nameEn": "Tokyo Tower",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.6586,
+      "lng": 139.7454,
+      "see": "המגדל האדום, עם תצפית",
+      "visit": "1 שעה",
+      "sub": "מינאטו",
+      "imageQuery": "Tokyo Tower",
+      "imageMatch": [
+        "tokyo tower"
+      ],
+      "days": []
+    },
+    {
+      "id": "zojoji",
+      "name": "מקדש Zōjō-ji",
+      "nameEn": "Zojoji temple Tokyo Tower",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6575,
+      "lng": 139.7484,
+      "see": "מקדש גדול למרגלות מגדל טוקיו, עם שורות פסלי ג׳יזו. גם כאן טקס סטסובון ב־3.2",
+      "visit": "45 דק׳",
+      "sub": "מינאטו",
+      "imageQuery": "Zojoji temple Tokyo Tower",
+      "imageMatch": [
+        "zōjō-ji",
+        "zojoji",
+        "zōjōji"
+      ],
+      "days": []
+    },
+    {
+      "id": "toyosu-market",
+      "name": "שוק Toyosu",
+      "nameEn": "Toyosu Market",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6457,
+      "lng": 139.7857,
+      "see": "שוק הדגים החדש. בבוקר מוקדם רואים את מכירת הטונה מחלון התצפית",
+      "visit": "1–2 שעות",
+      "sub": "טויוסו",
+      "imageQuery": "Toyosu Market",
+      "imageMatch": [
+        "toyosu"
+      ],
+      "days": []
+    },
+    {
+      "id": "odaiba",
+      "name": "אודאיבה, פסל החירות וגשר הקשת",
+      "nameEn": "Odaiba Rainbow Bridge Statue of Liberty",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.628,
+      "lng": 139.7714,
+      "see": "טיילת עם פסל החירות ונוף לגשר הקשת. הכי יפה בערב",
+      "visit": "1–2 שעות",
+      "sub": "אודאיבה",
+      "imageQuery": "Odaiba Rainbow Bridge night",
+      "imageMatch": [
+        "odaiba",
+        "rainbow bridge"
+      ],
+      "days": []
+    },
+    {
+      "id": "inokashira",
+      "name": "פארק Inokashira, קיצ׳יג׳וג׳י",
+      "nameEn": "Inokashira Park Kichijoji",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.6997,
+      "lng": 139.5735,
+      "see": "פארק עם אגם וסירות, ושכונה נעימה עם בתי קפה",
+      "visit": "1–2 שעות",
+      "sub": "קיצ׳יג׳וג׳י, כ־15 דקות משינג׳וקו",
+      "imageQuery": "Inokashira Park Kichijoji",
+      "imageMatch": [
+        "inokashira"
+      ],
+      "days": []
+    },
+    {
+      "id": "ghibli",
+      "name": "מוזיאון ג׳יבלי",
+      "nameEn": "Ghibli Museum Mitaka",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6962,
+      "lng": 139.5704,
+      "see": "מוזיאון הסטודיו של מיאזאקי (טוטורו, המסע המופלא). כרטיסים רק מראש",
+      "visit": "2 שעות",
+      "sub": "מיטאקה, ליד פארק Inokashira",
+      "imageQuery": "Ghibli Museum Mitaka",
+      "imageMatch": [
+        "ghibli"
+      ],
+      "days": []
+    },
+    {
+      "id": "takao",
+      "name": "הר Takao",
+      "nameEn": "Mount Takao",
+      "region": "tokyo",
+      "kind": "trail",
+      "lat": 35.6251,
+      "lng": 139.2437,
+      "see": "הר מיוער עם מסלולים קלים, רכבל ומקדש. ביום צלול רואים את פוג׳י",
+      "visit": "יום",
+      "sub": "כשעה בקו Keio משינג׳וקו",
+      "imageQuery": "Mount Takao",
+      "imageMatch": [
+        "takao"
+      ],
+      "hike": true,
+      "days": []
+    },
+    {
+      "id": "nakameguro",
+      "name": "נאקה־מגורו",
+      "nameEn": "Nakameguro canal",
+      "region": "tokyo",
+      "kind": "city",
+      "lat": 35.644,
+      "lng": 139.699,
+      "see": "תעלה עם בתי קפה וחנויות קטנות",
+      "visit": "1 שעה",
+      "sub": "מגורו",
+      "imageQuery": "Nakameguro canal",
+      "imageMatch": [
+        "nakameguro",
+        "meguro"
+      ],
+      "days": []
+    },
+    {
+      "id": "daikanyama",
+      "name": "דאיקניאמה",
+      "nameEn": "Daikanyama T-Site",
+      "region": "tokyo",
+      "kind": "city",
+      "lat": 35.6486,
+      "lng": 139.7031,
+      "see": "שכונה רגועה עם חנות הספרים T-Site ובוטיקים",
+      "visit": "1 שעה",
+      "sub": "בין נאקה־מגורו לשיבויה",
+      "imageQuery": "Daikanyama T-Site",
+      "imageMatch": [
+        "daikanyama"
+      ],
+      "days": []
+    },
+    {
+      "id": "ebisu",
+      "name": "אביסו",
+      "nameEn": "Ebisu Garden Place",
+      "region": "tokyo",
+      "kind": "city",
+      "lat": 35.6467,
+      "lng": 139.7101,
+      "see": "שכונה עם מסעדות טובות ו־Ebisu Garden Place",
+      "visit": "1 שעה",
+      "sub": "אביסו",
+      "imageQuery": "Ebisu Garden Place",
+      "imageMatch": [
+        "ebisu"
+      ],
+      "days": []
+    },
+    {
+      "id": "shibamata",
+      "name": "Shibamata",
+      "nameEn": "Shibamata Taishakuten",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7584,
+      "lng": 139.8771,
+      "see": "רחוב ישן ומקדש עם גילופי עץ מדהימים. מעט תיירים",
+      "visit": "2–3 שעות",
+      "sub": "מזרח טוקיו, כ־50 דקות",
+      "imageQuery": "Shibamata Taishakuten",
+      "imageMatch": [
+        "shibamata",
+        "taishakuten"
+      ],
+      "days": []
+    },
+    {
+      "id": "pokemon-cafe",
+      "name": "Pokémon Café",
+      "nameEn": "Pokemon Cafe Nihonbashi",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6823,
+      "lng": 139.7738,
+      "see": "מסעדה בעיצוב פוקימון, עם הופעה של פיקאצ׳ו. הזמנה כחודש מראש",
+      "visit": "1.5 שעות",
+      "sub": "ניהונבאשי",
+      "imageQuery": "Nihonbashi Takashimaya",
+      "imageMatch": [
+        "takashimaya",
+        "nihonbashi"
+      ],
+      "days": []
+    },
+    {
+      "id": "kanda-myojin",
+      "name": "מקדש Kanda Myōjin",
+      "nameEn": "Kanda Myojin shrine",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.702,
+      "lng": 139.7679,
+      "see": "מקדש צבעוני ליד אקיהברה, אהוב על חובבי אנימה. גם כאן טקס סטסובון ב־3.2",
+      "visit": "30–45 דק׳",
+      "sub": "ליד אקיהברה",
+      "imageQuery": "Kanda Myojin shrine",
+      "imageMatch": [
+        "kanda"
+      ],
+      "days": []
     }
   ],
   "days": [
@@ -1192,27 +1721,21 @@
     },
     {
       "date": "2027-01-30",
-      "type": "explore",
+      "type": "free",
       "region": "tokyo",
-      "title": "שיבויה",
-      "points": [
-        "shibuya-crossing",
-        "shimokitazawa"
-      ],
+      "title": "טוקיו: מסלול לבחירה",
+      "points": [],
       "lodging": "tokyo",
-      "summary": "בצהריים שימוקיטזאווה (וינטג׳ וקפה, 5 דקות ברכבת), ואחר הצהריים צומת שיבויה ו־Miyashita Park."
+      "summary": "בוחרים מסלול מהרשימה. התחנות יופיעו כאן."
     },
     {
       "date": "2027-01-31",
-      "type": "explore",
+      "type": "free",
       "region": "tokyo",
-      "title": "אקיהברה",
-      "points": [
-        "akihabara"
-      ],
+      "title": "טוקיו: מסלול לבחירה",
+      "points": [],
       "lodging": "tokyo",
-      "summary": "אלקטרוניקה, אנימה, משחקי רטרו וקלפי פוקימון. מגיעים ב־JR משינג׳וקו, כ־20 דקות.",
-      "notes": "לקניות מעל סכום מינימלי יש פטור ממס, צריך להציג דרכון."
+      "summary": "בוחרים מסלול מהרשימה. התחנות יופיעו כאן."
     },
     {
       "date": "2027-02-01",
@@ -1228,28 +1751,22 @@
     },
     {
       "date": "2027-02-02",
-      "type": "explore",
+      "type": "free",
       "region": "tokyo",
-      "title": "teamLab",
-      "points": [
-        "teamlab-borderless",
-        "teamlab-planets",
-        "pokemon-center"
-      ],
+      "title": "טוקיו: מסלול לבחירה",
+      "points": [],
       "lodging": "tokyo",
-      "summary": "teamLab לפי מה שלא ראיתם: Borderless ב־Azabudai Hills, או Planets בטויוסו. ביום חול פחות עמוס. אחר הצהריים חופשי.",
-      "notes": "כרטיסים לשעה מסוימת, מראש באתר הרשמי."
+      "summary": "בוחרים מסלול מהרשימה. התחנות יופיעו כאן."
     },
     {
       "date": "2027-02-03",
       "type": "free",
       "region": "tokyo",
-      "title": "טוקיו, יום חופשי",
-      "points": [
-        "pokemon-center"
-      ],
+      "title": "טוקיו: מסלול לבחירה",
+      "points": [],
       "lodging": "tokyo",
-      "summary": "יום לתוכנית שלכם. אם בא לכם עוד פוקימון: Pokémon Center Mega Tokyo באיקבוקורו."
+      "summary": "בוחרים מסלול מהרשימה. התחנות יופיעו כאן.",
+      "notes": "היום סטסובון: במקדשים זורקים פולים לגירוש שדים (Sensō-ji, Zōjō-ji, Kanda Myōjin). לאמת את התאריך והשעות."
     },
     {
       "date": "2027-02-04",
@@ -1454,11 +1971,25 @@
     },
     {
       "id": "t-teamlab",
-      "title": "לקנות כרטיסים ל־teamLab (2.2)",
+      "title": "אם בוחרים מסלול teamLab: לקנות כרטיסים מראש",
       "category": "הזמנות",
-      "status": "toclose",
-      "notes": "Borderless או Planets, לפי מה שלא הייתם. כרטיסים לשעה מסוימת באתר הרשמי.",
+      "status": "planning",
+      "notes": "כרטיסים לשעה מסוימת באתר הרשמי.",
       "url": "https://www.teamlab.art/"
+    },
+    {
+      "id": "t-ghibli",
+      "title": "אם בוחרים במוזיאון ג׳יבלי: לקנות כרטיסים",
+      "category": "הזמנות",
+      "status": "planning",
+      "notes": "רק מראש. בדרך כלל נפתחים בתחילת החודש הקודם (לבדוק באתר הרשמי)."
+    },
+    {
+      "id": "t-pokecafe",
+      "title": "אם בוחרים ב־Pokémon Café: להזמין מקום",
+      "category": "הזמנות",
+      "status": "planning",
+      "notes": "כחודש מראש. המקומות נגמרים מהר."
     }
   ],
   "entry": {
@@ -1617,11 +2148,11 @@
       "name": "teamLab Borderless או Planets",
       "region": "tokyo",
       "point": "teamlab-borderless",
-      "date": "2027-02-02",
+      "date": null,
       "booking": "required",
-      "status": "toclose",
+      "status": "option",
       "url": "https://www.teamlab.art/",
-      "notes": "כרטיסים לשעה מסוימת, מראש."
+      "notes": "במסלולי teamLab ו־המפרץ. כרטיסים לשעה מסוימת, מראש."
     }
   ],
   "budget": {
@@ -1970,5 +2501,265 @@
     "items": []
   },
   "packingNote": "הכמויות לשבוע עם כביסה באמצע.",
-  "baggageNote": "בפרימיום: 2 מזוודות לנוסע."
+  "baggageNote": "בפרימיום: 2 מזוודות לנוסע.",
+  "routes": [
+    {
+      "id": "r-harajuku",
+      "region": "tokyo",
+      "tag": "קלאסי",
+      "title": "הראג׳וקו ושיבויה",
+      "sub": "מקדש ביער, אופנה ופוקימון",
+      "stops": [
+        "meiji-jingu",
+        "takeshita",
+        "omotesando",
+        "shibuya-parco",
+        "shibuya-crossing"
+      ],
+      "mode": "walking",
+      "time": "יום, הכול ברגל",
+      "from": "JR Yamanote משינג׳וקו להראג׳וקו, 4 דקות",
+      "summary": "מתחילים במקדש מייג׳י ביער, יורדים לרחוב Takeshita, הולכים בשדרות Omotesando ובסמטאות של Ura-Harajuku, ומסיימים בשיבויה: Nintendo ו־Pokémon Center ב־Parco, ואז הצומת.",
+      "tips": [
+        "בסוף שבוע Takeshita צפוף מאוד. ביום חול נעים יותר."
+      ]
+    },
+    {
+      "id": "r-collectors",
+      "region": "tokyo",
+      "tag": "פוקימון ואספנות",
+      "title": "אקיהברה ו־Nakano Broadway",
+      "sub": "אנימה, רטרו וקלפים",
+      "stops": [
+        "nakano-broadway",
+        "koenji",
+        "kanda-myojin",
+        "akihabara"
+      ],
+      "time": "יום",
+      "from": "JR Chuo משינג׳וקו לנאקאנו, 5 דקות. משם לאקיהברה כ־20 דקות",
+      "summary": "בבוקר Nakano Broadway, הגן־עדן של האספנים, ו־Kōenji הוינטג׳ית ליד. אחר הצהריים אקיהברה, עם עצירה במקדש Kanda Myōjin.",
+      "tips": [
+        "לקניות מעל סכום מינימלי יש פטור ממס עם דרכון.",
+        "חלק מהחנויות ב־Nakano Broadway נפתחות רק בצהריים."
+      ]
+    },
+    {
+      "id": "r-pokemon",
+      "region": "tokyo",
+      "tag": "פוקימון",
+      "title": "יום פוקימון בעיר",
+      "sub": "Pokémon Café ושתי חנויות ענק",
+      "stops": [
+        "pokemon-cafe",
+        "pokemon-center",
+        "shibuya-parco"
+      ],
+      "time": "יום",
+      "from": "מטרו לניהונבאשי, ואחר כך לאיקבוקורו ולשיבויה",
+      "summary": "ארוחה ב־Pokémon Café בניהונבאשי, Pokémon Center Mega Tokyo באיקבוקורו, ובערב Pokémon Center ו־Nintendo בשיבויה.",
+      "tips": [
+        "ל־Pokémon Café מזמינים מקום כחודש מראש, והמקומות נגמרים מהר."
+      ]
+    },
+    {
+      "id": "r-asakusa",
+      "region": "tokyo",
+      "tag": "טוקיו הישנה",
+      "title": "אסאקוסה, Kappabashi ואואנו",
+      "sub": "מקדשים, סכינים ושוק",
+      "stops": [
+        "sensoji",
+        "kappabashi",
+        "ueno-ameyoko"
+      ],
+      "time": "יום",
+      "from": "מטרו Ginza Line לאסאקוסה",
+      "summary": "Sensō-ji ורחוב Nakamise בבוקר, הליכה ל־Kappabashi לסכינים וכלי מטבח, ואחר הצהריים השוק של Ameyoko באואנו.",
+      "tips": [
+        "ב־3.2 (סטסובון) יש ב־Sensō-ji טקס זריקת פולים. לבדוק את השעות ואת התאריך המדויק."
+      ]
+    },
+    {
+      "id": "r-yanesen",
+      "region": "tokyo",
+      "tag": "שקט",
+      "title": "Yanaka ו־Nezu",
+      "sub": "טוקיו של פעם, בלי תיירים",
+      "stops": [
+        "yanaka",
+        "nezu-shrine",
+        "ueno-ameyoko"
+      ],
+      "mode": "walking",
+      "time": "חצי יום עד יום",
+      "from": "JR Yamanote ל־Nippori",
+      "summary": "מתחילים ברחוב Yanaka Ginza ובבית הקברות השקט, ממשיכים למנהרת השערים האדומים במקדש Nezu, ומסיימים בפארק אואנו."
+    },
+    {
+      "id": "r-kagurazaka",
+      "region": "tokyo",
+      "tag": "שזיפים וסמטאות",
+      "title": "Kagurazaka ו־Koishikawa",
+      "sub": "גן יפני וסמטאות אבן",
+      "stops": [
+        "koishikawa",
+        "kagurazaka"
+      ],
+      "mode": "walking",
+      "time": "חצי יום",
+      "from": "JR Chuo/Sobu לאידאבאשי",
+      "summary": "בבוקר גן Koishikawa Kōrakuen, אולי עם פריחת שזיפים, ואחר הצהריים הסמטאות של Kagurazaka עם בתי תה ומסעדות קטנות."
+    },
+    {
+      "id": "r-food",
+      "region": "tokyo",
+      "tag": "אוכל",
+      "title": "Tsukiji, גינזה ו־Tsukishima",
+      "sub": "סושי בבוקר, מונג׳ה בערב",
+      "stops": [
+        "tsukiji",
+        "ginza",
+        "tsukishima"
+      ],
+      "time": "יום",
+      "from": "מטרו Hibiya Line לצוקיג׳י",
+      "summary": "ארוחת בוקר בשוק החיצוני של Tsukiji, טיול בגינזה (Itoya לכלי כתיבה, Ginza Six), ובערב מונג׳ה ב־Tsukishima.",
+      "tips": [
+        "הדוכנים ב־Tsukiji נסגרים מוקדם, בערך בצהריים."
+      ]
+    },
+    {
+      "id": "r-teamlab",
+      "region": "tokyo",
+      "tag": "אמנות ותצפיות",
+      "title": "teamLab ומגדל טוקיו",
+      "sub": "אמנות דיגיטלית ומקדש למרגלות המגדל",
+      "stops": [
+        "teamlab-borderless",
+        "tokyo-tower",
+        "zojoji"
+      ],
+      "time": "יום",
+      "from": "מטרו Hibiya Line ל־Kamiyacho",
+      "summary": "teamLab Borderless ב־Azabudai Hills, ואחר כך מגדל טוקיו ומקדש Zōjō-ji למרגלותיו.",
+      "tips": [
+        "כרטיסים ל־teamLab לשעה מסוימת, מראש.",
+        "ב־3.2 (סטסובון) יש ב־Zōjō-ji טקס זריקת פולים."
+      ]
+    },
+    {
+      "id": "r-bay",
+      "region": "tokyo",
+      "tag": "המפרץ",
+      "title": "Toyosu, teamLab Planets ואודאיבה",
+      "sub": "שוק דגים, אמנות ואורות בערב",
+      "stops": [
+        "toyosu-market",
+        "teamlab-planets",
+        "odaiba"
+      ],
+      "time": "יום עד הערב",
+      "from": "קו Yurikamome, רכבת בלי נהג מעל המפרץ",
+      "summary": "בבוקר שוק Toyosu, בצהריים teamLab Planets, ובערב הטיילת של אודאיבה עם פסל החירות וגשר הקשת המואר.",
+      "tips": [
+        "מוזיאון Miraikan באודאיבה סגור לשיפוץ עד 22.4.2027, ופסל הגנדם הוסר.",
+        "מכירת הטונה ב־Toyosu מוקדם מאוד בבוקר."
+      ]
+    },
+    {
+      "id": "r-ghibli",
+      "region": "tokyo",
+      "tag": "ג׳יבלי",
+      "title": "קיצ׳יג׳וג׳י ומוזיאון ג׳יבלי",
+      "sub": "פארק עם אגם ומוזיאון טוטורו",
+      "stops": [
+        "inokashira",
+        "ghibli"
+      ],
+      "mode": "walking",
+      "time": "יום",
+      "from": "JR Chuo או קו Keio Inokashira לקיצ׳יג׳וג׳י, כ־15 דקות",
+      "summary": "בבוקר פארק Inokashira והאגם, הליכה של כ־15 דקות דרך הפארק למוזיאון ג׳יבלי, ובערב השכונה של קיצ׳יג׳וג׳י.",
+      "tips": [
+        "כרטיסים למוזיאון רק מראש, בדרך כלל נפתחים בתחילת החודש הקודם. לבדוק באתר הרשמי."
+      ]
+    },
+    {
+      "id": "r-takao",
+      "region": "tokyo",
+      "tag": "טבע",
+      "title": "הר Takao",
+      "sub": "יום טבע שעה משינג׳וקו",
+      "stops": [
+        "takao"
+      ],
+      "time": "יום",
+      "from": "קו Keio משינג׳וקו ל־Takaosanguchi, כשעה",
+      "summary": "עולים ברכבל או ברגל במסלול 1, עוברים במקדש Yakuō-in, ומגיעים לפסגה. ביום צלול רואים את פוג׳י.",
+      "tips": [
+        "בחורף השבילים יכולים להיות קפואים, קרמפונים יעזרו."
+      ]
+    },
+    {
+      "id": "r-setagaya",
+      "region": "tokyo",
+      "tag": "שכונות",
+      "title": "שימוקיטזאווה ו־Gotokuji",
+      "sub": "וינטג׳ וחתולי מזל",
+      "stops": [
+        "gotokuji",
+        "shimokitazawa"
+      ],
+      "time": "חצי יום עד יום",
+      "from": "קו Odakyu משינג׳וקו",
+      "summary": "בבוקר מקדש Gotokuji עם אלפי חתולי המזל, ואחר הצהריים חנויות הוינטג׳ ובתי הקפה של שימוקיטזאווה."
+    },
+    {
+      "id": "r-meguro",
+      "region": "tokyo",
+      "tag": "שכונות",
+      "title": "נאקה־מגורו, דאיקניאמה ואביסו",
+      "sub": "קפה, ספרים ומסעדות",
+      "stops": [
+        "nakameguro",
+        "daikanyama",
+        "ebisu"
+      ],
+      "mode": "walking",
+      "time": "חצי יום",
+      "from": "קו Hibiya לנאקה־מגורו",
+      "summary": "הליכה לאורך התעלה בנאקה־מגורו, עלייה לדאיקניאמה ול־T-Site, וארוחת ערב באביסו."
+    },
+    {
+      "id": "r-shibamata",
+      "region": "tokyo",
+      "tag": "שקט",
+      "title": "Shibamata",
+      "sub": "רחוב ישן ומקדש מגולף",
+      "stops": [
+        "shibamata"
+      ],
+      "time": "חצי יום",
+      "from": "קו Keisei, כ־50 דקות",
+      "summary": "רחוב קניות ישן עם ממתקים מסורתיים, ומקדש Taishakuten עם גילופי עץ מדהימים. כמעט בלי תיירים."
+    },
+    {
+      "id": "r-shinjuku",
+      "region": "tokyo",
+      "tag": "ליד המלון",
+      "title": "שינג׳וקו",
+      "sub": "גן, תצפית וסמטאות",
+      "stops": [
+        "shinjuku-gyoen",
+        "tmg-observatory",
+        "omoide-yokocho"
+      ],
+      "mode": "walking",
+      "time": "חצי יום",
+      "from": "ברגל מהמלון",
+      "summary": "בצהריים גן Shinjuku Gyoen, לקראת שקיעה תצפית חינם מבניין העירייה, ובערב Omoide Yokocho ו־Golden Gai."
+    }
+  ],
+  "routesNote": "מסלולי יום בטוקיו. כל יום פנוי בוחרים מסלול (מכאן או מעמוד היום), והאתר מראה את התחנות ביום שבחרתם. PokéPark ב־1.2 קבוע."
 }

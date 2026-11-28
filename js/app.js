@@ -65,7 +65,7 @@
     photos: `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.nameEn || p.name)}`,
     embed: `https://maps.google.com/maps?q=${p.lat},${p.lng}&z=13&output=embed`
   });
-  const gDir = (ids) => { const pts = ids.map(point); const ll = p => `${p.lat},${p.lng}`; const mid = pts.slice(1, -1).slice(0, 8).map(ll).join('|'); return `https://www.google.com/maps/dir/?api=1&origin=${ll(pts[0])}&destination=${ll(pts[pts.length - 1])}${mid ? '&waypoints=' + encodeURIComponent(mid) : ''}&travelmode=driving`; };
+  const gDir = (ids, mode = 'driving') => { const pts = ids.map(point); const ll = p => `${p.lat},${p.lng}`; const mid = pts.slice(1, -1).slice(0, 8).map(ll).join('|'); return `https://www.google.com/maps/dir/?api=1&origin=${ll(pts[0])}&destination=${ll(pts[pts.length - 1])}${mid ? '&waypoints=' + encodeURIComponent(mid) : ''}&travelmode=${mode}`; };
   const statusOf = (p) => p.suggestion ? pill('option', 'הצעה') : p.optional ? pill('option', 'אופציה') : '';
   const CAT = {
     airport: { label: 'נמל תעופה', icon: 'plane', color: '#13233d' },
@@ -195,10 +195,21 @@
       </div>`;
   };
 
+  // free days can take a day-route picked from the routes list (stored per device, synced)
+  const pickOf = (date) => (LS.get('tg.routePick', {}) || {})[date] || '';
+  const routesFor = (rid) => (D.routes || []).filter(x => !x.region || x.region === rid);
+  const routeChooser = (base) => {
+    const list = base.type === 'free' ? routesFor(base.region) : []; if (!list.length) return '';
+    const cur = pickOf(base.date);
+    return `<div class="sect pickbox"><h4>${I('pin')}איזה מסלול היום?</h4><select data-pick="${base.date}"><option value="">עוד לא בחרתי</option>${list.map(o => `<option value="${o.id}" ${o.id === cur ? 'selected' : ''}>${esc(o.title)}</option>`).join('')}</select>
+      <a class="link" href="#/more/routes">לכל המסלולים, עם תמונות ›</a></div>`;
+  };
   V.day = (date) => {
-    const d = D.days.find(x => x.date === date); if (!d) return pagehead('', 'היום לא נמצא', '#/journey');
+    const base = D.days.find(x => x.date === date); if (!base) return pagehead('', 'היום לא נמצא', '#/journey');
+    const pr = base.type === 'free' && routesFor(base.region).find(x => x.id === pickOf(date));
+    const d = pr ? { ...base, points: pr.stops, title: pr.title, summary: pr.summary } : base;
     const r = region(d.region) || { name: '', clothing: { summary: '', bring: [] }, id: '' };
-    const idx = D.days.indexOf(d), prev = D.days[idx - 1], next = D.days[idx + 1];
+    const idx = D.days.indexOf(base), prev = D.days[idx - 1], next = D.days[idx + 1];
     const rt = RT.days[d.date];
     const sights = d.points.map(point).filter(p => p && !['transport', 'lodging'].includes(p.kind));
     const c = dayImg(d);
@@ -237,12 +248,13 @@
     const transport = d.points.map(point).filter(p => p && ['transport'].includes(p.kind));
     const anchor = sights[0] || transport[0] || D.points.find(p => p.region === r.id && !['transport', 'lodging'].includes(p.kind));
     return `
-      <section class="hero md" style="${bg(c)}">${topnav(r.id ? `#/region/${r.id}` : '#/journey', r.name ? `${r.name} · יום ${regionDays.indexOf(d) + 1} מתוך ${regionDays.length}` : '')}
+      <section class="hero md" style="${bg(c)}">${topnav(r.id ? `#/region/${r.id}` : '#/journey', r.name ? `${r.name} · יום ${regionDays.indexOf(base) + 1} מתוך ${regionDays.length}` : '')}
         <div class="in"><div class="eyebrow">${esc(fLong(d.date))} · ${typeLbl}</div><h1>${esc(d.title)}</h1><div class="credit">${credit(c)}</div></div></section>
       <div class="stats">${rt ? `<div><b class="num">${rt.km}</b><span>ק״מ</span></div><div><b class="num">${hm(rt.min)}</b><span>שעות נהיגה</span></div>` : `<div><b>${typeLbl}</b><span>${esc(r.name || 'הביתה')}</span></div>`}<div><b>${sights.length || '—'}</b><span>עצירות</span></div></div>
       ${regionDays.length > 1 ? `<nav class="daybar" aria-label="ימים באזור">${regionDays.map(x => `<a href="#/day/${x.date}" class="${x.date === d.date ? 'on' : ''}">${esc(wd(x.date))}<b class="num">${toDate(x.date).getDate()}</b></a>`).join('')}</nav>` : ''}
       <div class="body" style="padding-top:14px">
         ${d.summary ? `<p class="lead" style="margin:0 2px 12px">${esc(d.summary)}</p>` : ''}
+        ${routeChooser(base)}
         ${transport.length && d.type === 'transit' ? `<div class="chips" style="margin-bottom:12px">${transport.map(p => `<span>${I('plane')} ${esc(p.name)}</span>`).join('')}</div>` : ''}
         ${d.notes ? `<div class="notice">${esc(d.notes)}</div>` : ''}
         ${checkout ? `<div class="notice">${I('bed')} ${esc(prevLodge.name)}: ${esc(checkout)}</div>` : ''}
@@ -263,6 +275,7 @@
       </div>`;
   };
   V.day.after = (date) => {
+    view.querySelector('[data-pick]')?.addEventListener('change', (e) => { const m = LS.get('tg.routePick', {}) || {}; m[date] = e.target.value; LS.set('tg.routePick', m); route(); toast(e.target.value ? 'המסלול נבחר ליום הזה' : 'הבחירה בוטלה'); });
     const rt = RT.days[date]; const d = D.days.find(x => x.date === date);
     if (!rt || typeof L === 'undefined' || !$('#dmap')) return;
     const m = L.map('dmap', { zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, keyboard: false, boxZoom: false });
@@ -453,6 +466,7 @@
           ${li('#/more/hotels', 'bed', 'מלונות', 'לינה לפי לילות')}
         </div>
         <div class="list">
+          ${D.routes?.length ? li('#/more/routes', 'pin', 'מסלולי יום לבחירה', `${D.routes.length} מסלולים, בוחרים לכל יום`) : ''}
           ${li('#/more/packing', 'jacket', 'רשימת אריזה', 'לפי האקלים בכל אזור')}
           ${li('#/more/expenses', 'wallet', 'הוצאות בזמן הטיול', 'רישום מול התקציב, עם המרה לשקלים')}
           ${li('#/more/emergency', 'warn', 'מידע לחירום', '911, נציגויות ישראל, בית חולים קרוב')}
@@ -505,6 +519,35 @@
     view.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { LS.set('tg.attrView', b.dataset.view); route(); }));
     view.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => { const [id, v] = b.dataset.dec.split(':'); const m = LS.get('tg.attrDec', {}) || {}; m[id] = v || 'undecided'; LS.set('tg.attrDec', m); route(); }));
     view.querySelectorAll('[data-booked]').forEach(b => b.addEventListener('click', () => { const m = LS.get('tg.done', {}); m[b.dataset.booked] = !m[b.dataset.booked]; LS.set('tg.done', m); route(); }));
+  };
+  V.more_routes = () => {
+    const picks = LS.get('tg.routePick', {}) || {};
+    const daysOf = (id) => Object.entries(picks).filter(([, v]) => v === id).map(([k]) => fDay(k));
+    return `${pagehead('לבחירה', 'מסלולי יום', '#/more')}<div class="body" style="padding-top:8px">
+      <p class="lead" style="margin-top:0">${esc(D.routesNote || 'בוחרים מסלול לכל יום פנוי. הבחירה נשמרת ועוברת בסנכרון.')}</p>
+      ${(D.routes || []).map(o => { const im = o.stops.map(firstImg).find(Boolean), on = daysOf(o.id);
+        return `<a class="sect rcard" href="#/plan/${o.id}"><span class="rimg" style="${bg(im)}"></span><div class="g"><span class="rtag">${esc(o.tag || '')}</span><b>${esc(o.title)}</b>
+          <div class="small muted">${esc(o.sub || '')}</div><div class="tiny">${esc(o.stops.map(s => point(s)?.name).filter(Boolean).join(' · '))}</div>
+          ${on.length ? `<span class="badge b-ok">נבחר ל־${esc(on.join(', '))}</span>` : ''}</div></a>`; }).join('')}</div>`;
+  };
+  V.plan = (id) => {
+    const o = (D.routes || []).find(x => x.id === id); if (!o) return pagehead('', 'המסלול לא נמצא', '#/more/routes');
+    const picks = LS.get('tg.routePick', {}) || {}, free = D.days.filter(x => x.type === 'free' && (!o.region || x.region === o.region));
+    const im = o.stops.map(firstImg).find(Boolean);
+    return `<section class="hero md" style="${bg(im)}">${topnav('#/more/routes', 'מסלול לבחירה')}<div class="in"><div class="eyebrow">${esc(o.tag || '')}</div><h1>${esc(o.title)}</h1><div class="credit">${credit(im)}</div></div></section>
+      <div class="body" style="padding-top:14px">
+        <p class="lead" style="margin:0 2px 12px">${esc(o.summary)}</p>
+        <div class="facts">${o.time ? `<div class="fact"><div class="k">${I('clock')}כמה זמן</div><div class="v">${esc(o.time)}</div></div>` : ''}${o.from ? `<div class="fact"><div class="k">${I('bus')}איך מגיעים</div><div class="v">${esc(o.from)}</div></div>` : ''}</div>
+        ${(o.tips || []).map(t => `<div class="notice">${esc(t)}</div>`).join('')}
+        <div class="h2 bh"><span>התחנות</span><small>${o.stops.length}</small></div>
+        <div class="list">${o.stops.map(point).filter(Boolean).map((p, k) => `<a class="li" href="#/point/${p.id}">${firstImg(p.id) ? `<img src="${esc(firstImg(p.id).file)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="g"><b>${k + 1}. ${esc(p.name)}</b><div class="s">${esc([p.visit, p.see].filter(Boolean).join(' · '))}</div></div>${I('chev', 'i chev')}</a>`).join('')}</div>
+        <a class="btn" style="width:100%;margin-top:10px" href="${gDir(o.stops, o.mode || 'transit')}" target="_blank" rel="noopener">${I('pin')}המסלול בגוגל מפות</a>
+        ${free.length ? `<div class="sect" style="margin-top:12px"><h4>${I('cal')}לבחור ליום</h4><div class="aact">${free.map(x => `<button data-assign="${x.date}" class="${picks[x.date] === o.id ? 'go' : ''}">${esc(fDay(x.date))}${picks[x.date] === o.id ? ' ✓' : ''}</button>`).join('')}</div>
+          <p class="tiny" style="margin-top:6px">לחיצה נוספת מבטלת. ימים שכבר נבחר להם מסלול אחר יוחלפו.</p></div>` : ''}
+      </div>`;
+  };
+  V.plan.after = (id) => {
+    view.querySelectorAll('[data-assign]').forEach(b => b.addEventListener('click', () => { const m = LS.get('tg.routePick', {}) || {}, dt = b.dataset.assign; m[dt] = m[dt] === id ? '' : id; LS.set('tg.routePick', m); route(); }));
   };
   V.more_budget = () => {
     const user = LS.get('tg.rates', {}) || {}, R = { ILS: 1 }; CURS().forEach(c => { if (c !== 'ILS') R[c] = +user[c] || D.budget.rates?.[c] || 0; });
@@ -940,7 +983,7 @@
 
 
   /* ---------- sync between devices (no server, no keys): share a link that merges on the other phone ---------- */
-  const SYNC_MAPS = ['tg.done', 'tg.visited', 'tg.notes', 'tg.pack', 'tg.packQty', 'tg.attrDec'];
+  const SYNC_MAPS = ['tg.done', 'tg.visited', 'tg.notes', 'tg.pack', 'tg.packQty', 'tg.attrDec', 'tg.routePick'];
   const SYNC_OBJ = ['tg.insurance', 'tg.rates', 'tg.packNames'];
   const b64u = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -1030,7 +1073,7 @@
     view.innerHTML = (EDIT() ? `<div class="editbar"><span>מצב עריכה · השינויים נשמרים רק במכשיר הזה</span><a href="#/more/offline">ייצוא וסיום</a></div>` : '') + v(a, b);
     const after = name === 'more' && a ? V['more_' + a]?.after : v.after;
     if (after) after(a, b);
-    const tab = { region: 'journey', point: 'journey', day: 'today', edit: 'more', sync: 'journey' }[name] || (V[name] ? name : 'journey');
+    const tab = { region: 'journey', point: 'journey', day: 'today', edit: 'more', sync: 'journey', plan: 'more' }[name] || (V[name] ? name : 'journey');
     document.querySelectorAll('#tabs a').forEach(t => { const on = t.dataset.tab === tab; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
     window.scrollTo(0, 0);
   }

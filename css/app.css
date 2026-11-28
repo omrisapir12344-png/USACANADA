@@ -424,3 +424,11 @@ details.sect summary::-webkit-details-marker { display: none; }
 .att.undecided .aact button + button { flex: 1; }
 .att.no { opacity: .6; }
 .fold summary { cursor: pointer; font-size: 13px; color: var(--blue); margin: 0 4px 8px; }
+/* day routes */
+.pickbox select { width: 100%; font: inherit; font-size: 15px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); margin: 4px 0 8px; }
+.rcard { display: flex; gap: 12px; text-decoration: none; color: inherit; padding: 12px; }
+.rimg { width: 84px; min-height: 96px; border-radius: 13px; flex: none; background: linear-gradient(135deg, #9ab6d3, #3b5f86) center/cover; }
+.rcard .g { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rcard b { font-size: 16px; }
+.rtag { font-size: 11.5px; font-weight: 700; color: var(--blue); letter-spacing: .04em; }
+.rcard .badge { align-self: flex-start; margin-top: 4px; }
