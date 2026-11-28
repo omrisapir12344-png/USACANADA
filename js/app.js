@@ -338,6 +338,9 @@
         </div>
         ${statusOf(p) ? `<p style="margin:-4px 2px 12px">${statusOf(p)} <span class="small muted">${p.suggestion ? 'לא חלק מהתוכנית. רעיון לאזור.' : 'לא חובה. לפי זמן ומזג אוויר.'}</span></p>` : ''}
         ${at.map(a => `<a class="book ${a.booking === 'required' ? '' : 'soft'}" href="${esc(a.url || '#/more/attractions')}" ${a.url ? 'target="_blank" rel="noopener"' : ''}>${a.opens ? `<div class="bx"><b class="num">${daysTo(a.opens)}</b><span>ימים</span></div>` : `<div class="bx">${I('ticket')}</div>`}<div><div class="t">${esc(a.name)}: ${bookingLabel(a.booking)}</div><div class="s">${a.opens ? `נפתח ${fFull(a.opens)} · ${esc(a.opensNote)}` : esc(a.notes || '')}${a.url ? ' ›' : ''}</div></div></a>`).join('')}
+        ${g?.overview ? `<p class="lead" style="margin:0 2px 12px">${esc(g.overview)}</p>` : ''}
+        ${g?.recommend?.length ? `<div class="sect recbox"><h4>${I('star')}ההמלצה שלנו</h4><ul>${g.recommend.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        ${g?.where?.length ? `<div class="sect"><h4>${I('eye')}מה רואים ואיפה</h4>${g.where.map((w, k) => `<div class="act"><span class="wn num">${k + 1}</span><div><b>${esc(w.name)}</b><div class="d">${esc(w.note)}</div></div></div>`).join('')}</div>` : ''}
         <div class="sect"><h4>${I('mountain')}מה עושים</h4>
           ${g ? g.activities.map(a => `<div class="act">${a.required ? pill('booked', 'חובה') : pill('option', 'אופציה')}<div><b>${esc(a.name)}</b><div class="d">${esc(a.note)}</div></div></div>`).join('') : `<p>${esc([p.summary, p.see].filter(Boolean).filter((x, i, arr) => arr.indexOf(x) === i).join(' ') || 'מדריך מלא יתווסף בהמשך.')}</p>`}
           ${g?.duration.trails?.length ? `<table class="plain"><tr><th>שביל</th><th>אורך</th><th>עלייה</th></tr>${g.duration.trails.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.length)}</td><td>${esc(t.gain)}</td></tr>`).join('')}</table>` : ''}
@@ -345,11 +348,12 @@
         <div class="sect"><h4>${I('pin')}איך מגיעים</h4><ul>
           ${g?.expect?.parking ? `<li>${esc(g.expect.parking)}</li>` : ''}
           ${leg ? `<li>${leg.mode === 'shuttle' ? 'שאטל' : 'נסיעה'} מ${esc(point(leg.from).name)}: <b class="num">${leg.km} ק״מ</b>, כ־${durText(leg.min)}.</li>` : ''}
-          ${p.approx ? '<li>המיקום משוער. כדאי לחפש בניווט לפי השם באנגלית.</li>' : ''}
+          ${p.approx ? '<li>המיקום משוער. כדאי לחפש בניווט לפי השם באנגלית.</li>' : ''}</ul>
+          ${g?.distances?.length ? `<table class="plain"><tr><th>מאיפה</th><th>מרחק וזמן (הערכה)</th></tr>${g.distances.map(x => `<tr><td>${esc(x.from)}</td><td>${esc(x.value)}</td></tr>`).join('')}</table>` : ''}<ul>
           <li><a href="${n.google}" target="_blank" rel="noopener">ניווט ב־Google Maps</a> · <a href="${n.apple}" target="_blank" rel="noopener">Apple Maps</a></li></ul></div>
         <div class="sect"><h4>${I('jacket')}מה ללבוש</h4><ul>${(g ? g.clothing : [r.clothing.summary]).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
         ${g ? `<div class="sect"><h4>${I('clock')}כמה זמן ומתי</h4><ul><li>מינימום: ${esc(g.duration.min)}</li><li>מומלץ: ${esc(g.duration.recommended)}</li>${g.bestTime ? `<li>${esc(g.bestTime)}</li>` : ''}</ul></div>` : ''}
-        ${g ? `<div class="sect warn"><h4>${I('warn')}חשוב לדעת</h4><ul>${(g.important || []).map(x => `<li>${esc(x)}</li>`).join('')}${['safety', 'crowds', 'toilets'].map(k => g.expect?.[k] ? `<li>${esc(g.expect[k])}</li>` : '').join('')}</ul></div>` : ''}
+        ${g ? `<div class="sect warn"><h4>${I('warn')}חשוב לדעת</h4><ul>${(g.important || []).map(x => `<li>${esc(x)}</li>`).join('')}${['safety', 'crowds', 'toilets', 'tips'].map(k => g.expect?.[k] ? `<li>${esc(g.expect[k])}</li>` : '').join('')}</ul></div>` : ''}
         ${g?.weatherAlt ? `<div class="sect"><h4>${I('cloud')}אם מזג האוויר לא טוב</h4><p>${esc(g.weatherAlt)}</p></div>` : ''}
         ${p.days?.[0] ? `<div class="sect"><h4>${I('sun')}תחזית ל־${esc(dm(p.days[0]))}</h4>${wx(p.lat, p.lng, p.days[0])}</div>` : ''}
         ${g?.links?.length ? `<div class="sect"><h4>${I('link')}קישורים רשמיים</h4>${g.links.map(l => `<a class="src" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ›</a>`).join('')}</div>` : ''}

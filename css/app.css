@@ -449,3 +449,6 @@ details.sect summary::-webkit-details-marker { display: none; }
 .freecard { background: var(--goldbg); border-radius: 18px; padding: 12px 14px; margin-bottom: 4px; }
 .freecard b { font-size: 16px; } .freecard p { margin: 4px 0 0; font-size: 14px; color: var(--ink2); }
 .rfilter { margin-top: 0; }
+.recbox { background: var(--goldbg); }
+.recbox ul { margin: 0; padding-inline-start: 18px; line-height: 1.7; }
+.act .wn { width: 26px; height: 26px; border-radius: 50%; background: var(--bluebg); color: var(--blue); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
