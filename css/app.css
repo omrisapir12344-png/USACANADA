@@ -432,3 +432,20 @@ details.sect summary::-webkit-details-marker { display: none; }
 .rcard b { font-size: 16px; }
 .rtag { font-size: 11.5px; font-weight: 700; color: var(--blue); letter-spacing: .04em; }
 .rcard .badge { align-self: flex-start; margin-top: 4px; }
+/* routes by region */
+.reccard { background: var(--navy); color: #fff; border-radius: 20px; padding: 14px 16px; margin: 14px 0 4px; }
+.reccard .k { font-size: 12.5px; color: #c9d3e3; font-weight: 600; }
+.reccard h4 { margin: 2px 0 8px; font-size: 17px; }
+.reccard ol { margin: 0; padding-inline-start: 20px; font-size: 14.5px; line-height: 1.8; }
+.reccard a { color: #fff; text-decoration: none; font-weight: 600; }
+.reccard ol span { color: #c9d3e3; font-size: 12.5px; }
+.reccard .fixed { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.reccard .fixed span { background: rgba(255,255,255,.12); border-radius: 9px; padding: 3px 9px; font-size: 12.5px; }
+.rt { display: flex; align-items: center; gap: 8px; background: var(--paper); border-radius: 18px; margin-bottom: 8px; padding-inline-end: 10px; }
+.rt .rcard { flex: 1; padding: 10px; }
+.rt.done .rcard b { color: var(--ink3); }
+.tick { width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--line); background: var(--paper); color: #fff; font-weight: 700; flex: none; cursor: pointer; font: inherit; }
+.tick.on { background: var(--ok); border-color: var(--ok); }
+.freecard { background: var(--goldbg); border-radius: 18px; padding: 12px 14px; margin-bottom: 4px; }
+.freecard b { font-size: 16px; } .freecard p { margin: 4px 0 0; font-size: 14px; color: var(--ink2); }
+.rfilter { margin-top: 0; }
