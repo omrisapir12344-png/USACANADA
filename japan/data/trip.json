@@ -123,7 +123,7 @@
       "arrive": "שינקנסן יאמגאטה מקמינויאמה אונסן ישר לטוקיו.",
       "lodging": "Shinjuku Prince Hotel, ליד תחנת שינג׳וקו. 6 לילות, משלמים במלון.",
       "lodgingStatus": "booked",
-      "summary": "פעם שלישית בטוקיו, אז בלי הקלאסיקות: ערב בשינג׳וקו, שיבויה עם שימוקיטזאווה ו־Shibuya Sky בשקיעה, יום באקיהברה, ויום ב־PokéPark KANTO. שני ימים נשארים חופשיים.",
+      "summary": "פעם שלישית בטוקיו, אז בלי הקלאסיקות: ערב בשינג׳וקו, שיבויה עם שימוקיטזאווה, יום באקיהברה, PokéPark KANTO ו־teamLab. יום אחד נשאר חופשי.",
       "clothing": {
         "summary": "קר ויבש, בערך 2°–10°.",
         "bring": [
@@ -133,7 +133,7 @@
       },
       "beforeYouGo": [
         "כרטיסים ל־PokéPark KANTO",
-        "Shibuya Sky (נפתח כשבועיים מראש)",
+        "כרטיסים ל־teamLab",
         "תשלום במלון בהגעה"
       ],
       "transfer": "LY92 מנריטה ב־4.2"
@@ -836,63 +836,6 @@
       ]
     },
     {
-      "id": "shibuya-sky",
-      "name": "Shibuya Sky",
-      "nameEn": "Shibuya Sky observation deck",
-      "region": "tokyo",
-      "kind": "viewpoint",
-      "lat": 35.6584,
-      "lng": 139.7022,
-      "sub": "שיבויה, בניין Shibuya Scramble Square",
-      "visit": "1 שעה",
-      "see": "תצפית פתוחה על הגג, מעל הצומת. בשקיעה הכי יפה",
-      "imageQuery": "Shibuya Sky rooftop",
-      "imageMatch": [
-        "shibuya sky",
-        "scramble square"
-      ],
-      "guide": {
-        "verified": false,
-        "activities": [
-          {
-            "name": "תצפית בשקיעה",
-            "required": true,
-            "note": "בסוף ינואר השקיעה בסביבות 17:00. משבצות השקיעה נגמרות מהר."
-          }
-        ],
-        "duration": {
-          "min": "45 דק׳",
-          "recommended": "שעה"
-        },
-        "clothing": [
-          "מעיל: על הגג קר ויש רוח"
-        ],
-        "expect": {
-          "crowds": "עמוס בשקיעה.",
-          "parking": "",
-          "toilets": "בבניין.",
-          "signal": "יש.",
-          "safety": "ברוח חזקה הגג נסגר זמנית.",
-          "tips": "קונים מראש באתר הרשמי."
-        },
-        "bestTime": "שקיעה",
-        "important": [
-          "הכרטיסים נפתחים כשבועיים מראש, ומשבצות השקיעה נגמרות בדקות.",
-          "מחירים ב־2026: בערך ¥2,700–3,400 באונליין, יקר יותר בקופה."
-        ],
-        "weatherAlt": "בגשם או בערפל: מוותרים, או עוברים למשבצת אחרת.",
-        "links": [
-          {
-            "label": "Shibuya Sky (Tokyo Cheapo)",
-            "url": "https://tokyocheapo.com/place/shibuya-sky"
-          }
-        ]
-      },
-      "days": [
-        "2027-01-30"
-      ]
-    },
-    {
       "id": "shimokitazawa",
       "name": "שימוקיטזאווה",
       "nameEn": "Shimokitazawa",
@@ -1067,6 +1010,48 @@
         "2027-02-02",
         "2027-02-03"
       ]
+    },
+    {
+      "id": "teamlab-planets",
+      "name": "teamLab Planets",
+      "nameEn": "teamLab Planets Toyosu",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6491,
+      "lng": 139.7897,
+      "optional": true,
+      "sub": "טויוסו",
+      "visit": "1.5–2 שעות",
+      "see": "מוזיאון אמנות דיגיטלית שהולכים בו יחפים, כולל חדרים עם מים עד הברכיים",
+      "imageQuery": "teamLab Planets",
+      "imageMatch": [
+        "teamlab"
+      ],
+      "summary": "אם עוד לא הייתם. כרטיסים לשעה מסוימת, מראש.",
+      "days": [
+        "2027-02-02"
+      ]
+    },
+    {
+      "id": "teamlab-borderless",
+      "name": "teamLab Borderless",
+      "nameEn": "teamLab Borderless Azabudai Hills",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6605,
+      "lng": 139.7414,
+      "optional": true,
+      "sub": "Azabudai Hills",
+      "visit": "2–3 שעות",
+      "see": "המוזיאון הגדול של teamLab, שעבר ב־2024 ל־Azabudai Hills. העבודות זזות בין החדרים",
+      "imageQuery": "teamLab Borderless",
+      "imageMatch": [
+        "teamlab"
+      ],
+      "summary": "אם הייתם ב־Planets או במיקום הישן ב־Odaiba. כרטיסים מראש.",
+      "days": [
+        "2027-02-02"
+      ]
     }
   ],
   "days": [
@@ -1212,12 +1197,10 @@
       "title": "שיבויה",
       "points": [
         "shibuya-crossing",
-        "shibuya-sky",
         "shimokitazawa"
       ],
       "lodging": "tokyo",
-      "summary": "בצהריים שימוקיטזאווה (וינטג׳ וקפה, 5 דקות ברכבת), אחר הצהריים צומת שיבויה ו־Miyashita Park, ובשקיעה Shibuya Sky.",
-      "notes": "כרטיסים ל־Shibuya Sky נפתחים כשבועיים מראש, ומשבצת השקיעה (בסביבות 16:30) נגמרת מהר."
+      "summary": "בצהריים שימוקיטזאווה (וינטג׳ וקפה, 5 דקות ברכבת), ואחר הצהריים צומת שיבויה ו־Miyashita Park."
     },
     {
       "date": "2027-01-31",
@@ -1245,14 +1228,17 @@
     },
     {
       "date": "2027-02-02",
-      "type": "free",
+      "type": "explore",
       "region": "tokyo",
-      "title": "טוקיו, יום חופשי",
+      "title": "teamLab",
       "points": [
+        "teamlab-borderless",
+        "teamlab-planets",
         "pokemon-center"
       ],
       "lodging": "tokyo",
-      "summary": "יום לתוכנית שלכם. אם בא לכם עוד פוקימון: Pokémon Center Mega Tokyo באיקבוקורו."
+      "summary": "teamLab לפי מה שלא ראיתם: Borderless ב־Azabudai Hills, או Planets בטויוסו. ביום חול פחות עמוס. אחר הצהריים חופשי.",
+      "notes": "כרטיסים לשעה מסוימת, מראש באתר הרשמי."
     },
     {
       "date": "2027-02-03",
@@ -1467,13 +1453,12 @@
       "url": "https://www.gotokyo.org/en/new-and-now/new-and-trending/261013/topics.html"
     },
     {
-      "id": "t-shibuya-sky",
-      "title": "לקנות כרטיסים ל־Shibuya Sky בשקיעה (30.1)",
+      "id": "t-teamlab",
+      "title": "לקנות כרטיסים ל־teamLab (2.2)",
       "category": "הזמנות",
-      "due": "2027-01-16",
       "status": "toclose",
-      "notes": "נפתחים כשבועיים מראש בחצות שעון יפן (בערך 17:00 בישראל ב־15.1). משבצת השקיעה נגמרת בדקות.",
-      "url": "https://tokyocheapo.com/place/shibuya-sky"
+      "notes": "Borderless או Planets, לפי מה שלא הייתם. כרטיסים לשעה מסוימת באתר הרשמי.",
+      "url": "https://www.teamlab.art/"
     }
   ],
   "entry": {
@@ -1545,11 +1530,6 @@
       "date": "2026-12-28",
       "label": "נפתחת הזמנת השאטל לזאו (בערך)",
       "taskId": "t-zao-shuttle"
-    },
-    {
-      "date": "2027-01-15T17:00",
-      "label": "נפתחים כרטיסי Shibuya Sky ל־30.1 (בערך, שעון ישראל)",
-      "taskId": "t-shibuya-sky"
     },
     {
       "date": "2027-01-20T19:00",
@@ -1633,19 +1613,15 @@
       "notes": "כרטיסים רק מראש. מכ־¥4,700 (עיירה בלבד) עד כ־¥14,000 לאדם (כולל היער), לפי מחירי 2026."
     },
     {
-      "id": "a-shibuya-sky",
-      "name": "Shibuya Sky בשקיעה",
+      "id": "a-teamlab",
+      "name": "teamLab Borderless או Planets",
       "region": "tokyo",
-      "point": "shibuya-sky",
-      "date": "2027-01-30",
+      "point": "teamlab-borderless",
+      "date": "2027-02-02",
       "booking": "required",
       "status": "toclose",
-      "url": "https://tokyocheapo.com/place/shibuya-sky",
-      "cost": {
-        "amount": 6800,
-        "currency": "JPY"
-      },
-      "notes": "בערך ¥3,400 לאדם אחרי 15:00, לפי מחירי 2026. נפתח כשבועיים מראש."
+      "url": "https://www.teamlab.art/",
+      "notes": "כרטיסים לשעה מסוימת, מראש."
     }
   ],
   "budget": {
@@ -1759,11 +1735,9 @@
             "approx": true
           },
           {
-            "label": "Shibuya Sky לשניים",
-            "amount": 6800,
-            "currency": "JPY",
-            "status": "planning",
-            "approx": true
+            "label": "teamLab לשניים",
+            "amount": null,
+            "status": "planning"
           }
         ]
       }
