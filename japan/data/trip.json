@@ -123,7 +123,7 @@
       "arrive": "שינקנסן יאמגאטה מקמינויאמה אונסן ישר לטוקיו.",
       "lodging": "Shinjuku Prince Hotel, ליד תחנת שינג׳וקו. 6 לילות, משלמים במלון.",
       "lodgingStatus": "booked",
-      "summary": "את טוקיו אתם כבר מכירים. כאן רק המלון, הטיסה הביתה ומה שצריך לזכור.",
+      "summary": "פעם שלישית בטוקיו, אז בלי הקלאסיקות: ערב בשינג׳וקו, שיבויה עם שימוקיטזאווה ו־Shibuya Sky בשקיעה, יום באקיהברה, ויום ב־PokéPark KANTO. שני ימים נשארים חופשיים.",
       "clothing": {
         "summary": "קר ויבש, בערך 2°–10°.",
         "bring": [
@@ -132,6 +132,8 @@
         ]
       },
       "beforeYouGo": [
+        "כרטיסים ל־PokéPark KANTO",
+        "Shibuya Sky (נפתח כשבועיים מראש)",
         "תשלום במלון בהגעה"
       ],
       "transfer": "LY92 מנריטה ב־4.2"
@@ -774,10 +776,294 @@
       "imageMatch": [
         "shinjuku"
       ],
+      "days": []
+    },
+    {
+      "id": "tmg-observatory",
+      "name": "תצפית בניין העירייה (TMG)",
+      "nameEn": "Tokyo Metropolitan Government Building observatory",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.6896,
+      "lng": 139.6917,
+      "sub": "שינג׳וקו, כ־15 דקות הליכה מהמלון",
+      "visit": "45 דק׳",
+      "see": "תצפית חינם מקומה 45 על כל העיר. ביום צלול רואים את הר פוג׳י",
+      "imageQuery": "Tokyo Metropolitan Government Building",
+      "imageMatch": [
+        "metropolitan government"
+      ],
       "days": [
-        "2027-01-30",
-        "2027-01-31",
-        "2027-02-01",
+        "2027-01-29"
+      ]
+    },
+    {
+      "id": "omoide-yokocho",
+      "name": "Omoide Yokocho ו־Golden Gai",
+      "nameEn": "Omoide Yokocho Shinjuku",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.693,
+      "lng": 139.6996,
+      "sub": "שינג׳וקו",
+      "visit": "1–2 שעות",
+      "see": "סמטאות צרות עם דוכני יקיטורי קטנים, ו־Golden Gai עם עשרות ברים זעירים",
+      "imageQuery": "Omoide Yokocho",
+      "imageMatch": [
+        "omoide"
+      ],
+      "days": [
+        "2027-01-29"
+      ]
+    },
+    {
+      "id": "shibuya-crossing",
+      "name": "צומת שיבויה",
+      "nameEn": "Shibuya Scramble Crossing",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6595,
+      "lng": 139.7005,
+      "sub": "שיבויה",
+      "visit": "1–2 שעות",
+      "see": "הצומת המפורסם, הכלב Hachiko, ו־Miyashita Park על הגג",
+      "imageQuery": "Shibuya Scramble Crossing",
+      "imageMatch": [
+        "shibuya"
+      ],
+      "days": [
+        "2027-01-30"
+      ]
+    },
+    {
+      "id": "shibuya-sky",
+      "name": "Shibuya Sky",
+      "nameEn": "Shibuya Sky observation deck",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.6584,
+      "lng": 139.7022,
+      "sub": "שיבויה, בניין Shibuya Scramble Square",
+      "visit": "1 שעה",
+      "see": "תצפית פתוחה על הגג, מעל הצומת. בשקיעה הכי יפה",
+      "imageQuery": "Shibuya Sky rooftop",
+      "imageMatch": [
+        "shibuya sky",
+        "scramble square"
+      ],
+      "guide": {
+        "verified": false,
+        "activities": [
+          {
+            "name": "תצפית בשקיעה",
+            "required": true,
+            "note": "בסוף ינואר השקיעה בסביבות 17:00. משבצות השקיעה נגמרות מהר."
+          }
+        ],
+        "duration": {
+          "min": "45 דק׳",
+          "recommended": "שעה"
+        },
+        "clothing": [
+          "מעיל: על הגג קר ויש רוח"
+        ],
+        "expect": {
+          "crowds": "עמוס בשקיעה.",
+          "parking": "",
+          "toilets": "בבניין.",
+          "signal": "יש.",
+          "safety": "ברוח חזקה הגג נסגר זמנית.",
+          "tips": "קונים מראש באתר הרשמי."
+        },
+        "bestTime": "שקיעה",
+        "important": [
+          "הכרטיסים נפתחים כשבועיים מראש, ומשבצות השקיעה נגמרות בדקות.",
+          "מחירים ב־2026: בערך ¥2,700–3,400 באונליין, יקר יותר בקופה."
+        ],
+        "weatherAlt": "בגשם או בערפל: מוותרים, או עוברים למשבצת אחרת.",
+        "links": [
+          {
+            "label": "Shibuya Sky (Tokyo Cheapo)",
+            "url": "https://tokyocheapo.com/place/shibuya-sky"
+          }
+        ]
+      },
+      "days": [
+        "2027-01-30"
+      ]
+    },
+    {
+      "id": "shimokitazawa",
+      "name": "שימוקיטזאווה",
+      "nameEn": "Shimokitazawa",
+      "region": "tokyo",
+      "kind": "city",
+      "lat": 35.6614,
+      "lng": 139.668,
+      "optional": true,
+      "sub": "5 דקות ברכבת משיבויה",
+      "visit": "2–3 שעות",
+      "see": "שכונה צעירה עם חנויות וינטג׳, קפה ותקליטים. מתאים למי שכבר היה בטוקיו",
+      "imageQuery": "Shimokitazawa street",
+      "imageMatch": [
+        "shimokitazawa"
+      ],
+      "days": [
+        "2027-01-30"
+      ]
+    },
+    {
+      "id": "akihabara",
+      "name": "אקיהברה",
+      "nameEn": "Akihabara Electric Town",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6984,
+      "lng": 139.7731,
+      "sub": "JR Chuo/Sobu משינג׳וקו, כ־20 דקות",
+      "visit": "חצי יום",
+      "see": "אלקטרוניקה, אנימה, משחקי רטרו וקלפי פוקימון",
+      "imageQuery": "Akihabara Electric Town street",
+      "imageMatch": [
+        "akihabara"
+      ],
+      "guide": {
+        "verified": false,
+        "activities": [
+          {
+            "name": "Radio Kaikan",
+            "required": true,
+            "note": "בניין שלם של צעצועים, פיגורות וקלפים."
+          },
+          {
+            "name": "משחקי רטרו",
+            "required": false,
+            "note": "חנויות משחקים ישנים כמו Super Potato."
+          },
+          {
+            "name": "Yodobashi Akiba",
+            "required": false,
+            "note": "חנות אלקטרוניקה ענקית."
+          },
+          {
+            "name": "קלפי פוקימון",
+            "required": false,
+            "note": "כמה חנויות קלפים באזור. להשוות מחירים."
+          }
+        ],
+        "duration": {
+          "min": "3 שעות",
+          "recommended": "חצי יום"
+        },
+        "clothing": [
+          "נעליים נוחות"
+        ],
+        "expect": {
+          "crowds": "בסוף שבוע עמוס.",
+          "parking": "",
+          "toilets": "בחנויות הגדולות.",
+          "signal": "יש.",
+          "safety": "",
+          "tips": "להביא דרכון לפטור ממס (Tax Free) בקניות מעל סכום מינימלי."
+        },
+        "bestTime": "אחר הצהריים",
+        "important": [],
+        "weatherAlt": "מקום מקורה ברובו, מתאים גם בגשם.",
+        "links": []
+      },
+      "days": [
+        "2027-01-31"
+      ]
+    },
+    {
+      "id": "pokepark",
+      "name": "PokéPark KANTO",
+      "nameEn": "PokéPark KANTO Yomiuriland",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6253,
+      "lng": 139.518,
+      "approx": true,
+      "sub": "Yomiuriland, כ־25 דקות מתחנת שינג׳וקו",
+      "visit": "יום",
+      "see": "פארק פוקימון שנפתח בפברואר 2026 בתוך Yomiuriland, עם מאות פוקימונים ביער ובעיירה",
+      "imageQuery": "Yomiuriland",
+      "imageMatch": [
+        "yomiuriland"
+      ],
+      "guide": {
+        "verified": false,
+        "activities": [
+          {
+            "name": "Pokémon Forest",
+            "required": true,
+            "note": "היער עם מאות דמויות. לא בכל סוגי הכרטיסים, לבדוק לפני הקנייה."
+          },
+          {
+            "name": "Sedge Town",
+            "required": true,
+            "note": "העיירה עם החנויות והאוכל."
+          },
+          {
+            "name": "Yomiuriland",
+            "required": false,
+            "note": "פארק השעשועים מסביב. כרטיס נפרד."
+          }
+        ],
+        "duration": {
+          "min": "חצי יום",
+          "recommended": "יום"
+        },
+        "clothing": [
+          "מעיל, רוב הפארק בחוץ"
+        ],
+        "expect": {
+          "crowds": "עמוס מאוד, לכן הכרטיסים לתאריך מסוים.",
+          "parking": "",
+          "toilets": "בפארק.",
+          "signal": "יש.",
+          "safety": "",
+          "tips": "להגיע בפתיחה. אפליקציה רשמית מציגה את הכרטיס."
+        },
+        "bestTime": "מהפתיחה",
+        "important": [
+          "כרטיסים רק מראש, לתאריך מסוים, דרך האתר הרשמי (יש אתר למבקרים מחו״ל). לפעמים בהגרלה או בסבבים.",
+          "מחירים ב־2026 (לפי מדריכים, שמות הכרטיסים שונים בין המקורות): כרטיס לעיירה בלבד מכ־¥4,700, וכרטיס מלא כולל היער מכ־¥14,000 לאדם.",
+          "שעות (2026): בערך 10:00–18:00. ימי סגירה משתנים, לבדוק בלוח הרשמי."
+        ],
+        "weatherAlt": "הפארק בחוץ. בגשם עדיין פתוח, צריך מעיל גשם.",
+        "links": [
+          {
+            "label": "PokéPark KANTO (Go Tokyo)",
+            "url": "https://www.gotokyo.org/en/new-and-now/new-and-trending/261013/topics.html"
+          },
+          {
+            "label": "מדריך כרטיסים (Tokyo Cheapo)",
+            "url": "https://tokyocheapo.com/place/pokepark-kanto-pokemon-park-in-tokyo/"
+          }
+        ]
+      },
+      "days": [
+        "2027-02-01"
+      ]
+    },
+    {
+      "id": "pokemon-center",
+      "name": "Pokémon Center Mega Tokyo",
+      "nameEn": "Pokemon Center Mega Tokyo Ikebukuro",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.729,
+      "lng": 139.7194,
+      "optional": true,
+      "sub": "איקבוקורו, Sunshine City",
+      "visit": "1 שעה",
+      "see": "חנות הפוקימון הגדולה בטוקיו. אופציה ליום חופשי",
+      "imageQuery": "Sunshine City Ikebukuro",
+      "imageMatch": [
+        "sunshine"
+      ],
+      "days": [
         "2027-02-02",
         "2027-02-03"
       ]
@@ -908,69 +1194,76 @@
       "date": "2027-01-29",
       "type": "transit",
       "region": "tokyo",
-      "title": "לטוקיו",
+      "title": "לטוקיו, ובערב שינג׳וקו",
       "points": [
         "kaminoyama-st",
-        "shinjuku-prince"
+        "shinjuku-prince",
+        "tmg-observatory",
+        "omoide-yokocho"
       ],
       "lodging": "tokyo",
-      "summary": "צ׳ק־אאוט עד 10:00. שינקנסן יאמגאטה ישר לטוקיו, כ־2.5–3 שעות. צ׳ק־אין ב־Shinjuku Prince מ־13:00.",
+      "summary": "צ׳ק־אאוט עד 10:00, שינקנסן יאמגאטה ישר לטוקיו (כ־2.5–3 שעות), צ׳ק־אין מ־13:00. בערב שינג׳וקו ליד המלון: תצפית חינם מבניין העירייה, ואז Omoide Yokocho ו־Golden Gai.",
       "notes": "אם הרכבת מאוחרת, אפשר בבוקר את טירת קמינויאמה."
     },
     {
       "date": "2027-01-30",
-      "type": "free",
+      "type": "explore",
       "region": "tokyo",
-      "title": "טוקיו",
+      "title": "שיבויה",
       "points": [
-        "shinjuku"
+        "shibuya-crossing",
+        "shibuya-sky",
+        "shimokitazawa"
       ],
       "lodging": "tokyo",
-      "summary": "יום בטוקיו לפי התוכנית שלכם."
+      "summary": "בצהריים שימוקיטזאווה (וינטג׳ וקפה, 5 דקות ברכבת), אחר הצהריים צומת שיבויה ו־Miyashita Park, ובשקיעה Shibuya Sky.",
+      "notes": "כרטיסים ל־Shibuya Sky נפתחים כשבועיים מראש, ומשבצת השקיעה (בסביבות 16:30) נגמרת מהר."
     },
     {
       "date": "2027-01-31",
-      "type": "free",
+      "type": "explore",
       "region": "tokyo",
-      "title": "טוקיו",
+      "title": "אקיהברה",
       "points": [
-        "shinjuku"
+        "akihabara"
       ],
       "lodging": "tokyo",
-      "summary": "יום בטוקיו לפי התוכנית שלכם."
+      "summary": "אלקטרוניקה, אנימה, משחקי רטרו וקלפי פוקימון. מגיעים ב־JR משינג׳וקו, כ־20 דקות.",
+      "notes": "לקניות מעל סכום מינימלי יש פטור ממס, צריך להציג דרכון."
     },
     {
       "date": "2027-02-01",
-      "type": "free",
+      "type": "explore",
       "region": "tokyo",
-      "title": "טוקיו",
+      "title": "PokéPark KANTO",
       "points": [
-        "shinjuku"
+        "pokepark"
       ],
       "lodging": "tokyo",
-      "summary": "יום בטוקיו לפי התוכנית שלכם."
+      "summary": "קו Keio משינג׳וקו לתחנת Keio-Yomiuriland (כ־25 דקות), רכבל קצר לכניסה, ומשם כ־10 דקות הליכה לפארק. יום חול, פחות עמוס.",
+      "notes": "כרטיסים רק מראש ולתאריך מסוים. לבדוק בלוח הרשמי שהפארק פתוח ביום הזה."
     },
     {
       "date": "2027-02-02",
       "type": "free",
       "region": "tokyo",
-      "title": "טוקיו",
+      "title": "טוקיו, יום חופשי",
       "points": [
-        "shinjuku"
+        "pokemon-center"
       ],
       "lodging": "tokyo",
-      "summary": "יום בטוקיו לפי התוכנית שלכם."
+      "summary": "יום לתוכנית שלכם. אם בא לכם עוד פוקימון: Pokémon Center Mega Tokyo באיקבוקורו."
     },
     {
       "date": "2027-02-03",
       "type": "free",
       "region": "tokyo",
-      "title": "טוקיו",
+      "title": "טוקיו, יום חופשי",
       "points": [
-        "shinjuku"
+        "pokemon-center"
       ],
       "lodging": "tokyo",
-      "summary": "יום בטוקיו לפי התוכנית שלכם."
+      "summary": "יום לתוכנית שלכם. אם בא לכם עוד פוקימון: Pokémon Center Mega Tokyo באיקבוקורו."
     },
     {
       "date": "2027-02-04",
@@ -1163,6 +1456,24 @@
       "title": "מפות אופליין ב־Google Maps לסנדאי, יאמגאטה וטוקיו",
       "category": "הכנות",
       "status": "toclose"
+    },
+    {
+      "id": "t-pokepark",
+      "title": "לקנות כרטיסים ל־PokéPark KANTO (1.2)",
+      "category": "הזמנות",
+      "status": "toclose",
+      "priority": true,
+      "notes": "רק מראש, לתאריך מסוים, באתר הרשמי. לפעמים בהגרלה או בסבבים, אז לבדוק כבר עכשיו מתי נפתחים כרטיסים לפברואר 2027. לבחור כרטיס שכולל את היער.",
+      "url": "https://www.gotokyo.org/en/new-and-now/new-and-trending/261013/topics.html"
+    },
+    {
+      "id": "t-shibuya-sky",
+      "title": "לקנות כרטיסים ל־Shibuya Sky בשקיעה (30.1)",
+      "category": "הזמנות",
+      "due": "2027-01-16",
+      "status": "toclose",
+      "notes": "נפתחים כשבועיים מראש בחצות שעון יפן (בערך 17:00 בישראל ב־15.1). משבצת השקיעה נגמרת בדקות.",
+      "url": "https://tokyocheapo.com/place/shibuya-sky"
     }
   ],
   "entry": {
@@ -1236,6 +1547,11 @@
       "taskId": "t-zao-shuttle"
     },
     {
+      "date": "2027-01-15T17:00",
+      "label": "נפתחים כרטיסי Shibuya Sky ל־30.1 (בערך, שעון ישראל)",
+      "taskId": "t-shibuya-sky"
+    },
+    {
       "date": "2027-01-20T19:00",
       "label": "המראה LY91 לנריטה"
     },
@@ -1304,6 +1620,32 @@
       "booking": "check",
       "status": "option",
       "notes": "אופציה ליום הגיבוי. לבדוק שהסירות פועלות בסוף ינואר."
+    },
+    {
+      "id": "a-pokepark",
+      "name": "PokéPark KANTO",
+      "region": "tokyo",
+      "point": "pokepark",
+      "date": "2027-02-01",
+      "booking": "required",
+      "status": "toclose",
+      "url": "https://www.gotokyo.org/en/new-and-now/new-and-trending/261013/topics.html",
+      "notes": "כרטיסים רק מראש. מכ־¥4,700 (עיירה בלבד) עד כ־¥14,000 לאדם (כולל היער), לפי מחירי 2026."
+    },
+    {
+      "id": "a-shibuya-sky",
+      "name": "Shibuya Sky בשקיעה",
+      "region": "tokyo",
+      "point": "shibuya-sky",
+      "date": "2027-01-30",
+      "booking": "required",
+      "status": "toclose",
+      "url": "https://tokyocheapo.com/place/shibuya-sky",
+      "cost": {
+        "amount": 6800,
+        "currency": "JPY"
+      },
+      "notes": "בערך ¥3,400 לאדם אחרי 15:00, לפי מחירי 2026. נפתח כשבועיים מראש."
     }
   ],
   "budget": {
@@ -1401,6 +1743,27 @@
             "label": "ביטוח נסיעות",
             "amount": null,
             "status": "toclose"
+          }
+        ]
+      },
+      {
+        "id": "attractions",
+        "label": "אטרקציות",
+        "budget": null,
+        "items": [
+          {
+            "label": "PokéPark KANTO לשניים (כרטיס עם היער, משוער)",
+            "amount": 28000,
+            "currency": "JPY",
+            "status": "planning",
+            "approx": true
+          },
+          {
+            "label": "Shibuya Sky לשניים",
+            "amount": 6800,
+            "currency": "JPY",
+            "status": "planning",
+            "approx": true
           }
         ]
       }
