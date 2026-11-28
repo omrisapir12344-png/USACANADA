@@ -156,7 +156,7 @@
     return `
       <section class="hero" style="${bg(c)}">${topnav()}
         <div class="in"><div class="eyebrow num">${dm(D.meta.start)} — ${fFull(D.meta.end)} · ${totalNights} לילות</div>
-          <h1>${esc(D.meta.title)}</h1><p>${esc(D.meta.subtitle)}</p><div class="credit">${credit(c, 'אגם מוריין')}</div></div></section>
+          <h1>${esc(D.meta.title)}</h1><p>${esc(D.meta.subtitle)}</p><div class="credit">${credit(c, point(D.meta.heroImage)?.name || '')}</div></div></section>
       <div class="stats"><div><b class="num">${Math.max(0, daysTo(D.meta.start))}</b><span>ימים לטיסה</span></div><div><b>${D.regions.length}</b><span>אזורים</span></div>${km ? `<div><b class="num">${km.toLocaleString('en-US')}</b><span>ק״מ ברכב</span></div>` : `<div><b class="num">${totalNights}</b><span>לילות</span></div>`}</div>
       <div class="body">
         <div class="h2"><small>מה עכשיו</small>הצעד הבא</div>
