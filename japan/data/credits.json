@@ -353,6 +353,312 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "source": "https://commons.wikimedia.org/wiki/File:Marion_Cr%C3%AApes_in_Harajuku_Takeshita.jpg"
       }
+    ],
+    "shibuya-parco": [
+      {
+        "file": "assets/img/shibuya-parco/1.webp",
+        "title": "File:Shibuya Parco 2.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Shibuya_Parco_2.jpg"
+      },
+      {
+        "file": "assets/img/shibuya-parco/2.webp",
+        "title": "File:Shibuya PARCO 4.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Shibuya_PARCO_4.jpg"
+      }
+    ],
+    "nakano-broadway": [
+      {
+        "file": "assets/img/nakano-broadway/1.webp",
+        "title": "File:Nakano Broadway 2021130 ⑤.jpg",
+        "author": "番記者",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nakano_Broadway_2021130_%E2%91%A4.jpg"
+      },
+      {
+        "file": "assets/img/nakano-broadway/2.webp",
+        "title": "File:Nakano Broadway 2021130 ④.jpg",
+        "author": "番記者",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nakano_Broadway_2021130_%E2%91%A3.jpg"
+      }
+    ],
+    "kappabashi": [
+      {
+        "file": "assets/img/kappabashi/1.webp",
+        "title": "File:Kappabashi-dori streetcorner (Kitchen town - southern end) a sunny morning in Tokyo Japan.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_a_sunny_morning_in_Tokyo_Japan.jpg"
+      },
+      {
+        "file": "assets/img/kappabashi/2.webp",
+        "title": "File:Kappabashi-dori streetcorner (Kitchen town - southern end) Tokyo Japan.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_Tokyo_Japan.jpg"
+      }
+    ],
+    "yanaka": [
+      {
+        "file": "assets/img/yanaka/1.webp",
+        "title": "File:Yanaka Ginza 2.jpg",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Yanaka_Ginza_2.jpg"
+      },
+      {
+        "file": "assets/img/yanaka/2.webp",
+        "title": "File:Yanaka Ginza shopping street (4041690725).jpg",
+        "author": "Yoshikazu TAKADA from Tokyo, Japan",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Yanaka_Ginza_shopping_street_(4041690725).jpg"
+      }
+    ],
+    "nezu-shrine": [
+      {
+        "file": "assets/img/nezu-shrine/1.webp",
+        "title": "File:Nezu Shrine Festival @ Bunkyo (9975468166).jpg",
+        "author": "Guilhem Vellut from Annecy, France",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nezu_Shrine_Festival_@_Bunkyo_(9975468166).jpg"
+      },
+      {
+        "file": "assets/img/nezu-shrine/2.webp",
+        "title": "File:Nezu Shrine 2010.jpg",
+        "author": "Wiiii",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nezu_Shrine_2010.jpg"
+      }
+    ],
+    "kagurazaka": [
+      {
+        "file": "assets/img/kagurazaka/1.webp",
+        "title": "File:TokyoMetro-T05-Kagurazaka-station-2-entrance.jpg",
+        "author": "LERK (talk · contribs)",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:TokyoMetro-T05-Kagurazaka-station-2-entrance.jpg"
+      },
+      {
+        "file": "assets/img/kagurazaka/2.webp",
+        "title": "File:Kagurazaka Bakeneko Festival 2026 03.jpg",
+        "author": "KQuhen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kagurazaka_Bakeneko_Festival_2026_03.jpg"
+      }
+    ],
+    "tsukiji": [
+      {
+        "file": "assets/img/tsukiji/1.webp",
+        "title": "File:Tsukiji Outer Market 2.jpg",
+        "author": "Aw1805",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_2.jpg"
+      },
+      {
+        "file": "assets/img/tsukiji/2.webp",
+        "title": "File:Tsukiji Outer Market -04.jpg",
+        "author": "Aimaimyi",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-04.jpg"
+      }
+    ],
+    "ginza": [
+      {
+        "file": "assets/img/ginza/1.webp",
+        "title": "File:Illuminated street corner at blue hour - facade of the building Fujiya in Ginza Chuo-ku Tokyo Japan.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Illuminated_street_corner_at_blue_hour_-_facade_of_the_building_Fujiya_in_Ginza_Chuo-ku_Tokyo_Japan.jpg"
+      },
+      {
+        "file": "assets/img/ginza/2.webp",
+        "title": "File:Exterior view of the illuminated facade of Maison Hermès, Ginza, Tokyo, Japan.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Exterior_view_of_the_illuminated_facade_of_Maison_Herm%C3%A8s,_Ginza,_Tokyo,_Japan.jpg"
+      }
+    ],
+    "tsukishima": [
+      {
+        "file": "assets/img/tsukishima/1.webp",
+        "title": "File:Tsukishima Monja Street (Nakadori Street), Tokyo; January 2017 (01).jpg",
+        "author": "nakashi",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tsukishima_Monja_Street_(Nakadori_Street),_Tokyo;_January_2017_(01).jpg"
+      },
+      {
+        "file": "assets/img/tsukishima/2.webp",
+        "title": "File:Tsukishima monja street.jpg",
+        "author": "User:Kentin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tsukishima_monja_street.jpg"
+      }
+    ],
+    "tokyo-tower": [
+      {
+        "file": "assets/img/tokyo-tower/1.webp",
+        "title": "File:Tokyo Tower, Minato City.jpg",
+        "author": "David Kernan",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg"
+      },
+      {
+        "file": "assets/img/tokyo-tower/2.webp",
+        "title": "File:Tokyo Tower as seen from Mori Tower.jpg",
+        "author": "Daniel L. Lu (user:dllu)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_as_seen_from_Mori_Tower.jpg"
+      }
+    ],
+    "toyosu-market": [
+      {
+        "file": "assets/img/toyosu-market/1.webp",
+        "title": "File:Toyosu fish market-4b.jpg",
+        "author": "江戸村のとくぞう",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyosu_fish_market-4b.jpg"
+      },
+      {
+        "file": "assets/img/toyosu-market/2.webp",
+        "title": "File:Toyosu fish market 181024e.jpg",
+        "author": "江戸村のとくぞう",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyosu_fish_market_181024e.jpg"
+      }
+    ],
+    "odaiba": [
+      {
+        "file": "assets/img/odaiba/1.webp",
+        "title": "File:Views of Rainbow Bridge and Tokyo Tower from Odaiba at night 2013-09-11.jpg",
+        "author": "Stephen Kelly",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Views_of_Rainbow_Bridge_and_Tokyo_Tower_from_Odaiba_at_night_2013-09-11.jpg"
+      },
+      {
+        "file": "assets/img/odaiba/2.webp",
+        "title": "File:Rainbow Bridge as seen from Odaiba at night.jpg",
+        "author": "Dquai",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rainbow_Bridge_as_seen_from_Odaiba_at_night.jpg"
+      }
+    ],
+    "inokashira": [
+      {
+        "file": "assets/img/inokashira/1.webp",
+        "title": "File:Inokashira Park @ Kichijoji (9431564095).jpg",
+        "author": "Guilhem Vellut from Annecy, France",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Inokashira_Park_@_Kichijoji_(9431564095).jpg"
+      },
+      {
+        "file": "assets/img/inokashira/2.webp",
+        "title": "File:Inokashira Park @ Kichijoji (9434331196).jpg",
+        "author": "Guilhem Vellut from Annecy, France",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Inokashira_Park_@_Kichijoji_(9434331196).jpg"
+      }
+    ],
+    "takao": [
+      {
+        "file": "assets/img/takao/1.webp",
+        "title": "File:Takao-san hike during winter 18.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Takao-san_hike_during_winter_18.jpg"
+      },
+      {
+        "file": "assets/img/takao/2.webp",
+        "title": "File:Takao-san hike during winter 19.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Takao-san_hike_during_winter_19.jpg"
+      }
+    ],
+    "daikanyama": [
+      {
+        "file": "assets/img/daikanyama/1.webp",
+        "title": "File:Daikanyama T-SITE 2016-04-04.jpg",
+        "author": "Jonathan Lin",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Daikanyama_T-SITE_2016-04-04.jpg"
+      },
+      {
+        "file": "assets/img/daikanyama/2.webp",
+        "title": "File:Daikanyama T-Site (52501800834).jpg",
+        "author": "Dick Thomas Johnson from Tokyo, Japan",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Daikanyama_T-Site_(52501800834).jpg"
+      }
+    ],
+    "ebisu": [
+      {
+        "file": "assets/img/ebisu/1.webp",
+        "title": "File:Ebisu Garden Place near the Yamanote line.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Ebisu_Garden_Place_near_the_Yamanote_line.jpg"
+      },
+      {
+        "file": "assets/img/ebisu/2.webp",
+        "title": "File:Ebisu Garden Place near the Yamanote line 3.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Ebisu_Garden_Place_near_the_Yamanote_line_3.jpg"
+      }
+    ],
+    "shibamata": [
+      {
+        "file": "assets/img/shibamata/1.webp",
+        "title": "File:Shibamata Taishakuten -03.jpg",
+        "author": "Aimaimyi",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shibamata_Taishakuten_-03.jpg"
+      },
+      {
+        "file": "assets/img/shibamata/2.webp",
+        "title": "File:Shibamata Taishakuten -02.jpg",
+        "author": "Aimaimyi",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shibamata_Taishakuten_-02.jpg"
+      }
     ]
   }
 }
