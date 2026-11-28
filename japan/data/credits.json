@@ -155,6 +155,114 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Projection_show_at_the_Tokyo_Metropolitan_Government_Building.jpg"
       }
+    ],
+    "omoide-yokocho": [
+      {
+        "file": "assets/img/omoide-yokocho/1.webp",
+        "title": "File:Shinjuku-West Omoide-Yokocho.jpg",
+        "author": "MaedaAkihiko",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shinjuku-West_Omoide-Yokocho.jpg"
+      },
+      {
+        "file": "assets/img/omoide-yokocho/2.webp",
+        "title": "File:Omoide Yokocho (53136554958).jpg",
+        "author": "Dick Thomas Johnson from Tokyo, Japan",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Omoide_Yokocho_(53136554958).jpg"
+      }
+    ],
+    "shibuya-crossing": [
+      {
+        "file": "assets/img/shibuya-crossing/1.webp",
+        "title": "File:Tokyo Shibuya Scramble Crossing 2018-10-09.jpg",
+        "author": "Benh LIEU SONG (Flickr)",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg"
+      },
+      {
+        "file": "assets/img/shibuya-crossing/2.webp",
+        "title": "File:Shibuya Crossing, Aerial.jpg",
+        "author": "David Kernan",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"
+      }
+    ],
+    "shimokitazawa": [
+      {
+        "file": "assets/img/shimokitazawa/1.webp",
+        "title": "File:Shimokitazawa Street 2015.jpg",
+        "author": "Aw1805",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shimokitazawa_Street_2015.jpg"
+      },
+      {
+        "file": "assets/img/shimokitazawa/2.webp",
+        "title": "File:Shimokitazawa Street (20260227194844).jpg",
+        "author": "深鸣",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shimokitazawa_Street_(20260227194844).jpg"
+      }
+    ],
+    "akihabara": [
+      {
+        "file": "assets/img/akihabara/1.webp",
+        "title": "File:Akihabara Electric Town Street - 31-5-2026.jpg",
+        "author": "BWard 1997",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Akihabara_Electric_Town_Street_-_31-5-2026.jpg"
+      },
+      {
+        "file": "assets/img/akihabara/2.webp",
+        "title": "File:Akihabara Station Electric Town south entrance below the Atré Akihabara 1 (2010-10-15 17.53.19) clip.jpg",
+        "author": "Akihabara Station Electric Town south entrance below the Atré Akihabara 1 (2010-10-15 17.53.19).jpg: street viewer derivative work: Clusternote",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Akihabara_Station_Electric_Town_south_entrance_below_the_Atr%C3%A9_Akihabara_1_(2010-10-15_17.53.19)_clip.jpg"
+      }
+    ],
+    "pokepark": [
+      {
+        "file": "assets/img/pokepark/1.webp",
+        "title": "File:Yomiuriland-20100411.jpg",
+        "author": "Rsa",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Yomiuriland-20100411.jpg"
+      },
+      {
+        "file": "assets/img/pokepark/2.webp",
+        "title": "File:Yomiuriland okanoyu.jpg",
+        "author": "Rsa",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Yomiuriland_okanoyu.jpg"
+      }
+    ],
+    "pokemon-center": [
+      {
+        "file": "assets/img/pokemon-center/1.webp",
+        "title": "File:Ikebukuro station @ Sunshine 60 Observatory @ Sunshine City @ Ikebukuro (9350794957).jpg",
+        "author": "Guilhem Vellut from Annecy, France",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ikebukuro_station_@_Sunshine_60_Observatory_@_Sunshine_City_@_Ikebukuro_(9350794957).jpg"
+      },
+      {
+        "file": "assets/img/pokemon-center/2.webp",
+        "title": "File:Sunshine City Tokyo.jpg",
+        "author": "Maplestrip",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunshine_City_Tokyo.jpg"
+      }
     ]
   }
 }
