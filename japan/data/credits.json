@@ -677,6 +677,24 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Gotemba_premium_outlets2.jpg"
       }
+    ],
+    "yamadera": [
+      {
+        "file": "assets/img/yamadera/1.webp",
+        "title": "File:Yamadera Goto Museum of Art 220718.jpg",
+        "author": "Yauchi",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Yamadera_Goto_Museum_of_Art_220718.jpg"
+      },
+      {
+        "file": "assets/img/yamadera/2.webp",
+        "title": "File:JR East Yamadera Station Gate, Yamagata Pref.jpg",
+        "author": "Mister0124",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:JR_East_Yamadera_Station_Gate,_Yamagata_Pref.jpg"
+      }
     ]
   }
 }
