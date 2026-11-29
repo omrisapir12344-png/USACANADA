@@ -126,7 +126,7 @@
   const pagehead = (kicker, title, back) => `<header class="pagehead">${back ? `<a class="backlink" href="${back}">${I('back')} חזרה</a>` : ''}<div class="kicker">${esc(kicker)}</div><h1>${esc(title)}</h1></header>`;
   function datedItems() {
     const dn = done(), out = [];
-    D.tasks.forEach(t => { if (!dn[t.id] && t.status !== 'done' && (t.opens || t.due)) out.push({ id: t.id, title: t.title, date: t.opens || t.due, sub: t.opens ? `נפתח ${dm(t.opens)} · 17:00 שעון ישראל` : `עד ${fFull(t.due)}`, url: t.url }); });
+    D.tasks.forEach(t => { if (!dn[t.id] && t.status !== 'done' && (t.opens || t.due)) out.push({ id: t.id, title: t.title, date: t.opens || t.due, sub: t.opens ? `נפתח ${dm(t.opens)} · ${t.opens.split('T')[1] || ''} שעון ישראל` : `עד ${fFull(t.due)}`, url: t.url }); });
     return out.sort((a, b) => toDate(a.date) - toDate(b.date));
   }
   function dayCard(d) {
@@ -468,8 +468,8 @@
     const finished = all.filter(t => dn[t.id] || (t.status === 'done' && D.tasks.some(x => x.id === t.id)));
     const urgent = `
       <div class="grp red">${I('clock')}יש תאריך קבוע</div>
-      ${dated.map((u, k) => row(u.id, u.title, esc(u.sub) + (u.url ? ` · <a href="${esc(u.url)}" target="_blank" rel="noopener">קישור</a>` : ''), `<div class="dd"><b class="num" style="color:${k ? 'var(--gold)' : 'var(--alert)'}">${daysTo(u.date)}</b><span>ימים</span></div>`, k === 0)).join('')}
-      ${Object.entries(cats).map(([cat, list]) => `<div class="grp gray">${I({ 'טיסות': 'plane', 'רכב': 'car', 'מלונות': 'bed', 'קרוז': 'ship', 'הזמנות': 'ticket' }[cat] || 'doc')}${esc(cat)}</div>${list.map(t => row(t.id, t.title, esc(t.notes || ''), pill(t.status), false, t.url ? `<a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">קישור ›</a>` : '')).join('')}`).join('')}
+      ${dated.map((u, k) => row(u.id, u.title, esc(u.sub) + (u.url ? ` · <a href="${esc(u.url)}" target="_blank" rel="noopener"><b>להזמנה ›</b></a>` : ''), `<div class="dd"><b class="num" style="color:${k ? 'var(--gold)' : 'var(--alert)'}">${daysTo(u.date)}</b><span>ימים</span></div>`, k === 0)).join('')}
+      ${Object.entries(cats).map(([cat, list]) => `<div class="grp gray">${I({ 'טיסות': 'plane', 'רכב': 'car', 'מלונות': 'bed', 'קרוז': 'ship', 'הזמנות': 'ticket' }[cat] || 'doc')}${esc(cat)}</div>${list.map(t => row(t.id, t.title, (t.opens ? `<b>נפתח ${esc(fFull(t.opens))} ב־${esc(t.opens.split('T')[1] || '')} שעון ישראל.</b> ` : '') + esc(t.notes || ''), pill(t.status), false, t.url ? `<a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">${['הזמנות', 'תחבורה'].includes(t.category) ? 'להזמנה' : 'קישור'} ›</a>` : '')).join('')}`).join('')}
       ${finished.length ? `<details><summary class="grp gray" style="cursor:pointer">בוצעו (${finished.length})</summary>${finished.map(t => row(t.id, t.title, '', pill('done'))).join('')}</details>` : ''}`;
     const docs = `<div class="notice">נבדק במקורות רשמיים ב־${esc(fFull(D.entry.checkedOn))}. ${esc(D.entry.disclaimer)}</div>
       ${D.entry.items.filter(i => i.status !== 'done').sort((a, b) => a.order - b.order).map(i => row(i.id, i.title, i.deadline ? `<b>מתי:</b> ${esc(i.deadline)}` : '', pill(i.status), false,
