@@ -695,6 +695,286 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "source": "https://commons.wikimedia.org/wiki/File:JR_East_Yamadera_Station_Gate,_Yamagata_Pref.jpg"
       }
+    ],
+    "zuiganji": [
+      {
+        "file": "assets/img/zuiganji/1.webp",
+        "title": "File:Zuiganji Hondo.JPG",
+        "author": "アラツク",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Zuiganji_Hondo.JPG"
+      },
+      {
+        "file": "assets/img/zuiganji/2.webp",
+        "title": "File:Approach of the Zuiganji in summer 2025.jpg",
+        "author": "掬茶",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Approach_of_the_Zuiganji_in_summer_2025.jpg"
+      }
+    ],
+    "geibikei": [
+      {
+        "file": "assets/img/geibikei/1.webp",
+        "title": "File:230729 Geibikei Ichinoseki Iwate pref Japan21s3.jpg",
+        "author": "663highland",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:230729_Geibikei_Ichinoseki_Iwate_pref_Japan21s3.jpg"
+      },
+      {
+        "file": "assets/img/geibikei/2.webp",
+        "title": "File:Geibikei station 02.jpg",
+        "author": "Toriha",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Geibikei_station_02.jpg"
+      }
+    ],
+    "omotesando": [
+      {
+        "file": "assets/img/omotesando/1.webp",
+        "title": "File:Omotesando Avenue at sunset from pedestrian bridge, Jingumae, Shibuya, Tokyo.jpg",
+        "author": "gog.creator",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Omotesando_Avenue_at_sunset_from_pedestrian_bridge,_Jingumae,_Shibuya,_Tokyo.jpg"
+      },
+      {
+        "file": "assets/img/omotesando/2.webp",
+        "title": "File:Street crowd reflecting in the polyhedral mirrors of the station Tokyu Plaza Omotesando, Harajuku, Tokyo, Japan.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Street_crowd_reflecting_in_the_polyhedral_mirrors_of_the_station_Tokyu_Plaza_Omotesando,_Harajuku,_Tokyo,_Japan.jpg"
+      }
+    ],
+    "gotokuji": [
+      {
+        "file": "assets/img/gotokuji/1.webp",
+        "title": "File:Gotokuji Temple (Cat Temple).jpg",
+        "author": "Emma Brick",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gotokuji_Temple_(Cat_Temple).jpg"
+      },
+      {
+        "file": "assets/img/gotokuji/2.webp",
+        "title": "File:Gotokuji-Sta-Platform.JPG",
+        "author": "Nyao148",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gotokuji-Sta-Platform.JPG"
+      }
+    ],
+    "koenji": [
+      {
+        "file": "assets/img/koenji/1.webp",
+        "title": "File:Streetviews in Koenji 3.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Streetviews_in_Koenji_3.jpg"
+      },
+      {
+        "file": "assets/img/koenji/2.webp",
+        "title": "File:Streetviews in Koenji 10.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Streetviews_in_Koenji_10.jpg"
+      }
+    ],
+    "sensoji": [
+      {
+        "file": "assets/img/sensoji/1.webp",
+        "title": "File:Senso-ji Temple @ Asakusa (14019477806).jpg",
+        "author": "Guilhem Vellut from Annecy, France",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Senso-ji_Temple_@_Asakusa_(14019477806).jpg"
+      },
+      {
+        "file": "assets/img/sensoji/2.webp",
+        "title": "File:Senso-ji Temple @ Asakusa (13824517393).jpg",
+        "author": "Guilhem Vellut from Annecy, France",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Senso-ji_Temple_@_Asakusa_(13824517393).jpg"
+      }
+    ],
+    "ueno-ameyoko": [
+      {
+        "file": "assets/img/ueno-ameyoko/1.webp",
+        "title": "File:Ameyoko Ueno Tokyo Japan.jpg",
+        "author": "Unknown",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Ameyoko_Ueno_Tokyo_Japan.jpg"
+      },
+      {
+        "file": "assets/img/ueno-ameyoko/2.webp",
+        "title": "File:Ameyoko Shopping Streets, Ueno (53416667926).jpg",
+        "author": "Stephen Kelly from San Francisco, CA, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ameyoko_Shopping_Streets,_Ueno_(53416667926).jpg"
+      }
+    ],
+    "koishikawa": [
+      {
+        "file": "assets/img/koishikawa/1.webp",
+        "title": "File:Koishikawa Korakuen (2008.09).JPG",
+        "author": "Lombroso",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Koishikawa_Korakuen_(2008.09).JPG"
+      },
+      {
+        "file": "assets/img/koishikawa/2.webp",
+        "title": "File:Winter @ Koishikawa Korakuen Garden (12152370736).jpg",
+        "author": "Guilhem Vellut from Annecy, France",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Winter_@_Koishikawa_Korakuen_Garden_(12152370736).jpg"
+      }
+    ],
+    "ghibli": [
+      {
+        "file": "assets/img/ghibli/1.webp",
+        "title": "File:Ghibli Museum 04.jpg",
+        "author": "Olivier Lejade from France",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ghibli_Museum_04.jpg"
+      },
+      {
+        "file": "assets/img/ghibli/2.webp",
+        "title": "File:Ghibli Museum 07.jpg",
+        "author": "Olivier Lejade from France",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ghibli_Museum_07.jpg"
+      }
+    ],
+    "nakameguro": [
+      {
+        "file": "assets/img/nakameguro/1.webp",
+        "title": "File:Walk along Meguro river near Nakameguro 8.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Walk_along_Meguro_river_near_Nakameguro_8.jpg"
+      },
+      {
+        "file": "assets/img/nakameguro/2.webp",
+        "title": "File:Walk along Meguro river near Nakameguro 6.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Walk_along_Meguro_river_near_Nakameguro_6.jpg"
+      }
+    ],
+    "kanda-myojin": [
+      {
+        "file": "assets/img/kanda-myojin/1.webp",
+        "title": "File:Saimu-sho and Kagura-den of Kanda-Myojin, Soto-Kanda, Chiyoda, Tokyo, Japan, 2024 May.jpg",
+        "author": "Ximonic (Simo Räsänen)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Saimu-sho_and_Kagura-den_of_Kanda-Myojin,_Soto-Kanda,_Chiyoda,_Tokyo,_Japan,_2024_May.jpg"
+      },
+      {
+        "file": "assets/img/kanda-myojin/2.webp",
+        "title": "File:Saimu-sho of Kanda-Myojin, Soto-Kanda, Chiyoda, Tokyo, Japan, 2024 May - 2.jpg",
+        "author": "Ximonic (Simo Räsänen)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Saimu-sho_of_Kanda-Myojin,_Soto-Kanda,_Chiyoda,_Tokyo,_Japan,_2024_May_-_2.jpg"
+      }
+    ],
+    "osaki-hachimangu": [
+      {
+        "file": "assets/img/osaki-hachimangu/1.webp",
+        "title": "File:Osaki Hachiman-gu 20130819b.jpg",
+        "author": "Tak1701d",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Osaki_Hachiman-gu_20130819b.jpg"
+      },
+      {
+        "file": "assets/img/osaki-hachimangu/2.webp",
+        "title": "File:Osaki Hachimangu Shrine on the Dontosai Festival day.jpg",
+        "author": "allegro Takahi",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Osaki_Hachimangu_Shrine_on_the_Dontosai_Festival_day.jpg"
+      }
+    ],
+    "sendai-arcades": [
+      {
+        "file": "assets/img/sendai-arcades/1.webp",
+        "title": "File:Inarikoji Street, Aoba, Sendai, 11th Sep 2025.jpg",
+        "author": "石巻敎祖",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Inarikoji_Street,_Aoba,_Sendai,_11th_Sep_2025.jpg"
+      },
+      {
+        "file": "assets/img/sendai-arcades/2.webp",
+        "title": "File:AEON Sendai-Ichibancho.jpg",
+        "author": "掬茶",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:AEON_Sendai-Ichibancho.jpg"
+      }
+    ],
+    "naruko": [
+      {
+        "file": "assets/img/naruko/1.webp",
+        "title": "File:Naruko Spa distant view.jpg",
+        "author": "Yauchi",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Naruko_Spa_distant_view.jpg"
+      },
+      {
+        "file": "assets/img/naruko/2.webp",
+        "title": "File:ViewOfNarukoOnsen.jpg",
+        "author": "Zhaitengli",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:ViewOfNarukoOnsen.jpg"
+      }
+    ],
+    "miyagikyo": [
+      {
+        "file": "assets/img/miyagikyo/1.webp",
+        "title": "File:Miyagikyo Distillery 05.jpg",
+        "author": "Tak1701d",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Miyagikyo_Distillery_05.jpg"
+      },
+      {
+        "file": "assets/img/miyagikyo/2.webp",
+        "title": "File:Miyagikyo Distillery 01.jpg",
+        "author": "Tak1701d",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Miyagikyo_Distillery_01.jpg"
+      }
+    ],
+    "sakunami": [
+      {
+        "file": "assets/img/sakunami/1.webp",
+        "title": "File:SakunamiOnsen2007-11,.jpg",
+        "author": "Kinori",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:SakunamiOnsen2007-11,.jpg"
+      }
     ]
   }
 }
