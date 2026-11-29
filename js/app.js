@@ -407,12 +407,42 @@
         ${embed && !EDIT() ? `<iframe class="gframe" style="height:380px;margin-bottom:12px" src="${esc(embed)}" loading="lazy" title="מפת Google My Maps"></iframe>` : '<div id="bigmap" role="application" aria-label="מפה"></div>'}
         <div class="legend">${Object.values(CAT).map(c => `<span><i class="cat-pin" style="background:${c.color}">${I(c.icon)}</i>${c.label}</span>`).join('')}<span><i class="cat-pin opt" style="background:#7d8796">${I('star')}</i>אופציה / הצעה</span></div>
         <div class="btns" style="margin:0 0 16px"><button class="btn" id="kmlBtn">${I('download')}ייצוא ל־Google My Maps</button></div>
+        ${extMapsBlock()}
         <div id="stops">${D.regions.map(r => `<div class="h2" data-region-h="${r.id}"><small class="num">${dm(r.from)}–${dm(r.to)}</small>${esc(r.name)}</div><div class="list" data-region-l="${r.id}">` +
           D.points.filter(p => p.region === r.id).map(p => `<a class="li" href="#/point/${p.id}" data-plan="${p.optional ? 0 : 1}" data-cat="${catOf(p)}" data-hike="${p.hike ? 1 : 0}">${firstImg(p.id) ? `<img src="${esc(firstImg(p.id).file)}" alt="" loading="lazy">` : '<span class="ph"></span>'}
             <div class="g"><b>${esc(p.name)}</b><div class="s">${p.days?.length ? esc(p.days.map(fDay).join(', ')) : 'לא שובץ'}${p.suggestion ? ' · הצעה' : p.optional ? ' · אופציה' : ''}</div><div class="s num" style="text-align:right">${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}</div></div>${I('chev', 'i chev')}</a>`).join('') + '</div>').join('')}</div>
       </div>`;
   };
+  // private Google My Maps the user pasted on this device (never stored in the site files)
+  const extMaps = () => (LS.get('tg.extMaps', null) || {}).list || [];
+  const extMapsBlock = () => {
+    const list = extMaps();
+    return `<div class="sect" id="extMaps"><h4>${I('map')}מפות שקיבלתם</h4>
+      ${list.map((x, i) => `<div class="extmap"><div class="row"><b>${esc(x.label)}</b><span class="btns"><button class="btn sm" data-xshow="${i}">הצגה כאן</button><a class="btn sm" href="https://www.google.com/maps/d/viewer?mid=${encodeURIComponent(x.mid)}" target="_blank" rel="noopener">ב־Google ›</a><button class="btn sm" data-xdel="${i}" aria-label="הסרה" style="color:var(--alert)">הסרה</button></span></div><div class="xframe" id="xf-${i}"></div></div>`).join('')}
+      <details ${list.length ? '' : 'open'}><summary>הוספת מפה מ־Google My Maps</summary>
+        <label class="fld"><span>שם</span><input id="xLabel" placeholder="למשל: המפה של עומר"></label>
+        <label class="fld"><span>קישור למפה</span><input id="xUrl" type="url" dir="ltr" placeholder="https://www.google.com/maps/d/...mid=..."></label>
+        <button class="btn dark" id="xAdd" style="margin-top:10px">הוספה</button>
+        <p class="small muted">הקישור נשמר רק בטלפון הזה, ולא באתר עצמו, כך שמי שנכנס לאתר לא רואה אותו. כדי להעביר אותו לטלפון השני, שלחו עדכון בקישור הסנכרון. המפה נטענת מ־Google ודורשת אינטרנט.</p></details></div>`;
+  };
+  const bindExtMaps = () => {
+    const box = $('#extMaps'); if (!box) return;
+    const save = (list) => { LS.set('tg.extMaps', { list }); route(); };
+    $('#xAdd')?.addEventListener('click', () => {
+      const m = ($('#xUrl').value || '').match(/[?&]mid=([\w-]+)/);
+      if (!m) { toast('לא מצאתי מזהה מפה (mid=) בקישור'); return; }
+      save([...extMaps().filter(x => x.mid !== m[1]), { label: ($('#xLabel').value || '').trim() || 'מפה מ־Google', mid: m[1] }]);
+      toast('המפה נוספה');
+    });
+    box.querySelectorAll('[data-xdel]').forEach(b => b.addEventListener('click', () => { if (confirm('להסיר את המפה מהטלפון הזה?')) save(extMaps().filter((_, i) => i !== +b.dataset.xdel)); }));
+    box.querySelectorAll('[data-xshow]').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.xshow, f = $('#xf-' + i), x = extMaps()[i];
+      if (f.innerHTML) { f.innerHTML = ''; b.textContent = 'הצגה כאן'; return; }
+      f.innerHTML = `<iframe class="gframe" style="height:420px;margin-top:8px" src="https://www.google.com/maps/d/embed?mid=${encodeURIComponent(x.mid)}" loading="lazy" title="${esc(x.label)}"></iframe>`; b.textContent = 'הסתרה';
+    }));
+  };
   V.map.after = () => {
+    bindExtMaps();
     const rf = $('#regF'), kf = $('#kindF');
     const vis = () => D.points.filter(p => (!rf.value || p.region === rf.value) && (!kf.value || (kf.value === 'plan' ? !p.optional : catOf(p) === kf.value || (kf.value === 'trail' && p.hike))));
     $('#kmlBtn').addEventListener('click', exportKML);
@@ -1016,7 +1046,7 @@
 
   /* ---------- sync between devices (no server, no keys): share a link that merges on the other phone ---------- */
   const SYNC_MAPS = ['tg.done', 'tg.visited', 'tg.notes', 'tg.pack', 'tg.packQty', 'tg.attrDec', 'tg.routeDone', 'tg.routePick'];
-  const SYNC_OBJ = ['tg.insurance', 'tg.rates', 'tg.packNames'];
+  const SYNC_OBJ = ['tg.insurance', 'tg.rates', 'tg.packNames', 'tg.extMaps'];
   const b64u = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   async function pack(obj) {

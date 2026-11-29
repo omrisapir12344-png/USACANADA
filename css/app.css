@@ -453,3 +453,10 @@ details.sect summary::-webkit-details-marker { display: none; }
 .recbox ul { margin: 0; padding-inline-start: 18px; line-height: 1.7; }
 .act .wn { width: 26px; height: 26px; border-radius: 50%; background: var(--bluebg); color: var(--blue); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
 .reccard .dayplan { list-style: none; padding: 0; } .reccard .dayplan li { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; } .reccard .dayplan b { color: #c9d3e3; min-width: 64px; }
+/* private external maps */
+#extMaps .extmap { border-top: 1px solid var(--line); padding: 10px 0; }
+#extMaps .extmap .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+#extMaps .extmap .btns { margin: 0; flex: 0 1 auto; }
+#extMaps .btn.sm { min-height: 36px; font-size: 13px; padding: 0 10px; flex: 0 0 auto; }
+#extMaps details summary { cursor: pointer; font-weight: 700; color: var(--blue); padding: 8px 0; }
+#extMaps .fld { margin-top: 8px; }
