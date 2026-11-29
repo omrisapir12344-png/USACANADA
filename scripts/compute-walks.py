@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FOOT = "https://routing.openstreetmap.de/routed-foot/route/v1/foot/{a},{b};{c},{d}?overview=false"
 cache = {}
+FORCE = False
 
 
 def walk(a, b):
@@ -51,7 +52,7 @@ def fill(path, pts, label):
         return None
 
     for i, it in enumerate(path):
-        if it.get("go") != "walk":
+        if it.get("go") != "walk" or ("m" in it and not FORCE):
             continue
         a = next((ll_of(path[k], "prev") for k in range(i - 1, -1, -1) if ll_of(path[k], "prev")), None)
         b = next((ll_of(path[k], "next") for k in range(i + 1, len(path)) if ll_of(path[k], "next")), None)
@@ -67,7 +68,10 @@ def fill(path, pts, label):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", default="japan")
+    ap.add_argument("--force", action="store_true", help="recompute walks that already have minutes")
     args = ap.parse_args()
+    global FORCE
+    FORCE = args.force
     f = ROOT / args.site / "data" / "trip.json"
     d = json.loads(f.read_text(encoding="utf-8"))
     pts = {p["id"]: p for p in d["points"]}

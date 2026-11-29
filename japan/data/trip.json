@@ -156,8 +156,8 @@
       "nameEn": "Narita International Airport",
       "region": "tokyo",
       "kind": "transport",
-      "lat": 35.772,
-      "lng": 140.3929,
+      "lat": 35.7654,
+      "lng": 140.386,
       "sub": "טרמינל 1",
       "days": [
         "2027-01-21",
@@ -5277,8 +5277,8 @@
       "nameEn": "Gotemba Premium Outlets",
       "region": "tokyo",
       "kind": "attraction",
-      "lat": 35.3075,
-      "lng": 138.9655,
+      "lat": 35.30753,
+      "lng": 138.9622,
       "approx": true,
       "sub": "למרגלות הר פוג׳י, כשעה וחצי–שעתיים באוטובוס משינג׳וקו",
       "visit": "יום",
@@ -6066,7 +6066,97 @@
       "summary": "צ׳ק־אאוט עד 10:00, שינקנסן יאמגאטה ישר לטוקיו (כ־2.5–3 שעות), צ׳ק־אין מ־13:00. בערב שינג׳וקו ליד המלון: תצפית חינם מבניין העירייה, ואז Omoide Yokocho ו־Golden Gai.",
       "notes": "אם הרכבת מאוחרת, אפשר בבוקר את טירת קמינויאמה. ב־Tsubasa כל המקומות שמורים, מזמינים מראש (נפתח 29.12).",
       "line": "שינקנסן לטוקיו, ובערב תצפית חינם וסמטאות.",
-      "emoji": "🗼"
+      "emoji": "🗼",
+      "path": [
+        {
+          "stop": "kaminoyama-st"
+        },
+        {
+          "go": "shinkansen",
+          "line": "Yamagata Shinkansen Tsubasa",
+          "dir": "לכיוון Tokyo",
+          "from": "Kaminoyama-Onsen",
+          "to": "Tokyo",
+          "min": 160,
+          "fare": 11400,
+          "fromLL": [
+            38.1521,
+            140.27853
+          ],
+          "toLL": [
+            35.6812,
+            139.7671
+          ],
+          "note": "כל המקומות שמורים. כ־2.5 עד 3 שעות לפי הרכבת. מ־Fukushima מחובר לרכבת Yamabiko"
+        },
+        {
+          "go": "walk",
+          "note": "מרציפי השינקנסן לרציף Chuo Line (כתום), קומה עליונה",
+          "m": 30,
+          "min": 1
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo Line (Rapid)",
+          "code": "JC",
+          "color": "#F15A22",
+          "dir": "לכיוון Shinjuku / Takao",
+          "from": "Tokyo",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 4,
+          "min": 14,
+          "fare": 253,
+          "fromLL": [
+            35.6812,
+            139.7671
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ],
+          "note": "כרטיס נייר של השינקנסן עד Tokyo (東京都区内) תקף גם לשינג׳וקו. עם כרטיס אלקטרוני משלמים ב־Suica"
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "מערבה דרך תחנת שינג׳וקו לבניין העירייה",
+          "m": 1240,
+          "min": 17
+        },
+        {
+          "alt": "עייפים? Toei Oedo תחנה אחת Shinjuku-nishiguchi → Tochomae"
+        },
+        {
+          "stop": "tmg-observatory"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לצד המערבי של התחנה",
+          "m": 1030,
+          "min": 14
+        },
+        {
+          "stop": "omoide-yokocho"
+        },
+        {
+          "go": "walk",
+          "note": "מתחת לפסים מזרחה ל־Golden Gai, ומשם למלון",
+          "m": 280,
+          "min": 4
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "date": "2027-01-30",
@@ -6100,7 +6190,126 @@
       "summary": "קו Keio משינג׳וקו לתחנת Keio-Yomiuriland (כ־25 דקות), רכבל קצר לכניסה, ומשם כ־10 דקות הליכה לפארק. יום חול, פחות עמוס.",
       "notes": "כרטיסים רק מראש ולתאריך מסוים: המכירה ל־1.2 נפתחת ב־1.12 ב־12:00 בישראל. בפברואר פתוח 10:00–18:00. להביא דרכון לכל אחד. Pikachu Week (5–17.2) לא נופל על היום הזה. לוח הפתיחה הרשמי לא נבדק, לבדוק שהפארק פתוח.",
       "line": "הפארק של פוקימון ביומיאורילנד. כרטיסים מראש.",
-      "emoji": "⚡"
+      "emoji": "⚡",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת Keio Shinjuku בצד המערבי של התחנה",
+          "m": 590,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "Keio Line / Keio Sagamihara Line",
+          "code": "KO",
+          "dir": "לכיוון Hashimoto",
+          "from": "Keio Shinjuku",
+          "to": "Keio-yomiuri-land",
+          "min": 30,
+          "fare": 314,
+          "fromLL": [
+            35.69045,
+            139.69913
+          ],
+          "toLL": [
+            35.63297,
+            139.51685
+          ],
+          "note": "רכבת לכיוון Hashimoto. אם היא לא עוצרת ב־Keio-yomiuri-land, מחליפים ב־Chofu לרכבת מקומית"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת הגונדולה ליד התחנה",
+          "m": 150,
+          "min": 3
+        },
+        {
+          "go": "ropeway",
+          "line": "Yomiuriland Sky Shuttle (gondola)",
+          "dir": "לכיוון Yomiuriland",
+          "from": "Keio-yomiuri-land",
+          "to": "Yomiuriland",
+          "min": 10,
+          "fare": 300,
+          "fromLL": [
+            35.6322,
+            139.51747
+          ],
+          "toLL": [
+            35.62416,
+            139.51787
+          ],
+          "note": "הלוך־חזור ¥500. ברוח חזקה עוצרת, אז יש אוטובוס מ־Yomiuriland-mae (Odakyu)"
+        },
+        {
+          "go": "walk",
+          "note": "בשטח Yomiuriland לפי השלטים ל־PokéPark",
+          "m": 310,
+          "min": 5
+        },
+        {
+          "stop": "pokepark"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לגונדולה",
+          "m": 310,
+          "min": 5
+        },
+        {
+          "go": "ropeway",
+          "line": "Yomiuriland Sky Shuttle (gondola)",
+          "dir": "לכיוון Keio-yomiuri-land",
+          "from": "Yomiuriland",
+          "to": "Keio-yomiuri-land",
+          "min": 10,
+          "fare": 300,
+          "fromLL": [
+            35.62416,
+            139.51787
+          ],
+          "toLL": [
+            35.6322,
+            139.51747
+          ]
+        },
+        {
+          "go": "walk",
+          "m": 150,
+          "min": 3
+        },
+        {
+          "go": "train",
+          "line": "Keio Line / Keio Sagamihara Line",
+          "code": "KO",
+          "dir": "לכיוון Shinjuku",
+          "from": "Keio-yomiuri-land",
+          "to": "Keio Shinjuku",
+          "min": 30,
+          "fare": 314,
+          "fromLL": [
+            35.63297,
+            139.51685
+          ],
+          "toLL": [
+            35.69045,
+            139.69913
+          ],
+          "note": "אם צריך, מחליפים ב־Chofu לרכבת מהירה לשינג׳וקו"
+        },
+        {
+          "go": "walk",
+          "note": "מהתחנה צפונה דרך מעבר תת־קרקעי",
+          "m": 590,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "date": "2027-02-02",
@@ -6136,7 +6345,39 @@
       "summary": "צ׳ק־אאוט עד 11:00. LY92 ממריאה מנריטה, טרמינל 1, ב־15:45 ונוחתת בתל אביב ב־22:05.",
       "notes": "מטוקיו לנריטה בערך שעה ב־Narita Express. להגיע לשדה כ־3 שעות לפני. Narita Express עם מקומות שמורים, מזמינים מראש (נפתח 4.1).",
       "line": "LY92 מנריטה ב־15:45.",
-      "emoji": "✈️"
+      "emoji": "✈️",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "עם המזוודות לכניסה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Narita Express (N'EX)",
+          "dir": "לכיוון Narita Airport",
+          "from": "Shinjuku",
+          "to": "Narita Airport Terminal 1",
+          "min": 85,
+          "fare": 3330,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.7654,
+            140.38599
+          ],
+          "note": "מקום שמור, מזמינים מראש. לא כל שעה יש רכבת משינג׳וקו, לבדוק בלוח. התחנה מתחת לטרמינל 1"
+        },
+        {
+          "stop": "nrt"
+        }
+      ]
     }
   ],
   "flights": [
@@ -7980,7 +8221,142 @@
       "rec": true,
       "recNote": "הכי מתאים לחובבי פוקימון",
       "emoji": "🎮",
-      "line": "Nakano Broadway ואקיהברה: אנימה, רטרו וקלפים."
+      "line": "Nakano Broadway ואקיהברה: אנימה, רטרו וקלפים.",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo Line (Rapid)",
+          "code": "JC",
+          "color": "#F15A22",
+          "dir": "לכיוון Takao / Mitaka",
+          "from": "Shinjuku",
+          "to": "Nakano",
+          "exit": "North Exit",
+          "stops": 1,
+          "min": 5,
+          "fare": 199,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.70578,
+            139.66579
+          ],
+          "note": "כל רכבת מערבה בקו הכתום עוצרת ב־Nakano"
+        },
+        {
+          "go": "walk",
+          "note": "דרך מדרחוב Nakano Sun Mall המקורה",
+          "m": 400,
+          "min": 6
+        },
+        {
+          "stop": "nakano-broadway"
+        },
+        {
+          "go": "walk",
+          "note": "מערבה לאורך פסי הרכבת",
+          "m": 1800,
+          "min": 25
+        },
+        {
+          "alt": "עייפים? JR Chuo-Sobu (צהוב) תחנה אחת Nakano → Koenji"
+        },
+        {
+          "stop": "koenji"
+        },
+        {
+          "go": "walk",
+          "m": 120,
+          "min": 2
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo-Sobu Line (Local)",
+          "code": "JB",
+          "color": "#FFD400",
+          "dir": "לכיוון Chiba",
+          "from": "Koenji",
+          "to": "Ochanomizu",
+          "exit": "Hijiribashi Exit",
+          "stops": 12,
+          "min": 30,
+          "fare": 253,
+          "fromLL": [
+            35.70534,
+            139.65
+          ],
+          "toLL": [
+            35.6999,
+            139.7652
+          ],
+          "note": "בימי חול אפשר גם Chuo Rapid (כתום), מהיר יותר. בסופ״ש הכתום לא עוצר ב־Koenji"
+        },
+        {
+          "go": "walk",
+          "note": "מעל גשר Hijiribashi ועל פני מקדש Yushima Seido",
+          "m": 660,
+          "min": 9
+        },
+        {
+          "stop": "kanda-myojin"
+        },
+        {
+          "go": "walk",
+          "note": "יורדים במדרגות לאקיהברה",
+          "m": 1030,
+          "min": 14
+        },
+        {
+          "stop": "akihabara"
+        },
+        {
+          "go": "walk",
+          "m": 30,
+          "min": 1
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo-Sobu Line (Local)",
+          "code": "JB",
+          "color": "#FFD400",
+          "dir": "לכיוון Mitaka",
+          "from": "Akihabara",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 9,
+          "min": 18,
+          "fare": 209,
+          "fromLL": [
+            35.69838,
+            139.77302
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ],
+          "note": "הרציף הצהוב בקומה העליונה של התחנה"
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-harajuku",
@@ -8007,7 +8383,130 @@
       "rec": true,
       "recNote": "עדיף ביום חול",
       "emoji": "🛍️",
-      "line": "מקדש מייג׳י ביער, Takeshita, ופוקימון ב־PARCO."
+      "line": "מקדש מייג׳י ביער, Takeshita, ופוקימון ב־PARCO.",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Shibuya",
+          "from": "Shinjuku",
+          "to": "Harajuku",
+          "exit": "Omotesando Exit",
+          "stops": 2,
+          "min": 4,
+          "fare": 155,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.6705,
+            139.70241
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "דרך שער העץ הגדול (Torii) והשביל ביער",
+          "m": 1050,
+          "min": 15
+        },
+        {
+          "stop": "meiji-jingu"
+        },
+        {
+          "go": "walk",
+          "note": "חוזרים לשער ומשם חוצים לכניסה לרחוב",
+          "m": 1200,
+          "min": 17
+        },
+        {
+          "stop": "takeshita"
+        },
+        {
+          "go": "walk",
+          "m": 1200,
+          "min": 16
+        },
+        {
+          "stop": "omotesando"
+        },
+        {
+          "go": "walk",
+          "note": "דרך Cat Street ו־Ura-Harajuku",
+          "m": 1740,
+          "min": 24
+        },
+        {
+          "alt": "עייפים? מטרו Ginza תחנה אחת Omotesando → Shibuya"
+        },
+        {
+          "stop": "shibuya-parco"
+        },
+        {
+          "go": "walk",
+          "note": "באותו בניין",
+          "m": 30,
+          "min": 1
+        },
+        {
+          "stop": "jikasei-mensho"
+        },
+        {
+          "go": "walk",
+          "m": 480,
+          "min": 7
+        },
+        {
+          "stop": "shibuya-crossing"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאת Hachiko",
+          "m": 320,
+          "min": 5
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Shinjuku / Ikebukuro",
+          "from": "Shibuya",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 3,
+          "min": 7,
+          "fare": 199,
+          "fromLL": [
+            35.6586,
+            139.7012
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-asakusa",
@@ -8029,7 +8528,132 @@
       "rec": true,
       "recNote": "ב־3.2 סטסובון ב־Sensō-ji",
       "emoji": "🏮",
-      "line": "Sensō-ji, רחוב הסכינים Kappabashi ושוק Ameyoko."
+      "line": "Sensō-ji, רחוב הסכינים Kappabashi ושוק Ameyoko.",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo Line (Rapid)",
+          "code": "JC",
+          "color": "#F15A22",
+          "dir": "לכיוון Tokyo",
+          "from": "Shinjuku",
+          "to": "Kanda",
+          "stops": 3,
+          "min": 10,
+          "fare": 209,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.69169,
+            139.77088
+          ],
+          "note": "רכבת כתומה מזרחה"
+        },
+        {
+          "go": "walk",
+          "note": "מעבר לתחנת המטרו Kanda של קו Ginza",
+          "m": 300,
+          "min": 5
+        },
+        {
+          "go": "metro",
+          "line": "Tokyo Metro Ginza Line",
+          "code": "G",
+          "color": "#FF9500",
+          "dir": "לכיוון Asakusa",
+          "from": "Kanda",
+          "to": "Asakusa",
+          "exit": "1",
+          "stops": 6,
+          "min": 11,
+          "fare": 178,
+          "fromLL": [
+            35.694,
+            139.7706
+          ],
+          "toLL": [
+            35.71104,
+            139.7977
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "דרך שער Kaminarimon ורחוב Nakamise",
+          "m": 510,
+          "min": 7
+        },
+        {
+          "stop": "sensoji"
+        },
+        {
+          "go": "walk",
+          "note": "מערבה, דרך רחוב Kokusai-dori",
+          "m": 1020,
+          "min": 14
+        },
+        {
+          "stop": "kappabashi"
+        },
+        {
+          "go": "walk",
+          "m": 1570,
+          "min": 21
+        },
+        {
+          "alt": "עייפים? מטרו Ginza מ־Tawaramachi ל־Ueno, 2 תחנות"
+        },
+        {
+          "stop": "ueno-ameyoko"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאת Shinobazu של JR Ueno",
+          "m": 240,
+          "min": 4
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Ikebukuro",
+          "from": "Ueno",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 12,
+          "min": 25,
+          "fare": 253,
+          "fromLL": [
+            35.71204,
+            139.77516
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ],
+          "note": "בלי החלפה. מהיר מעט יותר: Yamanote ל־Kanda ומשם Chuo Rapid"
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-gotemba",
@@ -8050,7 +8674,66 @@
         "דרכון לפטור ממס."
       ],
       "emoji": "🗻",
-      "line": "290 חנויות, וביום צלול הר פוג׳י מעל."
+      "line": "290 חנויות, וביום צלול הר פוג׳י מעל.",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "לטרמינל האוטובוסים Busta Shinjuku, קומה 4, מעל היציאה New South Exit",
+          "m": 920,
+          "min": 13
+        },
+        {
+          "go": "bus",
+          "line": "Odakyu Highway Bus (Shinjuku - Gotemba Premium Outlets)",
+          "dir": "לכיוון Gotemba Premium Outlets",
+          "from": "Busta Shinjuku",
+          "to": "Gotemba Premium Outlets",
+          "min": 100,
+          "fare": 2000,
+          "fromLL": [
+            35.6883,
+            139.70088
+          ],
+          "toLL": [
+            35.30753,
+            138.9622
+          ],
+          "note": "מזמינים מקום מראש באתר Odakyu Highway Bus. בפקקים עד כשעתיים"
+        },
+        {
+          "stop": "gotemba"
+        },
+        {
+          "go": "bus",
+          "line": "Odakyu Highway Bus (Gotemba Premium Outlets - Shinjuku)",
+          "dir": "לכיוון Busta Shinjuku",
+          "from": "Gotemba Premium Outlets",
+          "to": "Busta Shinjuku",
+          "min": 110,
+          "fare": 2000,
+          "fromLL": [
+            35.30753,
+            138.9622
+          ],
+          "toLL": [
+            35.6883,
+            139.70088
+          ],
+          "note": "בחזור אחר הצהריים יש לפעמים פקקים בכביש המהיר, לקחת מרווח"
+        },
+        {
+          "go": "walk",
+          "note": "מ־Busta דרך תחנת שינג׳וקו צפונה למלון",
+          "m": 920,
+          "min": 13
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-takao",
@@ -8068,7 +8751,127 @@
         "בחורף השבילים יכולים להיות קפואים, קרמפונים יעזרו."
       ],
       "recNote": "",
-      "emoji": "⛰️"
+      "emoji": "⛰️",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת Keio Shinjuku בצד המערבי של התחנה",
+          "m": 590,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "Keio Line",
+          "code": "KO",
+          "dir": "לכיוון Takaosanguchi",
+          "from": "Keio Shinjuku",
+          "to": "Takaosanguchi",
+          "min": 50,
+          "fare": 430,
+          "fromLL": [
+            35.69045,
+            139.69913
+          ],
+          "toLL": [
+            35.6325,
+            139.26991
+          ],
+          "note": "יש רכבות ישירות (Special Express) ל־Takaosanguchi. אם הרכבת נוסעת ל־Keio-Hachioji, מחליפים ב־Kitano"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת הרכבל Kiyotaki",
+          "m": 370,
+          "min": 5
+        },
+        {
+          "go": "ropeway",
+          "line": "Mt. Takao Cable Car",
+          "dir": "לכיוון Takaosan",
+          "from": "Kiyotaki",
+          "to": "Takaosan",
+          "min": 6,
+          "fare": 490,
+          "fromLL": [
+            35.6311,
+            139.2669
+          ],
+          "toLL": [
+            35.63109,
+            139.25609
+          ],
+          "note": "רכבל על מסילה, בערך כל 15 דק׳. אפשר גם לעלות ברגל במסלול 1"
+        },
+        {
+          "go": "walk",
+          "note": "במסלול 1 דרך מקדש Yakuō-in",
+          "m": 1830,
+          "min": 25
+        },
+        {
+          "stop": "takao"
+        },
+        {
+          "go": "walk",
+          "note": "חוזרים במסלול 1 לתחנת הרכבל העליונה",
+          "m": 1830,
+          "min": 25
+        },
+        {
+          "go": "ropeway",
+          "line": "Mt. Takao Cable Car",
+          "dir": "לכיוון Kiyotaki",
+          "from": "Takaosan",
+          "to": "Kiyotaki",
+          "min": 6,
+          "fare": 490,
+          "fromLL": [
+            35.63109,
+            139.25609
+          ],
+          "toLL": [
+            35.6311,
+            139.2669
+          ],
+          "note": "כרטיס הלוך־חזור ¥980"
+        },
+        {
+          "go": "walk",
+          "m": 370,
+          "min": 5
+        },
+        {
+          "go": "train",
+          "line": "Keio Line",
+          "code": "KO",
+          "dir": "לכיוון Shinjuku",
+          "from": "Takaosanguchi",
+          "to": "Keio Shinjuku",
+          "min": 50,
+          "fare": 430,
+          "fromLL": [
+            35.6325,
+            139.26991
+          ],
+          "toLL": [
+            35.69045,
+            139.69913
+          ],
+          "note": "אם אין רכבת ישירה, מחליפים ב־Kitano"
+        },
+        {
+          "go": "walk",
+          "note": "מהתחנה צפונה דרך מעבר תת־קרקעי",
+          "m": 590,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-pokemon",
@@ -8087,7 +8890,157 @@
       "tips": [
         "ל־Pokémon Café מזמינים מקום כחודש מראש, והמקומות נגמרים מהר."
       ],
-      "emoji": "⚡"
+      "emoji": "⚡",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo Line (Rapid)",
+          "code": "JC",
+          "color": "#F15A22",
+          "dir": "לכיוון Tokyo",
+          "from": "Shinjuku",
+          "to": "Tokyo",
+          "exit": "Yaesu North Exit",
+          "stops": 4,
+          "min": 14,
+          "fare": 253,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.6818,
+            139.76809
+          ],
+          "note": "הרציף הכתום בקומה גבוהה, ההליכה ליציאת Yaesu ארוכה"
+        },
+        {
+          "go": "walk",
+          "note": "לבניין המזרחי של Nihonbashi Takashimaya",
+          "m": 690,
+          "min": 10
+        },
+        {
+          "stop": "pokemon-cafe"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Tokyo, דרך המעבר לצד Marunouchi",
+          "m": 1060,
+          "min": 15
+        },
+        {
+          "go": "metro",
+          "line": "Tokyo Metro Marunouchi Line",
+          "code": "M",
+          "color": "#F62E36",
+          "dir": "לכיוון Ikebukuro",
+          "from": "Tokyo",
+          "to": "Ikebukuro",
+          "stops": 8,
+          "min": 17,
+          "fare": 209,
+          "fromLL": [
+            35.6815,
+            139.7648
+          ],
+          "toLL": [
+            35.7302,
+            139.7115
+          ],
+          "note": "יוצאים לצד המזרחי של Ikebukuro (East Exit)"
+        },
+        {
+          "go": "walk",
+          "note": "דרך רחוב Sunshine 60 לקניון Sunshine City",
+          "m": 1060,
+          "min": 15
+        },
+        {
+          "stop": "pokemon-center"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת JR Ikebukuro, צד מזרחי",
+          "m": 1010,
+          "min": 14
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Shinjuku / Shibuya",
+          "from": "Ikebukuro",
+          "to": "Shibuya",
+          "exit": "Hachiko Exit",
+          "stops": 7,
+          "min": 16,
+          "fare": 209,
+          "fromLL": [
+            35.7296,
+            139.7117
+          ],
+          "toLL": [
+            35.6586,
+            139.7012
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "דרך הצומת ורחוב Koen-dori",
+          "m": 640,
+          "min": 9
+        },
+        {
+          "stop": "shibuya-parco"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאת Hachiko",
+          "m": 640,
+          "min": 9
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Shinjuku / Ikebukuro",
+          "from": "Shibuya",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 3,
+          "min": 7,
+          "fare": 199,
+          "fromLL": [
+            35.6586,
+            139.7012
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-yanesen",
@@ -8104,7 +9057,103 @@
       "time": "חצי יום עד יום",
       "from": "JR Yamanote ל־Nippori",
       "summary": "מתחילים ברחוב Yanaka Ginza ובבית הקברות השקט, ממשיכים למנהרת השערים האדומים במקדש Nezu, ומסיימים בפארק אואנו.",
-      "emoji": "🐈"
+      "emoji": "🐈",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Ikebukuro",
+          "from": "Shinjuku",
+          "to": "Nippori",
+          "exit": "West Exit",
+          "stops": 10,
+          "min": 21,
+          "fare": 253,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.72801,
+            139.77138
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "דרך מדרגות Yuyake Dandan",
+          "m": 650,
+          "min": 9
+        },
+        {
+          "stop": "yanaka"
+        },
+        {
+          "go": "walk",
+          "note": "דרך הסמטאות של Yanaka",
+          "m": 1240,
+          "min": 17
+        },
+        {
+          "stop": "nezu-shrine"
+        },
+        {
+          "go": "walk",
+          "note": "דרך פארק אואנו ובריכת Shinobazu",
+          "m": 2190,
+          "min": 30
+        },
+        {
+          "stop": "ueno-ameyoko"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאת Shinobazu של JR Ueno",
+          "m": 240,
+          "min": 4
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Ikebukuro",
+          "from": "Ueno",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 12,
+          "min": 25,
+          "fare": 253,
+          "fromLL": [
+            35.71204,
+            139.77516
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ],
+          "note": "בלי החלפה"
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-kagurazaka",
@@ -8120,7 +9169,94 @@
       "time": "חצי יום",
       "from": "JR Chuo/Sobu לאידאבאשי",
       "summary": "בבוקר גן Koishikawa Kōrakuen, אולי עם פריחת שזיפים, ואחר הצהריים הסמטאות של Kagurazaka עם בתי תה ומסעדות קטנות.",
-      "emoji": "🏘️"
+      "emoji": "🏘️",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo-Sobu Line (Local)",
+          "code": "JB",
+          "color": "#FFD400",
+          "dir": "לכיוון Chiba",
+          "from": "Shinjuku",
+          "to": "Iidabashi",
+          "exit": "East Exit",
+          "stops": 6,
+          "min": 13,
+          "fare": 199,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.7018,
+            139.7462
+          ],
+          "note": "רכבת צהובה מזרחה"
+        },
+        {
+          "go": "walk",
+          "note": "לשער המערבי של הגן",
+          "m": 790,
+          "min": 11
+        },
+        {
+          "stop": "koishikawa"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לכיוון Iidabashi ומשם עולים ברחוב Kagurazaka",
+          "m": 1260,
+          "min": 17
+        },
+        {
+          "stop": "kagurazaka"
+        },
+        {
+          "go": "walk",
+          "note": "יורדים ברחוב Kagurazaka ליציאה המערבית (West Exit) של Iidabashi",
+          "m": 540,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo-Sobu Line (Local)",
+          "code": "JB",
+          "color": "#FFD400",
+          "dir": "לכיוון Mitaka",
+          "from": "Iidabashi",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 6,
+          "min": 13,
+          "fare": 199,
+          "fromLL": [
+            35.7022,
+            139.7439
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-food",
@@ -8139,7 +9275,148 @@
       "tips": [
         "הדוכנים ב־Tsukiji נסגרים מוקדם, בערך בצהריים."
       ],
-      "emoji": "🍣"
+      "emoji": "🍣",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת המטרו Shinjuku של קו Marunouchi",
+          "m": 480,
+          "min": 7
+        },
+        {
+          "go": "metro",
+          "line": "Tokyo Metro Marunouchi Line",
+          "code": "M",
+          "color": "#F62E36",
+          "dir": "לכיוון Ikebukuro",
+          "from": "Shinjuku",
+          "to": "Ginza",
+          "stops": 8,
+          "min": 16,
+          "fare": 209,
+          "fromLL": [
+            35.692,
+            139.7004
+          ],
+          "toLL": [
+            35.6717,
+            139.7645
+          ],
+          "note": "מחיר כולל עד Tsukiji (אותה חברה)"
+        },
+        {
+          "go": "metro",
+          "line": "Tokyo Metro Hibiya Line",
+          "code": "H",
+          "color": "#B5B5AC",
+          "dir": "לכיוון Kita-Senju",
+          "from": "Ginza",
+          "to": "Tsukiji",
+          "exit": "1",
+          "stops": 2,
+          "min": 3,
+          "fromLL": [
+            35.6717,
+            139.7645
+          ],
+          "toLL": [
+            35.66808,
+            139.77259
+          ],
+          "note": "החלפה בתוך תחנת Ginza"
+        },
+        {
+          "go": "walk",
+          "m": 440,
+          "min": 6
+        },
+        {
+          "stop": "tsukiji"
+        },
+        {
+          "go": "walk",
+          "note": "לאורך Harumi-dori לגינזה",
+          "m": 980,
+          "min": 14
+        },
+        {
+          "stop": "ginza"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת Ginza-itchome של קו Yurakucho",
+          "m": 450,
+          "min": 7
+        },
+        {
+          "go": "metro",
+          "line": "Tokyo Metro Yurakucho Line",
+          "code": "Y",
+          "color": "#C1A470",
+          "dir": "לכיוון Shin-Kiba",
+          "from": "Ginza-itchome",
+          "to": "Tsukishima",
+          "exit": "7",
+          "stops": 2,
+          "min": 4,
+          "fare": 178,
+          "fromLL": [
+            35.67431,
+            139.76816
+          ],
+          "toLL": [
+            35.66478,
+            139.78435
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "לרחוב המונג׳ה Nishinaka-dori",
+          "m": 350,
+          "min": 5
+        },
+        {
+          "stop": "tsukishima"
+        },
+        {
+          "go": "walk",
+          "m": 350,
+          "min": 5
+        },
+        {
+          "go": "metro",
+          "line": "Toei Oedo Line",
+          "code": "E",
+          "color": "#B6007A",
+          "dir": "לכיוון Tochomae",
+          "from": "Tsukishima",
+          "to": "Shinjuku",
+          "stops": 11,
+          "min": 25,
+          "fare": 272,
+          "fromLL": [
+            35.66478,
+            139.78435
+          ],
+          "toLL": [
+            35.6883,
+            139.6989
+          ],
+          "note": "תחנת Oedo בשינג׳וקו נמצאת בצד הדרומי־מערבי"
+        },
+        {
+          "go": "walk",
+          "note": "מתחנת Oedo צפונה למלון",
+          "m": 840,
+          "min": 12
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-teamlab",
@@ -8159,7 +9436,121 @@
         "כרטיסים ל־teamLab לשעה מסוימת, מראש.",
         "ב־3.2 (סטסובון) יש ב־Zōjō-ji טקס זריקת פולים."
       ],
-      "emoji": "🎨"
+      "emoji": "🎨",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת המטרו Shinjuku של קו Marunouchi",
+          "m": 480,
+          "min": 7
+        },
+        {
+          "go": "metro",
+          "line": "Tokyo Metro Marunouchi Line",
+          "code": "M",
+          "color": "#F62E36",
+          "dir": "לכיוון Ikebukuro",
+          "from": "Shinjuku",
+          "to": "Kasumigaseki",
+          "stops": 7,
+          "min": 14,
+          "fare": 209,
+          "fromLL": [
+            35.692,
+            139.7004
+          ],
+          "toLL": [
+            35.67385,
+            139.75106
+          ],
+          "note": "מחיר כולל עד Kamiyacho (אותה חברה)"
+        },
+        {
+          "go": "metro",
+          "line": "Tokyo Metro Hibiya Line",
+          "code": "H",
+          "color": "#B5B5AC",
+          "dir": "לכיוון Naka-meguro",
+          "from": "Kasumigaseki",
+          "to": "Kamiyacho",
+          "exit": "5",
+          "stops": 2,
+          "min": 4,
+          "fromLL": [
+            35.67385,
+            139.75106
+          ],
+          "toLL": [
+            35.66296,
+            139.74505
+          ],
+          "note": "החלפה בתוך התחנה. יציאה 5 מחוברת ל־Azabudai Hills"
+        },
+        {
+          "go": "walk",
+          "note": "בתוך מתחם Azabudai Hills",
+          "m": 590,
+          "min": 8
+        },
+        {
+          "stop": "teamlab-borderless"
+        },
+        {
+          "go": "walk",
+          "m": 570,
+          "min": 8
+        },
+        {
+          "stop": "tokyo-tower"
+        },
+        {
+          "go": "walk",
+          "m": 460,
+          "min": 7
+        },
+        {
+          "stop": "zojoji"
+        },
+        {
+          "go": "walk",
+          "note": "דרך שער Daimon לתחנת Daimon",
+          "m": 620,
+          "min": 9
+        },
+        {
+          "go": "metro",
+          "line": "Toei Oedo Line",
+          "code": "E",
+          "color": "#B6007A",
+          "dir": "לכיוון Tochomae",
+          "from": "Daimon",
+          "to": "Shinjuku",
+          "stops": 7,
+          "min": 17,
+          "fare": 220,
+          "fromLL": [
+            35.6568,
+            139.7549
+          ],
+          "toLL": [
+            35.6883,
+            139.6989
+          ],
+          "note": "תחנת Oedo בשינג׳וקו נמצאת בצד הדרומי־מערבי"
+        },
+        {
+          "go": "walk",
+          "note": "מתחנת Oedo צפונה למלון",
+          "m": 840,
+          "min": 12
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-bay",
@@ -8179,7 +9570,198 @@
         "מוזיאון Miraikan באודאיבה סגור לשיפוץ עד 22.4.2027, ופסל הגנדם הוסר.",
         "מכירת הטונה ב־Toyosu מוקדם מאוד בבוקר."
       ],
-      "emoji": "🌉"
+      "emoji": "🌉",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo-Sobu Line (Local)",
+          "code": "JB",
+          "color": "#FFD400",
+          "dir": "לכיוון Chiba",
+          "from": "Shinjuku",
+          "to": "Ichigaya",
+          "stops": 4,
+          "min": 8,
+          "fare": 199,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.6914,
+            139.7356
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מעבר לתחנת המטרו Ichigaya של קו Yurakucho",
+          "m": 220,
+          "min": 3
+        },
+        {
+          "go": "metro",
+          "line": "Tokyo Metro Yurakucho Line",
+          "code": "Y",
+          "color": "#C1A470",
+          "dir": "לכיוון Shin-Kiba",
+          "from": "Ichigaya",
+          "to": "Toyosu",
+          "stops": 8,
+          "min": 17,
+          "fare": 209,
+          "fromLL": [
+            35.6924,
+            139.7366
+          ],
+          "toLL": [
+            35.6549,
+            139.7962
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מעבר לתחנת Yurikamome",
+          "m": 180,
+          "min": 3
+        },
+        {
+          "go": "train",
+          "line": "Yurikamome",
+          "code": "U",
+          "dir": "לכיוון Shimbashi",
+          "from": "Toyosu",
+          "to": "Shijo-mae",
+          "stops": 2,
+          "min": 4,
+          "fromLL": [
+            35.6541,
+            139.7959
+          ],
+          "toLL": [
+            35.64576,
+            139.78578
+          ],
+          "note": "כרטיס יומי ל־Yurikamome ¥820 משתלם ליום הזה"
+        },
+        {
+          "go": "walk",
+          "note": "גשר מקורה מהתחנה לשוק",
+          "m": 30,
+          "min": 1
+        },
+        {
+          "stop": "toyosu-market"
+        },
+        {
+          "go": "walk",
+          "m": 660,
+          "min": 9
+        },
+        {
+          "stop": "teamlab-planets"
+        },
+        {
+          "go": "walk",
+          "m": 120,
+          "min": 2
+        },
+        {
+          "go": "train",
+          "line": "Yurikamome",
+          "code": "U",
+          "dir": "לכיוון Shimbashi",
+          "from": "Shin-Toyosu",
+          "to": "Daiba",
+          "stops": 8,
+          "min": 20,
+          "fromLL": [
+            35.6484,
+            139.7896
+          ],
+          "toLL": [
+            35.62591,
+            139.77142
+          ]
+        },
+        {
+          "go": "walk",
+          "m": 340,
+          "min": 5
+        },
+        {
+          "stop": "odaiba"
+        },
+        {
+          "go": "walk",
+          "m": 340,
+          "min": 5
+        },
+        {
+          "go": "train",
+          "line": "Yurikamome",
+          "code": "U",
+          "dir": "לכיוון Shimbashi",
+          "from": "Daiba",
+          "to": "Shimbashi",
+          "stops": 6,
+          "min": 15,
+          "fromLL": [
+            35.62591,
+            139.77142
+          ],
+          "toLL": [
+            35.6664,
+            139.7599
+          ],
+          "note": "עוברים על גשר הקשת"
+        },
+        {
+          "go": "walk",
+          "note": "מעבר לתחנת JR Shimbashi",
+          "m": 390,
+          "min": 6
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Shinagawa / Shibuya",
+          "from": "Shimbashi",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 12,
+          "min": 28,
+          "fare": 253,
+          "fromLL": [
+            35.6662,
+            139.7584
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ],
+          "note": "בלי החלפה. מהיר מעט יותר: Yamanote ל־Tokyo ומשם Chuo Rapid"
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-ghibli",
@@ -8198,7 +9780,95 @@
       "tips": [
         "כרטיסים למוזיאון רק מראש, בדרך כלל נפתחים בתחילת החודש הקודם. לבדוק באתר הרשמי."
       ],
-      "emoji": "🌳"
+      "emoji": "🌳",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo Line (Rapid)",
+          "code": "JC",
+          "color": "#F15A22",
+          "dir": "לכיוון Takao / Mitaka",
+          "from": "Shinjuku",
+          "to": "Kichijoji",
+          "exit": "Park Exit",
+          "min": 15,
+          "fare": 253,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.7029,
+            139.5799
+          ],
+          "note": "רכבת כתומה מערבה"
+        },
+        {
+          "go": "walk",
+          "note": "דרומה לפארק Inokashira",
+          "m": 1080,
+          "min": 15
+        },
+        {
+          "stop": "inokashira"
+        },
+        {
+          "go": "walk",
+          "note": "דרך הפארק לכיוון Mitaka",
+          "m": 680,
+          "min": 10
+        },
+        {
+          "stop": "ghibli"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה דרך הפארק לקיצ׳יג׳וג׳י, ערב בשכונה",
+          "m": 1630,
+          "min": 22
+        },
+        {
+          "alt": "אפשר גם ללכת כ־15 דק׳ לתחנת JR Mitaka ולנסוע משם בקו Chuo לשינג׳וקו"
+        },
+        {
+          "go": "train",
+          "line": "JR Chuo Line (Rapid)",
+          "code": "JC",
+          "color": "#F15A22",
+          "dir": "לכיוון Tokyo",
+          "from": "Kichijoji",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "min": 15,
+          "fare": 253,
+          "fromLL": [
+            35.7029,
+            139.5799
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-setagaya",
@@ -8213,7 +9883,112 @@
       "time": "חצי יום עד יום",
       "from": "קו Odakyu משינג׳וקו",
       "summary": "בבוקר מקדש Gotokuji עם אלפי חתולי המזל, ואחר הצהריים חנויות הוינטג׳ ובתי הקפה של שימוקיטזאווה.",
-      "emoji": "🐱"
+      "emoji": "🐱",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת Odakyu Shinjuku בצד המערבי",
+          "m": 690,
+          "min": 10
+        },
+        {
+          "go": "train",
+          "line": "Odakyu Odawara Line",
+          "code": "OH",
+          "dir": "לכיוון Hon-Atsugi / Odawara",
+          "from": "Odakyu Shinjuku",
+          "to": "Gotokuji",
+          "stops": 9,
+          "min": 15,
+          "fare": 199,
+          "fromLL": [
+            35.68967,
+            139.69953
+          ],
+          "toLL": [
+            35.65354,
+            139.64685
+          ],
+          "note": "רק רכבת מקומית (Local) עוצרת ב־Gotokuji"
+        },
+        {
+          "go": "walk",
+          "note": "דרך רחוב הקניות הקטן",
+          "m": 1130,
+          "min": 16
+        },
+        {
+          "stop": "gotokuji"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנה",
+          "m": 1130,
+          "min": 16
+        },
+        {
+          "go": "train",
+          "line": "Odakyu Odawara Line",
+          "code": "OH",
+          "dir": "לכיוון Shinjuku",
+          "from": "Gotokuji",
+          "to": "Shimo-Kitazawa",
+          "stops": 3,
+          "min": 5,
+          "fromLL": [
+            35.65354,
+            139.64685
+          ],
+          "toLL": [
+            35.66127,
+            139.66692
+          ],
+          "note": "רכבת מקומית"
+        },
+        {
+          "go": "walk",
+          "m": 130,
+          "min": 2
+        },
+        {
+          "stop": "shimokitazawa"
+        },
+        {
+          "go": "walk",
+          "m": 130,
+          "min": 2
+        },
+        {
+          "go": "train",
+          "line": "Odakyu Odawara Line",
+          "code": "OH",
+          "dir": "לכיוון Shinjuku",
+          "from": "Shimo-Kitazawa",
+          "to": "Odakyu Shinjuku",
+          "min": 8,
+          "fare": 167,
+          "fromLL": [
+            35.66127,
+            139.66692
+          ],
+          "toLL": [
+            35.68967,
+            139.69953
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "דרך תחנת שינג׳וקו צפונה",
+          "m": 690,
+          "min": 10
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-meguro",
@@ -8234,7 +10009,134 @@
       "tips": [
         "בערב: קארי אודון עם קרם ב־Shodai באביסו (המלצה)."
       ],
-      "emoji": "☕"
+      "emoji": "☕",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Shibuya",
+          "from": "Shinjuku",
+          "to": "Ebisu",
+          "stops": 4,
+          "min": 9,
+          "fare": 199,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.64669,
+            139.71007
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מעבר לתחנת המטרו Ebisu של קו Hibiya",
+          "m": 180,
+          "min": 3
+        },
+        {
+          "go": "metro",
+          "line": "Tokyo Metro Hibiya Line",
+          "code": "H",
+          "color": "#B5B5AC",
+          "dir": "לכיוון Naka-meguro",
+          "from": "Ebisu",
+          "to": "Naka-meguro",
+          "stops": 1,
+          "min": 2,
+          "fare": 178,
+          "fromLL": [
+            35.6466,
+            139.7086
+          ],
+          "toLL": [
+            35.64434,
+            139.69905
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "לתעלת Meguro",
+          "m": 50,
+          "min": 1
+        },
+        {
+          "stop": "nakameguro"
+        },
+        {
+          "go": "walk",
+          "note": "עלייה לדאיקניאמה",
+          "m": 790,
+          "min": 11
+        },
+        {
+          "stop": "daikanyama"
+        },
+        {
+          "go": "walk",
+          "m": 930,
+          "min": 13
+        },
+        {
+          "stop": "ebisu"
+        },
+        {
+          "go": "walk",
+          "m": 300,
+          "min": 5
+        },
+        {
+          "stop": "shodai"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת JR Ebisu",
+          "m": 300,
+          "min": 5
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Shinjuku / Ikebukuro",
+          "from": "Ebisu",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 4,
+          "min": 9,
+          "fare": 199,
+          "fromLL": [
+            35.64669,
+            139.71007
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-shibamata",
@@ -8248,7 +10150,170 @@
       "time": "חצי יום",
       "from": "קו Keisei, כ־50 דקות",
       "summary": "רחוב קניות ישן עם ממתקים מסורתיים, ומקדש Taishakuten עם גילופי עץ מדהימים. כמעט בלי תיירים.",
-      "emoji": "🍡"
+      "emoji": "🍡",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "ליציאה המזרחית (East Exit) של JR Shinjuku",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Ikebukuro",
+          "from": "Shinjuku",
+          "to": "Nippori",
+          "stops": 10,
+          "min": 21,
+          "fare": 253,
+          "fromLL": [
+            35.6913,
+            139.7006
+          ],
+          "toLL": [
+            35.72801,
+            139.77138
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מעבר לרציפי Keisei באותה תחנה",
+          "m": 90,
+          "min": 2
+        },
+        {
+          "go": "train",
+          "line": "Keisei Main Line",
+          "code": "KS",
+          "dir": "לכיוון Keisei-Takasago / Narita",
+          "from": "Nippori",
+          "to": "Keisei-Takasago",
+          "min": 15,
+          "fare": 280,
+          "fromLL": [
+            35.7276,
+            139.7711
+          ],
+          "toLL": [
+            35.75094,
+            139.86744
+          ],
+          "note": "לא Skyliner. מחיר כולל עד Shibamata"
+        },
+        {
+          "go": "train",
+          "line": "Keisei Kanamachi Line",
+          "code": "KS",
+          "dir": "לכיוון Keisei-Kanamachi",
+          "from": "Keisei-Takasago",
+          "to": "Shibamata",
+          "stops": 1,
+          "min": 3,
+          "fromLL": [
+            35.75094,
+            139.86744
+          ],
+          "toLL": [
+            35.75657,
+            139.8752
+          ],
+          "note": "החלפה בתחנה"
+        },
+        {
+          "go": "walk",
+          "note": "דרך רחוב Taishakuten-sando",
+          "m": 340,
+          "min": 5
+        },
+        {
+          "stop": "shibamata"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה ברחוב לתחנה",
+          "m": 340,
+          "min": 5
+        },
+        {
+          "go": "train",
+          "line": "Keisei Kanamachi Line",
+          "code": "KS",
+          "dir": "לכיוון Keisei-Takasago",
+          "from": "Shibamata",
+          "to": "Keisei-Takasago",
+          "stops": 1,
+          "min": 3,
+          "fromLL": [
+            35.75657,
+            139.8752
+          ],
+          "toLL": [
+            35.75094,
+            139.86744
+          ],
+          "note": "מחיר כולל עד Nippori"
+        },
+        {
+          "go": "train",
+          "line": "Keisei Main Line",
+          "code": "KS",
+          "dir": "לכיוון Keisei-Ueno",
+          "from": "Keisei-Takasago",
+          "to": "Nippori",
+          "min": 15,
+          "fare": 280,
+          "fromLL": [
+            35.75094,
+            139.86744
+          ],
+          "toLL": [
+            35.7276,
+            139.7711
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מעבר לרציפי JR",
+          "m": 90,
+          "min": 2
+        },
+        {
+          "go": "train",
+          "line": "JR Yamanote Line",
+          "code": "JY",
+          "color": "#9ACD32",
+          "dir": "לכיוון Ikebukuro",
+          "from": "Nippori",
+          "to": "Shinjuku",
+          "exit": "East Exit",
+          "stops": 10,
+          "min": 21,
+          "fare": 253,
+          "fromLL": [
+            35.72801,
+            139.77138
+          ],
+          "toLL": [
+            35.6913,
+            139.7006
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "מהיציאה המזרחית (East Exit) צפונה לקאבוקיצ׳ו",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     },
     {
       "id": "r-shinjuku",
@@ -8265,7 +10330,54 @@
       "time": "חצי יום",
       "from": "ברגל מהמלון",
       "summary": "בצהריים גן Shinjuku Gyoen, לקראת שקיעה תצפית חינם מבניין העירייה, ובערב Omoide Yokocho ו־Golden Gai.",
-      "emoji": "🌃"
+      "emoji": "🌃",
+      "path": [
+        {
+          "stop": "shinjuku-prince"
+        },
+        {
+          "go": "walk",
+          "note": "דרומה דרך Shinjuku-sanchome לשער Shinjuku",
+          "m": 1640,
+          "min": 22
+        },
+        {
+          "alt": "עייפים? מטרו Marunouchi מ־Shinjuku ל־Shinjuku-gyoemmae, 2 תחנות"
+        },
+        {
+          "stop": "shinjuku-gyoen"
+        },
+        {
+          "go": "walk",
+          "note": "מערבה דרך תחנת שינג׳וקו לרובע המגדלים",
+          "m": 2220,
+          "min": 30
+        },
+        {
+          "alt": "עייפים? מטרו Marunouchi מ־Shinjuku-gyoemmae ל־Nishi-Shinjuku, 3 תחנות, ומשם הליכה קצרה"
+        },
+        {
+          "stop": "tmg-observatory"
+        },
+        {
+          "go": "walk",
+          "note": "דרך רובע המגדלים לצד המערבי של התחנה",
+          "m": 1030,
+          "min": 14
+        },
+        {
+          "stop": "omoide-yokocho"
+        },
+        {
+          "go": "walk",
+          "note": "מתחת לפסים מזרחה ל־Golden Gai, ומשם למלון",
+          "m": 280,
+          "min": 4
+        },
+        {
+          "stop": "shinjuku-prince"
+        }
+      ]
     }
   ],
   "routesNote": "בכל אזור יש תוכנית: מסלול לכל יום פנוי. בעמוד של כל מסלול אפשר לקבוע אותו ליום אחר, ובטיול מסמנים ✓ עשינו."
