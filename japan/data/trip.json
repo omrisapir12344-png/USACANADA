@@ -420,7 +420,7 @@
       "sub": "על קו Senzan, כ־50 דקות מסנדאי",
       "visit": "3–4 שעות",
       "see": "מקדש על צלע הר: 1,015 מדרגות ביער עד אולמות ותצפית על העמק המושלג",
-      "imageQuery": "Yamadera Risshakuji Godaido snow",
+      "imageQuery": "Yamadera Yamagata",
       "imageMatch": [
         "yamadera"
       ],
@@ -853,9 +853,9 @@
       "sub": "מצושימה",
       "visit": "45–60 דק׳",
       "see": "מקדש זן היסטורי עם מערות חצובות בשביל הכניסה",
-      "imageQuery": "Zuiganji Matsushima",
+      "imageQuery": "Zuiganji",
       "imageMatch": [
-        "zuiganji"
+        "zuigan"
       ],
       "days": [],
       "guide": {
@@ -995,10 +995,8 @@
       "sub": "סנדאי, אוטובוס Loople",
       "visit": "45 דק׳",
       "see": "אתר הטירה על הגבעה, עם תצפית על העיר ופסל Date Masamune",
-      "imageQuery": "Sendai Castle Aoba Date Masamune statue",
+      "imageQuery": "Aoba Castle Sendai",
       "imageMatch": [
-        "sendai castle",
-        "date masamune",
         "aoba"
       ],
       "days": [],
@@ -1160,7 +1158,7 @@
       "sub": "ליד איצ׳ינוסקי",
       "visit": "1.5 שעות",
       "see": "שיט בנקיק בין צוקים. בחורף סירות עם שולחנות מחוממים (kotatsu)",
-      "imageQuery": "Geibikei gorge boat",
+      "imageQuery": "Geibikei",
       "imageMatch": [
         "geibikei"
       ],
@@ -2694,7 +2692,7 @@
       "see": "שדרה עם אדריכלות מודרנית וחנויות מעצבים, ובסמטאות הצדדיות (Ura-Harajuku) חנויות קטנות",
       "visit": "1 שעה",
       "sub": "בין הראג׳וקו לשיבויה",
-      "imageQuery": "Omotesando avenue",
+      "imageQuery": "Omotesando",
       "imageMatch": [
         "omotesando"
       ],
@@ -2859,10 +2857,9 @@
       "see": "מקדש שקט עם אלפי פסלוני חתולי מזל (maneki-neko)",
       "visit": "45 דק׳",
       "sub": "סטאגאיה",
-      "imageQuery": "Gotokuji temple maneki neko",
+      "imageQuery": "Gotokuji",
       "imageMatch": [
-        "gotokuji",
-        "gōtoku"
+        "gotoku"
       ],
       "days": [],
       "guide": {
@@ -3036,10 +3033,9 @@
       "see": "שכונת וינטג׳ ומוזיקה, עם ברים קטנים ובתי קפה",
       "visit": "1–2 שעות",
       "sub": "תחנה אחת מנאקאנו",
-      "imageQuery": "Koenji Tokyo",
+      "imageQuery": "Koenji",
       "imageMatch": [
-        "koenji",
-        "kōenji"
+        "koenji"
       ],
       "days": [],
       "guide": {
@@ -3106,11 +3102,9 @@
       "see": "המקדש העתיק של טוקיו, עם רחוב Nakamise. ב־3.2 (סטסובון) זורקים כאן פולים לגירוש שדים",
       "visit": "1–1.5 שעות",
       "sub": "אסאקוסה",
-      "imageQuery": "Sensoji temple Asakusa",
+      "imageQuery": "Senso-ji Asakusa",
       "imageMatch": [
-        "sensō-ji",
-        "sensoji",
-        "senso-ji"
+        "senso"
       ],
       "days": [],
       "guide": {
@@ -3284,10 +3278,9 @@
       "see": "שוק רחוב ססגוני מתחת לפסי הרכבת, ופארק אואנו",
       "visit": "1–2 שעות",
       "sub": "אואנו",
-      "imageQuery": "Ameyoko market Ueno",
+      "imageQuery": "Ameyoko Ueno",
       "imageMatch": [
-        "ameyoko",
-        "ameya"
+        "ameyoko"
       ],
       "days": [],
       "guide": {
@@ -3593,11 +3586,9 @@
       "see": "אחד הגנים היפניים העתיקים בעיר. בסוף ינואר ובפברואר פריחת שזיפים (לא מובטח)",
       "visit": "1 שעה",
       "sub": "אידאבאשי",
-      "imageQuery": "Koishikawa Korakuen garden",
+      "imageQuery": "Koishikawa Korakuen",
       "imageMatch": [
-        "koishikawa",
-        "kōrakuen",
-        "korakuen"
+        "koishikawa"
       ],
       "days": [],
       "guide": {
@@ -3964,11 +3955,10 @@
       "see": "מקדש גדול למרגלות מגדל טוקיו, עם שורות פסלי ג׳יזו. גם כאן טקס סטסובון ב־3.2",
       "visit": "45 דק׳",
       "sub": "מינאטו",
-      "imageQuery": "Zojoji temple Tokyo Tower",
+      "imageQuery": "Zojoji Tokyo Tower",
       "imageMatch": [
-        "zōjō-ji",
-        "zojoji",
-        "zōjōji"
+        "z",
+        "j"
       ],
       "days": [],
       "guide": {
@@ -4295,7 +4285,7 @@
       "see": "מוזיאון הסטודיו של מיאזאקי (טוטורו, המסע המופלא). כרטיסים רק מראש",
       "visit": "2 שעות",
       "sub": "מיטאקה, ליד פארק Inokashira",
-      "imageQuery": "Ghibli Museum Mitaka",
+      "imageQuery": "Ghibli Museum",
       "imageMatch": [
         "ghibli"
       ],
@@ -4485,9 +4475,8 @@
       "see": "תעלה עם בתי קפה וחנויות קטנות",
       "visit": "1 שעה",
       "sub": "מגורו",
-      "imageQuery": "Nakameguro canal",
+      "imageQuery": "Nakameguro Meguro River",
       "imageMatch": [
-        "nakameguro",
         "meguro"
       ],
       "days": [],
@@ -4853,7 +4842,7 @@
       "see": "מקדש צבעוני ליד אקיהברה, אהוב על חובבי אנימה. גם כאן טקס סטסובון ב־3.2",
       "visit": "30–45 דק׳",
       "sub": "ליד אקיהברה",
-      "imageQuery": "Kanda Myojin shrine",
+      "imageQuery": "Kanda Myojin",
       "imageMatch": [
         "kanda"
       ],
@@ -4922,10 +4911,9 @@
       "see": "מקדש שחור־זהב מהמאה ה־17, אוצר לאומי, ביער קטן",
       "visit": "45 דק׳",
       "sub": "סנדאי, אוטובוס Loople",
-      "imageQuery": "Osaki Hachimangu shrine Sendai",
+      "imageQuery": "Osaki Hachimangu",
       "imageMatch": [
-        "osaki",
-        "ōsaki"
+        "osaki"
       ],
       "days": [],
       "guide": {
@@ -4985,10 +4973,8 @@
       "see": "רחובות קניות מקורים במרכז סנדאי, עם מסעדות גיוטאן וזונדה",
       "visit": "1–2 שעות",
       "sub": "מרכז סנדאי",
-      "imageQuery": "Ichibancho shopping arcade Sendai",
+      "imageQuery": "Ichibancho Sendai",
       "imageMatch": [
-        "ichibancho",
-        "ichibanchō",
         "sendai"
       ],
       "days": [],
@@ -5053,7 +5039,7 @@
       "see": "עיירת מעיינות חמים עם בובות עץ מסורתיות (kokeshi), ונקיק עמוק שרואים מהגשר",
       "visit": "חצי יום",
       "sub": "קו JR Rikuu East, כשעה וחצי",
-      "imageQuery": "Naruko Onsen gorge",
+      "imageQuery": "Naruko Onsen",
       "imageMatch": [
         "naruko"
       ],
@@ -5138,10 +5124,9 @@
       "see": "מזקקת הוויסקי של Nikka בין ההרים, עם סיור וטעימות",
       "visit": "1.5–2 שעות",
       "sub": "קו Senzan ל־Sakunami ואוטובוס",
-      "imageQuery": "Nikka Miyagikyo distillery",
+      "imageQuery": "Miyagikyo distillery",
       "imageMatch": [
-        "miyagikyo",
-        "nikka"
+        "miyagikyo"
       ],
       "approx": true,
       "optional": true,
