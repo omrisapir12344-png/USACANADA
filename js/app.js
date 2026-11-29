@@ -130,13 +130,6 @@
     D.tasks.forEach(t => { if (!dn[t.id] && t.status !== 'done' && (t.opens || t.due)) out.push({ id: t.id, title: t.title, date: t.opens || t.due, sub: t.opens ? `נפתח ${dm(t.opens)} · ${t.opens.split('T')[1] || ''} שעון ישראל` : `עד ${fFull(t.due)}`, url: t.url }); });
     return out.sort((a, b) => toDate(a.date) - toDate(b.date));
   }
-  function dayCard(d) {
-    const rt = RT.days[d.date];
-    const stops = d.points.map(point).filter(p => p && !['transport', 'lodging'].includes(p.kind));
-    return `<a class="daycard ${d.type === 'free' ? 'free' : ''}" href="#/day/${d.date}"><span class="ph" style="${bg(dayImg(d))}"></span><div class="g">
-      <div class="d">${esc(fDay(d.date))}</div><b>${esc(d.title)}</b>
-      <div class="meta-row">${rt ? `<span>${I('car')}<span class="num">${rt.km} ק״מ</span></span><span>${I('clock')}<span class="num">${hm(rt.min)}</span></span>` : ''}${stops.length ? `<span>${I('pin')}${stops.length} עצירות</span>` : d.type === 'free' ? '<span>יום פתוח</span>' : ''}</div></div></a>`;
-  }
   function attrRow(a) {
     const p = point(a.point);
     return `<div class="task ${a.booking === 'required' ? 'hot' : ''}"><div class="g"><div class="t">${esc(a.name)}</div>
@@ -161,7 +154,7 @@
       <div class="stats"><div><b class="num">${Math.max(0, daysTo(D.meta.start))}</b><span>ימים לטיסה</span></div><div><b>${D.regions.length}</b><span>אזורים</span></div>${km ? `<div><b class="num">${km.toLocaleString('en-US')}</b><span>ק״מ ברכב</span></div>` : `<div><b class="num">${totalNights}</b><span>לילות</span></div>`}</div>
       <div class="body">
         <div class="h2"><small>מה עכשיו</small>הצעד הבא</div>
-        ${n1 ? `<a class="now" href="#/tasks"><div class="cd"><b class="num">${daysTo(n1.date)}</b><span>ימים</span></div><div><div class="t">${esc(n1.title)}</div><div class="s">${esc(n1.sub)}</div></div><span class="go">למשימה</span></a>` : ''}
+        ${n1 ? `<a class="now" href="#/tasks"><div class="cd"><b class="num">${daysTo(n1.date)}</b><span>ימים</span></div><div><div class="t">${esc(n1.title)}</div><div class="s">${esc(n1.sub)}</div></div><span class="go">לפרטים</span></a>` : ''}
         ${n2 ? `<a class="mini" href="#/tasks"><span class="cd2 num">${daysTo(n2.date)}</span><div><div class="t">${esc(n2.title)}</div><div class="s">${esc(n2.sub)}</div></div></a>` : ''}
         <div class="h2"><small>המסלול</small>${D.regions.length} פרקים</div>
         <div class="chapters">${D.regions.map((r, i) => { const n = nights(r.from, r.to); return `<div class="chap"><div class="rail"><span class="dot">${i + 1}</span><span class="ln"></span></div><div class="g">
@@ -237,7 +230,204 @@
       el?.querySelectorAll('.rt').forEach(c => { c.hidden = !c.dataset.tags.split('|').some(t => t === f || (f !== 'all' && f !== 'rec' && t.includes(f))); });
     }));
   };
+  /* ---------- bottom sheet ---------- */
+  function closeSheet() { document.querySelectorAll('.sheetwrap').forEach(x => x.remove()); document.body.classList.remove('noscroll'); }
+  function openSheet(html, bind) {
+    closeSheet();
+    const w = document.createElement('div'); w.className = 'sheetwrap';
+    w.innerHTML = `<div class="sdim"></div><div class="sheet2" role="dialog" aria-modal="true"><button class="sclose" aria-label="סגירה">✕</button><div class="grab"></div>${html}</div>`;
+    document.body.appendChild(w); document.body.classList.add('noscroll');
+    requestAnimationFrame(() => w.classList.add('show'));
+    w.querySelector('.sdim').addEventListener('click', closeSheet); w.querySelector('.sclose').addEventListener('click', closeSheet);
+    if (bind) bind(w);
+  }
+
+  /* ---------- day plan: what a day is, in one place ---------- */
+  const dayRoute = (d) => d && d.type === 'free' ? routesFor(d.region).find(x => x.id === pickOf(d.date)) || null : null;
+  const LL = (x) => x && x.lat != null ? [x.lat, x.lng] : null;
+  // walking/riding totals for a path (walk items carry m/min computed by scripts/compute-walks.py)
+  function pathStats(path) {
+    if (!path?.length) return null;
+    const s = { walkM: 0, walkMin: 0, rideMin: 0, fare: 0, rides: [], fareKnown: true };
+    path.forEach(it => {
+      if (it.go === 'walk') { s.walkM += it.m || 0; s.walkMin += it.min || 0; }
+      else if (it.go) { s.rideMin += it.min || 0; if (it.fare) s.fare += it.fare; else s.fareKnown = false; s.rides.push(it); }
+    });
+    return s;
+  }
+  const kmTxt = (m) => m >= 1000 ? `${(m / 1000).toFixed(1).replace(/\.0$/, '')} ק״מ` : `${Math.round(m / 50) * 50} מ׳`;
+  const MODE_IC = { walk: '🚶', train: '🚆', metro: '🚇', bus: '🚌', ship: '⛴️', monorail: '🚝', ropeway: '🚡', shinkansen: '🚄', cable: '🚞', plane: '✈️' };
+  const firstSentence = (s) => { const t = String(s || '').split(/(?<=[.!?])\s/)[0]; return t.length > 90 ? t.slice(0, 88) + '…' : t; };
+  function dayInfo(d) {
+    const pr = dayRoute(d);
+    const path = pr?.path || d.path || null;
+    const kind = pr ? 'route' : d.type === 'free' ? 'open' : d.type === 'transit' ? 'transit' : 'fixed';
+    const title = pr ? pr.title : d.type === 'free' ? (routesFor(d.region).length ? 'בוחרים מסלול' : d.title) : d.title;
+    const line = pr ? (pr.line || pr.sub || firstSentence(pr.summary)) : (d.line || firstSentence(d.summary));
+    const img = pr ? pr.stops.map(firstImg).find(Boolean) : dayImg(d);
+    return { pr, path, kind, title, line, img, st: pathStats(path) };
+  }
+  const rideIcons = (st) => [...new Set(st.rides.map(r => MODE_IC[r.go] || '🚆'))].join('');
+  function dayTags(d, info) {
+    const t = [], rt = RT.days[d.date];
+    if (rt) t.push([`🚗 ${rt.km} ק״מ · ${hm(rt.min)}`, '']);
+    if (info.st) {
+      if (info.st.rideMin) t.push([`${rideIcons(info.st)} ${durText(info.st.rideMin)}`, '']);
+      if (info.st.walkM >= 300) t.push([`🚶 ${kmTxt(info.st.walkM)}`, '']);
+    }
+    if (!(D.routes || []).length) { if (info.kind === 'transit') t.push(['יום נסיעה', 'mv']); return t; }
+    t.push(info.kind === 'route' ? ['אפשר להחליף', 'sw'] : info.kind === 'fixed' ? ['קבוע', 'fix'] : info.kind === 'transit' ? ['יום נסיעה', 'mv'] : ['עוד אין תוכנית', 'mv']);
+    return t;
+  }
+  function dayCard(d) {
+    const info = dayInfo(d);
+    const ic = d.type === 'transit' ? (d.emoji || (/טיס|טס|LY\d|✈/.test(d.title) ? '✈️' : RT.days[d.date] ? '🚗' : '🚆')) : '';
+    return `<a class="dcard ${info.kind}" href="#/day/${d.date}"><span class="im" style="${info.kind === 'transit' ? '' : bg(info.img)}">${info.kind === 'transit' ? `<i>${ic}</i>` : ''}</span><div class="bd">
+      <div class="d">${esc(fDay(d.date))}</div><b>${esc(info.title)}</b>${info.line ? `<p>${esc(info.line)}</p>` : ''}
+      <div class="tags">${dayTags(d, info).map(([x, c]) => `<span class="tg ${c}">${esc(x)}</span>`).join('')}</div></div></a>`;
+  }
+  const dayEmoji = (d) => { const i = dayInfo(d); return d.emoji || (i.kind === 'transit' ? (/טיס|טס|LY\d/.test(d.title) ? '✈️' : RT.days[d.date] ? '🚗' : '🚆') : i.kind === 'open' ? '·' : (i.pr?.emoji || '📍')); };
+  const dayStrip = (cur) => `<nav class="dstrip" aria-label="כל הימים">${D.days.map(x => `<a href="#/day/${x.date}" class="${x.date === cur ? 'on' : ''}"><i>${dayEmoji(x)}</i><b class="num">${toDate(x.date).getDate()}</b><span>${esc(wd(x.date))}</span></a>`).join('')}</nav>`;
+
+  /* ---------- the route itself: stops and the legs between them ---------- */
+  function pathHtml(path, opt = {}) {
+    if (!path?.length) return '';
+    const arrived = opt.arrived ?? -1; let n = 0, prevLL = null;
+    const anchors = path.map((it, i) => it.stop ? LL(point(it.stop)) : null);
+    const nextAnchor = (i) => { for (let k = i + 1; k < path.length; k++) { if (path[k].stop) return LL(point(path[k].stop)); if (path[k].fromLL) return path[k].fromLL; } return null; };
+    const out = path.map((it, i) => {
+      if (it.stop) {
+        const p = point(it.stop); if (!p) return '';
+        prevLL = LL(p);
+        const home = LODGE_PTS.includes(p.id) || p.kind === 'transport';
+        const num = home ? (p.kind === 'transport' ? '✈️' : '🏨') : ++n;
+        const isDone = opt.date && i <= arrived;
+        return `<div class="stopx ${home ? 'home' : ''} ${isDone ? 'done' : ''}" id="ps-${i}"><span class="n">${isDone && !home ? '✓' : num}</span>
+          <div class="tx"><a href="#/point/${p.id}"><b>${esc(p.name)}</b></a><span>${esc([it.time, p.visit, home ? '' : p.see].filter(Boolean).join(' · '))}</span>
+          ${opt.date && !home ? `<button class="arr ${isDone ? 'on' : ''}" data-arr="${i}">${isDone ? 'הגענו ✓' : 'הגענו'}</button>` : ''}</div></div>`;
+      }
+      if (it.alt) return `<div class="leg2 altl"><span class="ln"><i></i></span><div class="lb">↪ ${esc(it.alt)}</div></div>`;
+      if (it.go === 'walk') {
+        const a = prevLL, b = nextAnchor(i);
+        const link = a && b ? `https://www.google.com/maps/dir/?api=1&origin=${a.join(',')}&destination=${b.join(',')}&travelmode=walking` : '';
+        return `<div class="leg2 walk" id="pl-${i}"><span class="ln"><i></i></span><div class="lb">🚶 ${it.min ? `<b>${it.min} דק׳${it.m ? ' · ' + kmTxt(it.m) : ''}</b>` : '<b>הליכה</b>'}${it.note ? ' ' + esc(it.note) : ''}${link ? ` <a class="nv" href="${link}" target="_blank" rel="noopener">ניווט ›</a>` : ''}</div></div>`;
+      }
+      if (it.go) {
+        prevLL = it.toLL || prevLL;
+        const col = it.color || '#5b6878';
+        const parts = [it.stops ? `${it.stops} תחנות` : '', it.min ? durText(it.min) : '', it.fare ? `≈¥${it.fare.toLocaleString('en-US')}` : ''].filter(Boolean).join(' · ');
+        return `<div class="leg2 ride" id="pl-${i}" style="--lc:${col}"><span class="ln"><i></i></span><div class="lb">
+          <div>${MODE_IC[it.go] || '🚆'} ${it.code ? `<span class="lbadge" style="background:${col}">${esc(it.code)}</span>` : ''}<b>${esc(it.line || '')}</b>${it.dir ? ` <span class="muted">${esc(it.dir)}</span>` : ''}</div>
+          <div>${it.time ? `<b class="num">${esc(it.time)}</b> · ` : ''}${esc(it.from || '')}${it.to ? ` ← <b>יורדים ב־${esc(it.to)}</b>` : ''}</div>
+          ${parts || it.exit ? `<div class="muted">${esc(parts)}${it.exit ? `${parts ? ' · ' : ''}יציאה: ${esc(it.exit)}` : ''}</div>` : ''}
+          ${it.note ? `<div class="nt">${esc(it.note)}</div>` : ''}</div></div>`;
+      }
+      return '';
+    }).join('');
+    return `<div class="pathx">${out}</div>`;
+  }
+  const statsHtml = (st, extra) => st ? `<div class="sumx"><div><b>${st.walkM ? kmTxt(st.walkM) : '—'}</b><span>הליכה${st.walkMin ? ` · ${durText(st.walkMin)}` : ''}</span></div><div><b>${st.rideMin ? durText(st.rideMin) : '—'}</b><span>בתחבורה</span></div><div><b>${st.fare ? '≈¥' + st.fare.toLocaleString('en-US') : '—'}</b><span>לאדם${st.fare && !st.fareKnown ? ', חלקי' : ''} (הערכה)</span></div>${extra || ''}</div>` : '';
+  // which step comes next, given the last stop marked "arrived"
+  function nextStep(path, arrived) {
+    if (!path?.length) return null;
+    const stopIdx = path.map((it, i) => it.stop ? i : -1).filter(i => i >= 0);
+    const from = arrived < 0 ? stopIdx[0] : arrived;
+    const k = stopIdx.find(i => i > from); if (k == null) return { finished: true };
+    const real = stopIdx.filter(i => !LODGE_PTS.includes(path[i].stop) && point(path[i].stop)?.kind !== 'transport');
+    return { legs: path.slice(from + 1, k), target: point(path[k].stop), idx: k, count: real.length, num: Math.max(1, real.filter(i => i <= k).length) };
+  }
+  const arrivedOf = (date) => { const v = (LS.get('tg.arrived', {}) || {})[date]; return v == null || v === false ? -1 : +v; };
+
+  /* ---------- switch the route of a day ---------- */
+  function swapSheet(date) {
+    const d = D.days.find(x => x.date === date); const list = routesFor(d.region); const cur = pickOf(date);
+    const free = D.days.filter(x => x.region === d.region && x.type === 'free');
+    const usedOn = (rid) => free.find(x => x.date !== date && pickOf(x.date) === rid);
+    openSheet(`<h3>מה עושים ב־${esc(fDay(date))}?</h3><div class="meta">כל המסלולים ב${esc(region(d.region)?.name || '')}. מסומן מה שכבר מתוכנן לימים אחרים.</div>
+      <div class="swl">${list.map(o => { const u = usedOn(o.id), im = o.stops.map(firstImg).find(Boolean); return `<button class="swr ${o.id === cur ? 'cur' : ''}" data-pick="${o.id}"><span class="im" style="${bg(im)}"></span><span class="bd"><b>${esc(o.title)}${o.id === cur ? ' ✓' : ''}</b><span>${esc(o.sub || '')}${o.rec ? ' · מומלץ' : ''}</span>${u ? `<span class="u">מתוכנן ל־${esc(fDay(u.date))}${o.id !== cur ? ', נחליף ביניהם' : ''}</span>` : ''}</span></button>`; }).join('')}</div>
+      <a class="btn" style="width:100%;margin-top:8px" href="#/region/${d.region}">לכל המסלולים באזור ›</a>`, (w) => {
+      w.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+        const rid = b.dataset.pick, m = LS.get('tg.routePick', {}) || {}, u = usedOn(rid);
+        if (u && cur) m[u.date] = cur;
+        m[date] = rid; LS.set('tg.routePick', m); closeSheet(); route(); toast(u ? `הוחלף עם ${fDay(u.date)}` : 'המסלול עודכן');
+      }));
+    });
+  }
+
+  /* ---------- day page for trips that move by train and on foot ---------- */
+  V.dayT = (date) => {
+    const d = D.days.find(x => x.date === date); if (!d) return pagehead('', 'היום לא נמצא', '#/today');
+    const info = dayInfo(d), pr = info.pr, path = info.path, st = info.st;
+    const r = region(d.region) || { name: '', clothing: { summary: '', bring: [] }, id: '' };
+    const idx = D.days.indexOf(d), prev = D.days[idx - 1], next = D.days[idx + 1];
+    const lodge = D.hotels.find(h => h.id === d.lodging);
+    const stops = (pr ? pr.stops : d.points).map(point).filter(p => p && !['transport', 'lodging'].includes(p.kind));
+    const anchor = stops[0] || d.points.map(point).find(Boolean);
+    const arrived = arrivedOf(date), ns = path && nextStep(path, arrived);
+    const isToday = (() => { const t = today(); return toDate(date).getTime() === t.getTime(); })();
+    const see = pr ? pr.summary : d.summary;
+    const when = [pr?.time || d.estTime, st?.walkM ? `כ־${kmTxt(st.walkM)} הליכה` : '', st?.rideMin ? `${durText(st.rideMin)} בתחבורה` : ''].filter(Boolean).join(' · ');
+    const warn = (pr?.tips || [])[0] || d.weatherAlt || '';
+    const notes = [...(pr ? (pr.tips || []).slice(1) : []), d.notes].filter(Boolean);
+    const firstNav = stops[0] ? nav(stops[0]).google : '';
+    const regionDays = D.days.filter(x => x.region === d.region);
+    const typeLbl = { route: 'מסלול', open: 'יום פנוי', transit: 'יום נסיעה', fixed: 'קבוע' }[info.kind];
+    const nsHtml = ns && !ns.finished ? `<div class="nowx"><small>השלב הבא · ${ns.num} מתוך ${ns.count}</small><b>${esc(ns.target.name)}</b>
+        <p>${ns.legs.filter(l => l.go).map(l => l.go === 'walk' ? `🚶 ${l.min ? l.min + ' דק׳' : 'הליכה'}` : `${MODE_IC[l.go] || '🚆'} ${esc(l.line || '')}${l.to ? ' עד ' + esc(l.to) : ''}`).join(' ← ')}</p>
+        <div class="btns"><a class="btn gold" href="https://www.google.com/maps/dir/?api=1&destination=${ns.target.lat},${ns.target.lng}&travelmode=${ns.legs.some(l => l.go && l.go !== 'walk') ? 'transit' : 'walking'}" target="_blank" rel="noopener">ניווט ›</a><button class="btn ghost" data-arr="${ns.idx}">הגענו ✓</button></div></div>`
+      : ns?.finished ? `<div class="notice">סיימתם את המסלול של היום. <button class="link" data-arr="-1">לאפס</button></div>` : '';
+    return `
+      <section class="hero md" style="${bg(info.img)}">${topnav(r.id ? `#/region/${r.id}` : '#/today', r.name ? `${r.name} · יום ${regionDays.indexOf(d) + 1} מתוך ${regionDays.length}` : '')}
+        <div class="in"><div class="eyebrow">${esc(fLong(d.date))} · ${typeLbl}</div><h1>${esc(info.title)}</h1><div class="credit">${credit(info.img)}</div></div></section>
+      <div class="actsx">${firstNav ? `<a class="p" href="${firstNav}" target="_blank" rel="noopener">${I('pin')}ניווט</a>` : ''}<a href="#wxbox" data-scroll="wxbox">${I('cloud')}מזג אוויר</a>${info.kind === 'route' || info.kind === 'open' ? `<button data-swap="${date}">${I('map')}להחליף</button>` : ''}${pr ? `<button data-rdone="${pr.id}">${doneRoutes()[pr.id] ? '✓ עשינו' : 'עשינו'}</button>` : ''}</div>
+      ${dayStrip(date)}
+      <div class="body" style="padding-top:12px">
+        ${info.kind === 'open' ? `<div class="freecard"><b>עוד לא נבחר מסלול ליום הזה</b><p>בוחרים מתוך ${routesFor(d.region).length} המסלולים באזור.</p><div class="aact" style="margin-top:8px"><button class="go" data-swap="${date}">לבחור מסלול</button></div></div>` : ''}
+        <div class="quickx">
+          ${see ? `<div class="q"><span class="ic qb">👀</span><div><b>מה רואים</b>${esc(see)}</div></div>` : ''}
+          ${when ? `<div class="q"><span class="ic qg">🕘</span><div><b>היום בקצרה</b>${esc(when)}</div></div>` : ''}
+          ${warn ? `<div class="q"><span class="ic qr">⚠️</span><div><b>שימו לב</b>${esc(warn)}</div></div>` : ''}
+        </div>
+        ${isToday || arrived >= 0 ? nsHtml : ''}
+        ${path ? `<div class="h2 bh"><span>הדרך, צעד אחר צעד</span><small>${isToday ? 'מסמנים ״הגענו״' : 'מהמלון וחזרה'}</small></div>${statsHtml(st)}${pathHtml(path, { date, arrived })}
+          <p class="est">דקות ומטרים בהליכה: חישוב לפי מפת רחובות (OpenStreetMap). קווים, זמנים ומחירים: הערכה, לבדוק ביום עצמו.</p>`
+        : stops.length ? `<div class="h2 bh"><span>המקומות היום</span></div><div class="list">${stops.map((p, k) => `<a class="li" href="#/point/${p.id}">${firstImg(p.id) ? `<img src="${esc(firstImg(p.id).file)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="g"><b>${k + 1}. ${esc(p.name)}</b><div class="s">${esc([p.visit, p.see].filter(Boolean).join(' · '))}</div></div>${I('chev', 'i chev')}</a>`).join('')}</div>` : ''}
+        ${notes.map(t => `<div class="notice">${esc(t)}</div>`).join('')}
+        ${path && stops.length ? `<details class="sect"><summary><b>המדריך לכל מקום (${stops.length})</b></summary><div class="list" style="margin-top:8px">${stops.map(p => `<a class="li" href="#/point/${p.id}">${firstImg(p.id) ? `<img src="${esc(firstImg(p.id).file)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="g"><b>${esc(p.name)}</b><div class="s">${esc([p.visit, p.see].filter(Boolean).join(' · '))}</div></div>${I('chev', 'i chev')}</a>`).join('')}</div></details>` : ''}
+        ${info.kind === 'route' ? `<div class="notice">רוצים משהו אחר ביום הזה? <button class="link" data-swap="${date}"><b>להחליף מסלול ›</b></button></div>` : ''}
+        <a class="sleep" href="#/more/hotels"><span class="ic">${I('bed')}</span><div style="flex:1;min-width:0"><b>${lodge ? (lodge.id === 'plane' ? 'לילה בטיסה' : 'לנים ב' + esc(lodge.city)) : 'הביתה'}</b><div class="small muted">${lodge ? esc(lodge.name) : ''}</div></div>${lodge ? pill(lodge.status) : ''}</a>
+        <div class="facts" style="margin-top:12px">
+          <div class="fact wide" id="wxbox"><div class="k">${I('cloud')}מזג אוויר</div><div class="v">${anchor ? wx(anchor.lat, anchor.lng, d.date) : '—'}</div></div>
+          ${r.clothing?.bring?.length ? `<div class="fact wide"><div class="k">${I('jacket')}לקחת היום</div><div class="chips">${[...(d.bring || []), ...r.clothing.bring].map(b => `<span>${esc(b)}</span>`).join('')}</div></div>` : ''}
+        </div>
+        <div class="pager">${prev ? `<a class="btn" href="#/day/${prev.date}">› ${esc(fDay(prev.date))}</a>` : ''}${next ? `<a class="btn" href="#/day/${next.date}">${esc(fDay(next.date))} ‹</a>` : ''}</div>
+      </div>`;
+  };
+  V.dayT.after = (date) => {
+    bindRoutes();
+    view.querySelector('.dstrip a.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    view.querySelectorAll('[data-swap]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); swapSheet(b.dataset.swap); }));
+    view.querySelectorAll('[data-scroll]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.scroll)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+    view.querySelectorAll('[data-arr]').forEach(b => b.addEventListener('click', () => {
+      const m = LS.get('tg.arrived', {}) || {}, i = +b.dataset.arr, cur = arrivedOf(date);
+      m[date] = i === cur ? i - 1 : i; if (m[date] < 0) delete m[date];
+      LS.set('tg.arrived', m); route(); setTimeout(() => document.getElementById('ps-' + i)?.scrollIntoView({ block: 'center' }), 50);
+    }));
+  };
+
+  /* ---------- all days, before the trip ---------- */
+  const daysList = () => {
+    const t = today(), first = toDate(D.days[0].date);
+    return `${pagehead(`${D.days.length} ימים · ${dm(D.days[0].date)}–${dm(D.days[D.days.length - 1].date)}`, 'הימים')}
+      ${dayStrip(null)}
+      <div class="body" style="padding-top:4px">${t < first ? `<p class="small muted" style="margin:0 2px 8px">בזמן הטיול, הלשונית הזו תיפתח ישר על היום של אותו יום.</p>` : ''}
+      ${D.days.filter(d => !d.region).length && !D.days[0].region ? dayCard(D.days[0]) : ''}
+      ${D.regions.map(r => { const n = nights(r.from, r.to), h = D.hotels.find(x => x.id === (D.days.find(d => d.region === r.id) || {}).lodging); return `<div class="rhx"><b>${esc(r.name)}</b><span><span class="num">${dm(r.from)}–${dm(r.to)}</span> · ${n} ${n === 1 ? 'לילה' : 'לילות'}${h ? `<br>${esc(h.name)}` : ''}</span></div>${D.days.filter(d => d.region === r.id).map(dayCard).join('')}`; }).join('')}
+      ${D.days.filter((d, i) => !d.region && i > 0).map(dayCard).join('')}</div>`;
+  };
+
   V.day = (date) => {
+    if (D.meta.transit) return V.dayT(date);
     const base = D.days.find(x => x.date === date); if (!base) return pagehead('', 'היום לא נמצא', '#/journey');
     const pr = base.type === 'free' && routesFor(base.region).find(x => x.id === pickOf(date));
     const d = pr ? { ...base, points: pr.stops, title: pr.title, summary: pr.summary } : base;
@@ -308,6 +498,7 @@
       </div>`;
   };
   V.day.after = (date) => {
+    if (D.meta.transit) return V.dayT.after(date);
     bindRoutes();
     const rt = RT.days[date]; const d = D.days.find(x => x.date === date);
     if (!rt || typeof L === 'undefined' || !$('#dmap')) return;
@@ -324,53 +515,67 @@
 
   V.point = (id) => {
     const p = point(id); if (!p) return pagehead('', 'המקום לא נמצא', '#/journey');
-    const r = region(p.region), g = p.guide, n = nav(p), list = imgs(p.id), c = list[0];
+    const r = region(p.region) || { name: '', clothing: { summary: '' }, id: '' }, g = p.guide, n = nav(p), list = imgs(p.id), c = list[0];
     const at = attrOf(p);
     const vis = LS.get('tg.visited', {}), notes = LS.get('tg.notes', {});
     const day = p.days?.[0] && D.days.find(x => x.date === p.days[0]);
     const leg = day && RT.days[day.date]?.legs.find(l => l.to === p.id);
-    const req = at.find(a => a.booking === 'required');
-    return `
-      <section class="hero md" style="${bg(c)}" id="phero">${topnav(day ? `#/day/${day.date}` : `#/region/${r.id}`)}
-        <div class="in"><div class="eyebrow">${esc(r.name)}${p.sub ? ' · ' + esc(p.sub) : ''}${p.days?.length ? ' · ' + esc(p.days.map(fDay).join(', ')) : ''}</div>
-          <h1>${esc(p.name)}</h1><p>${esc(p.see || p.summary || '')}</p>
-          ${list.length > 1 ? `<div class="hero-gal">${list.map((x, i) => `<button data-img="${i}" class="${i ? '' : 'on'}" style="${bg(x)}" aria-label="תמונה ${i + 1}"></button>`).join('')}</div>` : ''}
-          <div class="credit" id="pcredit">${credit(c)}</div></div></section>
-      <div class="body" style="padding-top:16px">
-        <div class="facts4">
-          <div>${I('clock')}<b>${esc(p.visit || g?.duration.recommended || '—')}</b><span>זמן שהייה</span></div>
-          <div>${I(leg?.mode === 'shuttle' ? 'bus' : 'car')}<b class="num">${leg ? leg.km + ' ק״מ' : '—'}</b><span>${leg ? 'מ' + esc(point(leg.from).name) : 'נסיעה'}</span></div>
-          <div>${I('cal')}<b class="num">${p.days?.length ? esc(dm(p.days[0])) : '—'}</b><span>${p.days?.length ? esc(fmt(p.days[0], { weekday: 'long' })) : 'לא שובץ'}</span></div>
-          <div>${I('ticket')}<b>${req ? 'חובה' : at.length ? 'מומלץ' : 'לא נדרש'}</b><span>הזמנה</span></div>
-        </div>
-        ${statusOf(p) ? `<p style="margin:-4px 2px 12px">${statusOf(p)} <span class="small muted">${p.suggestion ? 'לא חלק מהתוכנית. רעיון לאזור.' : 'לא חובה. לפי זמן ומזג אוויר.'}</span></p>` : ''}
-        ${at.map(a => `<a class="book ${a.booking === 'required' ? '' : 'soft'}" href="${esc(a.url || '#/more/attractions')}" ${a.url ? 'target="_blank" rel="noopener"' : ''}>${a.opens ? `<div class="bx"><b class="num">${daysTo(a.opens)}</b><span>ימים</span></div>` : `<div class="bx">${I('ticket')}</div>`}<div><div class="t">${esc(a.name)}: ${bookingLabel(a.booking)}</div><div class="s">${a.opens ? `נפתח ${fFull(a.opens)} · ${esc(a.opensNote)}` : esc(a.notes || '')}${a.url ? ' ›' : ''}</div></div></a>`).join('')}
-        ${g?.overview ? `<p class="lead" style="margin:0 2px 12px">${esc(g.overview)}</p>` : ''}
-        ${g?.recommend?.length ? `<div class="sect recbox"><h4>${I('star')}ההמלצה שלנו</h4><ul>${g.recommend.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-        ${g?.where?.length ? `<div class="sect"><h4>${I('eye')}מה רואים ואיפה</h4>${g.where.map((w, k) => `<div class="act"><span class="wn num">${k + 1}</span><div><b>${esc(w.name)}</b><div class="d">${esc(w.note)}</div></div></div>`).join('')}</div>` : ''}
+    const book = at.find(a => a.url);
+    const routesWith = (D.routes || []).filter(o => o.stops.includes(p.id));
+    const planDay = D.days.find(x => x.type === 'free' && routesWith.some(o => o.id === pickOf(x.date)));
+    const when = [p.visit || g?.duration?.recommended, g?.bestTime].filter(Boolean).join(' · ');
+    const warn = (g?.important || [])[0] || g?.weatherAlt || '';
+    const li = (arr) => arr?.length ? `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+    const tabs = [
+      ['see', 'מה רואים', `
+        ${g?.overview ? `<div class="sect"><p class="clamp" id="ovw">${esc(g.overview)}</p>${g.overview.length > 220 ? '<button class="link" id="ovwMore">להמשך קריאה</button>' : ''}</div>` : ''}
+        ${g?.recommend?.length ? `<div class="sect recbox"><h4>${I('star')}ההמלצה שלנו</h4>${li(g.recommend)}</div>` : ''}
+        ${g?.where?.length ? `<div class="sect"><h4>${I('eye')}מה רואים ואיפה</h4><div class="pathv">${g.where.map((w, k) => `<div class="pv ${k === 0 ? 'first' : ''}"><b>${esc(w.name)}</b><div>${esc(w.note)}</div></div>`).join('')}</div></div>` : ''}
         <div class="sect"><h4>${I('mountain')}מה עושים</h4>
           ${g ? (g.activities || []).map(a => `<div class="act">${a.required ? pill('booked', 'חובה') : pill('option', 'אופציה')}<div><b>${esc(a.name)}</b><div class="d">${esc(a.note)}</div></div></div>`).join('') : `<p>${esc([p.summary, p.see].filter(Boolean).filter((x, i, arr) => arr.indexOf(x) === i).join(' ') || 'מדריך מלא יתווסף בהמשך.')}</p>`}
-          ${g?.duration.trails?.length ? `<table class="plain"><tr><th>שביל</th><th>אורך</th><th>עלייה</th></tr>${g.duration.trails.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.length)}</td><td>${esc(t.gain)}</td></tr>`).join('')}</table>` : ''}
-        </div>
+          ${g?.duration?.trails?.length ? `<table class="plain"><tr><th>שביל</th><th>אורך</th><th>עלייה</th></tr>${g.duration.trails.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.length)}</td><td>${esc(t.gain)}</td></tr>`).join('')}</table>` : ''}</div>`],
+      ['go', 'הגעה', `
+        ${routesWith.length ? `<div class="sect"><h4>${I('bus')}במסלול</h4>${routesWith.map(o => { const dd = D.days.find(x => x.type === 'free' && pickOf(x.date) === o.id); return `<a class="src" href="${dd ? '#/day/' + dd.date : '#/plan/' + o.id}">${esc(o.title)}${dd ? ' · ' + esc(fDay(dd.date)) : ''} · הדרך צעד אחר צעד ›</a>`; }).join('')}</div>` : ''}
         <div class="sect"><h4>${I('pin')}איך מגיעים</h4><ul>
           ${g?.expect?.parking ? `<li>${esc(g.expect.parking)}</li>` : ''}
           ${leg ? `<li>${leg.mode === 'shuttle' ? 'שאטל' : 'נסיעה'} מ${esc(point(leg.from).name)}: <b class="num">${leg.km} ק״מ</b>, כ־${durText(leg.min)}.</li>` : ''}
+          ${(g?.distances || []).map(x => `<li><b>${esc(x.from)}:</b> ${esc(x.value)}</li>`).join('')}
           ${p.approx ? '<li>המיקום משוער. כדאי לחפש בניווט לפי השם באנגלית.</li>' : ''}</ul>
-          ${g?.distances?.length ? `<table class="plain"><tr><th>מאיפה</th><th>מרחק וזמן (הערכה)</th></tr>${g.distances.map(x => `<tr><td>${esc(x.from)}</td><td>${esc(x.value)}</td></tr>`).join('')}</table>` : ''}<ul>
-          <li><a href="${n.google}" target="_blank" rel="noopener">ניווט ב־Google Maps</a> · <a href="${n.apple}" target="_blank" rel="noopener">Apple Maps</a></li></ul></div>
-        <div class="sect"><h4>${I('jacket')}מה ללבוש</h4><ul>${(g ? g.clothing : [r.clothing.summary]).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-        ${g ? `<div class="sect"><h4>${I('clock')}כמה זמן ומתי</h4><ul><li>מינימום: ${esc(g.duration.min)}</li><li>מומלץ: ${esc(g.duration.recommended)}</li>${g.bestTime ? `<li>${esc(g.bestTime)}</li>` : ''}</ul></div>` : ''}
+          <div class="btns"><a class="btn dark" href="${n.google}" target="_blank" rel="noopener">${I('pin')}ניווט ב־Google</a><a class="btn" href="${n.apple}" target="_blank" rel="noopener">Apple Maps</a></div></div>
+        <div class="sect"><h4>${I('map')}מפת Google</h4><div id="gmap"><button class="btn" id="gmapBtn" style="width:100%">הצג את המקום במפת Google</button></div></div>`],
+      ['wear', 'מה ללבוש', `
+        <div class="sect"><h4>${I('jacket')}מה ללבוש</h4>${g?.clothing?.length ? `<div class="chips">${g.clothing.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : `<p>${esc(r.clothing.summary)}</p>`}</div>
+        ${g ? `<div class="sect"><h4>${I('clock')}כמה זמן ומתי</h4><ul><li>מינימום: ${esc(g.duration?.min || '—')}</li><li>מומלץ: ${esc(g.duration?.recommended || '—')}</li>${g.bestTime ? `<li>${esc(g.bestTime)}</li>` : ''}</ul></div>` : ''}`],
+      ['tips', 'טיפים', `
         ${g ? `<div class="sect warn"><h4>${I('warn')}חשוב לדעת</h4><ul>${(g.important || []).map(x => `<li>${esc(x)}</li>`).join('')}${['safety', 'crowds', 'toilets', 'tips'].map(k => g.expect?.[k] ? `<li>${esc(g.expect[k])}</li>` : '').join('')}</ul></div>` : ''}
         ${g?.weatherAlt ? `<div class="sect"><h4>${I('cloud')}אם מזג האוויר לא טוב</h4><p>${esc(g.weatherAlt)}</p></div>` : ''}
-        ${p.days?.[0] ? `<div class="sect"><h4>${I('sun')}תחזית ל־${esc(dm(p.days[0]))}</h4>${wx(p.lat, p.lng, p.days[0])}</div>` : ''}
-        ${g?.links?.length ? `<div class="sect"><h4>${I('link')}קישורים רשמיים</h4>${g.links.map(l => `<a class="src" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ›</a>`).join('')}</div>` : ''}
-        <p class="est">${g && !g.verified ? 'זמנים, ביגוד ומה מצפה הם הערכה. כדאי לאמת לפני הטיול.' : 'זמן השהייה והביגוד הם הערכה.'}</p>
-        <div class="btns" style="margin-bottom:12px"><a class="btn dark" href="${n.google}" target="_blank" rel="noopener">${I('pin')}נווט</a><a class="btn" href="${n.photos}" target="_blank" rel="noopener">${I('image')}עוד תמונות בגוגל</a></div>
-        <div class="sect"><h4>${I('map')}מפת Google</h4><div id="gmap"><button class="btn" id="gmapBtn" style="width:100%">הצג את המקום במפת Google</button></div></div>
+        <div class="sect" id="wxp"><h4>${I('sun')}מזג אוויר${p.days?.[0] ? ' ל־' + esc(dm(p.days[0])) : ''}</h4>${wx(p.lat, p.lng, p.days?.[0] || planDay?.date || r.from || D.meta.start)}</div>
+        ${g?.links?.length ? `<details class="sect"><summary><b>${I('link')}קישורים רשמיים (${g.links.length})</b></summary>${g.links.map(l => `<a class="src" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ›</a>`).join('')}</details>` : ''}
+        <p class="est">${g && !g.verified ? 'זמנים, ביגוד ומה מצפה הם הערכה. כדאי לאמת לפני הטיול.' : 'זמן השהייה והביגוד הם הערכה.'}</p>`],
+      ['ours', 'שלנו', `
         ${journalBlock()}
         <div class="sect"><label class="visited"><input type="checkbox" id="visBox" ${vis[p.id] ? 'checked' : ''}> ביקרנו כאן</label>
           <textarea id="noteBox" style="margin-top:10px" placeholder="הערה אישית: מה היה, מה כדאי לזכור">${esc(notes[p.id] || '')}</textarea>
           <p class="tiny" style="margin-top:6px">נשמר רק במכשיר הזה.</p></div>
+        <a class="btn" style="width:100%" href="${n.photos}" target="_blank" rel="noopener">${I('image')}עוד תמונות בגוגל</a>`]
+    ];
+    return `
+      <section class="hero md" style="${bg(c)}" id="phero">${topnav(day ? `#/day/${day.date}` : planDay ? `#/day/${planDay.date}` : `#/region/${r.id}`)}
+        <div class="in"><div class="eyebrow">${esc([p.days?.length ? p.days.map(fDay).join(', ') : planDay ? fDay(planDay.date) : '', r.name].filter(Boolean).join(' · '))}</div>
+          <h1>${esc(p.name)}</h1>
+          ${list.length > 1 ? `<div class="hero-gal">${list.map((x, i) => `<button data-img="${i}" class="${i ? '' : 'on'}" style="${bg(x)}" aria-label="תמונה ${i + 1}"></button>`).join('')}</div>` : ''}
+          <div class="credit" id="pcredit">${credit(c)}</div></div></section>
+      <div class="actsx"><a class="p" href="${n.google}" target="_blank" rel="noopener">${I('pin')}ניווט</a>${book ? `<a href="${esc(book.url)}" target="_blank" rel="noopener">${I('ticket')}להזמנה</a>` : ''}<button data-ptab="tips" data-to="wxp">${I('cloud')}מזג אוויר</button><button id="visBtn" class="${vis[p.id] ? 'on' : ''}">${vis[p.id] ? '✓ ביקרנו' : 'ביקרנו'}</button></div>
+      <div class="body" style="padding-top:12px">
+        <div class="quickx">
+          ${p.see || p.summary ? `<div class="q"><span class="ic qb">👀</span><div><b>מה רואים</b>${esc(p.see || p.summary)}</div></div>` : ''}
+          ${when ? `<div class="q"><span class="ic qg">🕘</span><div><b>מתי וכמה זמן</b>${esc(when)}</div></div>` : ''}
+          ${warn ? `<div class="q"><span class="ic qr">⚠️</span><div><b>שימו לב</b>${esc(warn)}</div></div>` : ''}
+        </div>
+        ${statusOf(p) ? `<p style="margin:0 2px 12px">${statusOf(p)} <span class="small muted">${p.suggestion ? 'לא חלק מהתוכנית. רעיון לאזור.' : 'לא חובה. לפי זמן ומזג אוויר.'}</span></p>` : ''}
+        ${at.map(a => `<a class="book ${a.booking === 'required' ? '' : 'soft'}" href="${esc(a.url || '#/tasks')}" ${a.url ? 'target="_blank" rel="noopener"' : ''}>${a.opens ? `<div class="bx"><b class="num">${daysTo(a.opens)}</b><span>ימים</span></div>` : `<div class="bx">${I('ticket')}</div>`}<div><div class="t">${esc(a.name)}: ${bookingLabel(a.booking)}</div><div class="s">${a.opens ? `נפתח ${fFull(a.opens)} · ${esc(a.opensNote || '')}` : esc(a.notes || '')}${a.url ? ' ›' : ''}</div></div></a>`).join('')}
+        <div class="ptabs" role="tablist">${tabs.map(([k, l], i) => `<button role="tab" data-ptab="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
+        ${tabs.map(([k, , h], i) => `<div class="ppane" data-pane="${k}" ${i ? 'hidden' : ''}>${h}</div>`).join('')}
       </div>`;
   };
   V.point.after = (id) => {
@@ -379,12 +584,17 @@
       const c = list[+b.dataset.img]; $('#phero').style.backgroundImage = `url('${c.file}')`; $('#pcredit').innerHTML = credit(c);
       document.querySelectorAll('[data-img]').forEach(x => x.classList.toggle('on', x === b));
     }));
+    const show = (k) => { view.querySelectorAll('.ptabs [data-ptab]').forEach(b => b.classList.toggle('on', b.dataset.ptab === k)); view.querySelectorAll('[data-pane]').forEach(x => { x.hidden = x.dataset.pane !== k; }); };
+    view.querySelectorAll('[data-ptab]').forEach(b => b.addEventListener('click', () => { show(b.dataset.ptab); const t = b.dataset.to ? document.getElementById(b.dataset.to) : view.querySelector('.ptabs'); t?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    $('#ovwMore')?.addEventListener('click', (e) => { $('#ovw').classList.remove('clamp'); e.target.remove(); });
     $('#gmapBtn').addEventListener('click', () => {
-      if (!navigator.onLine) { toast('מפת Google דורשת חיבור. כפתור ״נווט״ עובד עם מפות אופליין.'); return; }
+      if (!navigator.onLine) { toast('מפת Google דורשת חיבור. כפתור ״ניווט״ עובד עם מפות אופליין.'); return; }
       $('#gmap').innerHTML = `<iframe class="gframe" src="${nav(p).embed}" loading="lazy" title="מפת Google – ${esc(p.name)}"></iframe>`;
     });
     journalInit(id);
-    $('#visBox').addEventListener('change', e => { const v = LS.get('tg.visited', {}); v[id] = e.target.checked; LS.set('tg.visited', v); toast(e.target.checked ? 'סומן: ביקרנו כאן' : 'הסימון בוטל'); });
+    const setVis = (v) => { const m = LS.get('tg.visited', {}); m[id] = v; LS.set('tg.visited', m); $('#visBox').checked = v; const b = $('#visBtn'); b.classList.toggle('on', v); b.textContent = v ? '✓ ביקרנו' : 'ביקרנו'; toast(v ? 'סומן: ביקרנו כאן' : 'הסימון בוטל'); };
+    $('#visBox').addEventListener('change', e => setVis(e.target.checked));
+    $('#visBtn').addEventListener('click', () => setVis(!LS.get('tg.visited', {})[id]));
     $('#noteBox').addEventListener('input', e => { const nn = LS.get('tg.notes', {}); nn[id] = e.target.value; LS.set('tg.notes', nn); });
   };
 
@@ -392,9 +602,7 @@
     const t = today(), first = toDate(D.days[0].date), last = toDate(D.days[D.days.length - 1].date);
     if (t >= first && t <= last) { const iso = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; V.today.iso = iso; return V.day(iso); }
     V.today.iso = null;
-    return `${pagehead('היום בטיול', t < first ? `עוד ${daysTo(D.days[0].date)} ימים` : 'הטיול הסתיים')}
-      <div class="body" style="padding-top:8px"><p class="lead" style="margin-top:0">${t < first ? `מ־${fFull(D.meta.start)} יופיע כאן אוטומטית המסלול של אותו יום. בינתיים, כל הימים:` : ''}</p>
-      ${D.regions.map(r => `<div class="h2"><small class="num">${dm(r.from)}–${dm(r.to)}</small>${esc(r.name)}</div>${D.days.filter(d => d.region === r.id).map(dayCard).join('')}`).join('')}</div>`;
+    return daysList();
   };
   V.today.after = () => { if (V.today.iso) V.day.after(V.today.iso); };
 
@@ -488,36 +696,76 @@
     toast('הקובץ ירד. ב־Google My Maps: מפה חדשה ← ייבוא.');
   }
 
-  V.tasks = (tab = 'urgent') => {
+  /* ---------- bookings: what to book, in date order ---------- */
+  const pickedRoutes = () => new Set(D.days.filter(x => x.type === 'free').map(x => pickOf(x.date)).filter(Boolean));
+  function bookItems() {
+    const dn = done(), picked = pickedRoutes(), now = new Date();
+    return D.tasks.map(t => {
+      const date = t.opens || t.due || null, isDone = !!dn[t.id] || t.status === 'done';
+      const optional = !!t.ifRoute?.length && !t.ifRoute.some(r => picked.has(r));
+      const open = t.opens ? toDate(t.opens) <= now : false;
+      return { t, date, isDone, optional, open };
+    });
+  }
+  const shortSub = (t) => t.sub || firstSentence(t.notes || '');
+  const whenLbl = (x) => x.isDone ? ['✓ בוצע', 'ok'] : x.open ? ['פתוח עכשיו', 'open'] : x.date ? (daysTo(x.date) <= 0 ? ['היום', 'open'] : [`בעוד ${daysTo(x.date)} ימים`, 'wait']) : ['', ''];
+  function bookRow(x) {
+    const t = x.t, [lbl, cls] = whenLbl(x), dd = x.date && toDate(x.date);
+    return `<button class="bk ${x.isDone ? 'done' : ''}" data-bk="${t.id}"><span class="dt">${dd ? `<b class="num">${dd.getDate()}</b><span>${t.opens ? (x.date.split('T')[1] || 'נפתח') : 'עד'}</span>` : '<b>·</b>'}</span>
+      <span class="t">${esc(t.short || t.title)}<span>${esc(shortSub(t))}</span></span>${lbl ? `<span class="st ${cls}">${esc(lbl)}</span>` : ''}<span class="chev">‹</span></button>`;
+  }
+  function bookSheet(id) {
+    const t = D.tasks.find(x => x.id === id); if (!t) return;
+    const x = bookItems().find(y => y.t.id === id), [lbl] = whenLbl(x);
+    const day = (t.day && D.days.find(d => d.date === t.day)) || null;
+    const parts = String(t.notes || '').split(/(?<=[.!?])\s+/).filter(Boolean);
+    openSheet(`<h3>${esc(t.short || t.title)}</h3>
+      <div class="meta">${t.opens ? `ההזמנה נפתחת ב־${esc(fLong(t.opens))} ב־${esc(t.opens.split('T')[1] || '')} שעון ישראל${t.opensNote ? ` (${esc(t.opensNote)})` : ''}` : t.due ? `עד ${esc(fLong(t.due))}` : 'בלי תאריך'}${lbl ? ' · ' + esc(lbl) : ''}</div>
+      ${t.short && t.short !== t.title ? `<p class="small" style="margin:0 0 8px">${esc(t.title)}</p>` : ''}
+      ${parts.length ? `<ul class="bkl">${parts.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      <div class="btns">${t.url ? `<a class="btn dark" href="${esc(t.url)}" target="_blank" rel="noopener">${['הזמנות', 'תחבורה'].includes(t.category) || t.opens ? 'לאתר ההזמנה' : 'לאתר'} ›</a>` : ''}<button class="btn" data-bkdone="${t.id}">${x.isDone ? 'לבטל ״בוצע״' : (t.opens || ['הזמנות', 'תחבורה'].includes(t.category) ? 'הזמנתי ✓' : 'בוצע ✓')}</button></div>
+      <div class="btns" style="margin-top:8px"><button class="btn" data-ics="1" style="font-weight:500">${I('cal')}תזכורות ביומן</button>${day ? `<a class="btn" style="font-weight:500" href="#/day/${day.date}">ליום ${esc(dm(day.date))} ›</a>` : ''}</div>`, (w) => {
+      w.querySelector('[data-bkdone]').addEventListener('click', () => { const m = done(); m[id] = !x.isDone; LS.set('tg.done', m); closeSheet(); route(); toast(m[id] ? 'סומן' : 'הוחזר לפתוחות'); });
+      w.querySelector('[data-ics]').addEventListener('click', exportICS);
+    });
+  }
+  V.tasks = (tab = 'all') => {
     const dn = done();
-    const all = [...D.tasks, ...D.entry.items];
-    const doneCount = all.filter(t => dn[t.id] || t.status === 'done').length, pct = Math.round(100 * doneCount / all.length);
-    const dated = datedItems(), datedIds = new Set(dated.map(x => x.id));
-    const row = (id, title, sub, right, hot, extra = '') => `<div class="task ${dn[id] ? 'done' : ''} ${hot ? 'hot' : ''}"><input type="checkbox" data-done="${id}" ${dn[id] ? 'checked' : ''} aria-label="בוצע: ${esc(title)}"><div class="g"><div class="t">${esc(title)}</div>${sub ? `<div class="s">${sub}</div>` : ''}${extra}</div>${right || ''}</div>`;
-    const cats = {};
-    D.tasks.filter(t => !datedIds.has(t.id) && !dn[t.id] && t.status !== 'done').forEach(t => { (cats[t.category] ??= []).push(t); });
-    const finished = all.filter(t => dn[t.id] || (t.status === 'done' && D.tasks.some(x => x.id === t.id)));
-    const urgent = `
-      <div class="grp red">${I('clock')}יש תאריך קבוע</div>
-      ${dated.map((u, k) => row(u.id, u.title, esc(u.sub) + (u.url ? ` · <a href="${esc(u.url)}" target="_blank" rel="noopener"><b>להזמנה ›</b></a>` : ''), `<div class="dd"><b class="num" style="color:${k ? 'var(--gold)' : 'var(--alert)'}">${daysTo(u.date)}</b><span>ימים</span></div>`, k === 0)).join('')}
-      ${Object.entries(cats).map(([cat, list]) => `<div class="grp gray">${I({ 'טיסות': 'plane', 'רכב': 'car', 'מלונות': 'bed', 'קרוז': 'ship', 'הזמנות': 'ticket' }[cat] || 'doc')}${esc(cat)}</div>${list.map(t => row(t.id, t.title, (t.opens ? `<b>נפתח ${esc(fFull(t.opens))} ב־${esc(t.opens.split('T')[1] || '')} שעון ישראל.</b> ` : '') + esc(t.notes || ''), pill(t.status), false, t.url ? `<a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">${['הזמנות', 'תחבורה'].includes(t.category) ? 'להזמנה' : 'קישור'} ›</a>` : '')).join('')}`).join('')}
-      ${finished.length ? `<details><summary class="grp gray" style="cursor:pointer">בוצעו (${finished.length})</summary>${finished.map(t => row(t.id, t.title, '', pill('done'))).join('')}</details>` : ''}`;
-    const docs = `<div class="notice">נבדק במקורות רשמיים ב־${esc(fFull(D.entry.checkedOn))}. ${esc(D.entry.disclaimer)}</div>
-      ${D.entry.items.filter(i => i.status !== 'done').sort((a, b) => a.order - b.order).map(i => row(i.id, i.title, i.deadline ? `<b>מתי:</b> ${esc(i.deadline)}` : '', pill(i.status), false,
-        `<details><summary>פרטים ומקורות רשמיים</summary><p class="s" style="margin-top:6px">${esc(i.what)}</p>${i.tip ? `<p class="s">${esc(i.tip)}</p>` : ''}${(i.facts || []).map(f => `<a class="src" href="${esc(f.source)}" target="_blank" rel="noopener">${esc(f.text)} · ${esc(new URL(f.source).hostname.replace(/^www\./, ''))} ›</a>`).join('')}</details>`)).join('')}`;
-    const attr = D.attractions.slice().sort((a, b) => (a.booking === 'required' ? 0 : 1) - (b.booking === 'required' ? 0 : 1)).map(attrRow).join('');
-    return `${pagehead('לפני הטיול', 'מה נשאר לסגור')}
+    if (tab === 'docs') {
+      const row = (i) => `<div class="task ${dn[i.id] ? 'done' : ''}"><input type="checkbox" data-done="${i.id}" ${dn[i.id] ? 'checked' : ''} aria-label="בוצע: ${esc(i.title)}"><div class="g"><div class="t">${esc(i.title)}</div>${i.deadline ? `<div class="s"><b>מתי:</b> ${esc(i.deadline)}</div>` : ''}
+        <details><summary>פרטים ומקורות רשמיים</summary><p class="s" style="margin-top:6px">${esc(i.what)}</p>${i.tip ? `<p class="s">${esc(i.tip)}</p>` : ''}${(i.facts || []).map(f => `<a class="src" href="${esc(f.source)}" target="_blank" rel="noopener">${esc(f.text)} · ${esc(new URL(f.source).hostname.replace(/^www\./, ''))} ›</a>`).join('')}</details></div>${pill(i.status)}</div>`;
+      return `${pagehead('לפני הטיול', 'מסמכים ובריאות', '#/tasks')}<div class="body" style="padding-top:8px"><div class="notice">נבדק במקורות רשמיים ב־${esc(fFull(D.entry.checkedOn))}. ${esc(D.entry.disclaimer)}</div>
+        ${D.entry.items.filter(i => i.status !== 'done').sort((a, b) => a.order - b.order).map(row).join('')}</div>`;
+    }
+    const items = bookItems();
+    const main = items.filter(x => !x.optional && !x.isDone && x.date).sort((a, b) => toDate(a.date) - toDate(b.date));
+    const nextUp = main[0];
+    const opt = items.filter(x => x.optional && !x.isDone);
+    const prep = items.filter(x => !x.optional && !x.isDone && !x.date);
+    const fin = items.filter(x => x.isDone);
+    const week = main.filter(x => x.open || daysTo(x.date) <= 7).length;
+    const months = {}; main.slice(1).forEach(x => { const k = fmt(x.date, { month: 'long', year: 'numeric' }); (months[k] ??= []).push(x); });
+    const cd = (() => { if (!nextUp) return ''; const ms = toDate(nextUp.date) - new Date(); if (ms <= 0) return `<div class="cdx"><div style="flex:1"><b>${nextUp.open ? 'פתוח עכשיו' : 'היום'}</b></div></div>`;
+      const dd = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5);
+      return `<div class="cdx"><div><b class="num">${dd}</b>ימים</div><div><b class="num">${hh}</b>שעות</div><div class="w">${esc(fDay(nextUp.date))}<br><b>${nextUp.t.opens ? esc(nextUp.date.split('T')[1] || '') + ' שעון ישראל' : 'מועד אחרון'}</b></div></div>`; })();
+    const docsLeft = (D.entry?.items || []).filter(i => i.status !== 'done' && !dn[i.id]).length;
+    return `${pagehead('לפני הטיול', 'הזמנות')}
       <div class="body" style="padding-top:8px">
-        <div class="prog"><span class="ring" style="background:conic-gradient(var(--blue) 0 ${pct}%, var(--line) ${pct}% 100%)"><i class="num">${pct}%</i></span><div><b style="font-size:17px">${doneCount} מתוך ${all.length} הושלמו</b><div class="small muted">${dated.length} עם תאריך קבוע · ${D.entry.items.filter(i => i.status !== 'done').length} מסמכים ובריאות</div></div></div>
-        <button class="btn" id="icsBtn2" style="width:100%;margin-bottom:12px">${I('cal')}הוספת כל המועדים ליומן, עם תזכורות</button>
-        <div class="seg" role="tablist"><button class="${tab === 'urgent' ? 'on' : ''}" data-go="#/tasks/urgent">לפי דחיפות</button><button class="${tab === 'docs' ? 'on' : ''}" data-go="#/tasks/docs">מסמכים</button><button class="${tab === 'attr' ? 'on' : ''}" data-go="#/tasks/attr">אטרקציות</button></div>
-        ${tab === 'docs' ? docs : tab === 'attr' ? attr : urgent}
-        <p class="tiny" style="margin-top:12px">הסימון ״בוצע״ נשמר במכשיר הזה.</p>
+        <div class="statx"><div><b style="color:var(--alert)">${week}</b>השבוע</div><div><b>${main.length}</b>עם תאריך</div><div><b style="color:var(--ok)">${fin.length}</b>בוצע</div></div>
+        ${nextUp ? `<div class="nextx"><small>הבא בתור${nextUp.t.priority ? ' · חובה' : ''}</small><h3>${esc(nextUp.t.short || nextUp.t.title)}</h3><p>${esc(shortSub(nextUp.t))}</p>${cd}
+          <div class="btns">${nextUp.t.url ? `<a class="btn gold" href="${esc(nextUp.t.url)}" target="_blank" rel="noopener">לאתר ההזמנה ›</a>` : ''}<button class="btn ghost" data-bk="${nextUp.t.id}">פרטים</button></div></div>` : '<div class="notice">אין הזמנות פתוחות עם תאריך.</div>'}
+        ${Object.entries(months).map(([m, list]) => `<div class="monthx">${esc(m)}</div>${list.map(bookRow).join('')}`).join('')}
+        ${opt.length ? `<div class="monthx">רק אם תבחרו את המסלול</div><div class="optx">יופיעו בציר הזמן אחרי שתקבעו ליום מסלול שצריך אותם.<div class="chips" style="margin-top:8px">${opt.map(x => `<button class="chipb" data-bk="${x.t.id}">${esc(x.t.short || x.t.title.replace(/^אם בוחרים[^:]*:\s*/, ''))}${x.t.opens ? ' · ' + esc(dm(x.t.opens)) : ''}</button>`).join('')}</div></div>` : ''}
+        ${prep.length ? `<div class="monthx">הכנות בלי תאריך</div>${prep.map(x => `<label class="chkx"><input type="checkbox" data-done="${x.t.id}"><span>${esc(x.t.short || x.t.title)}</span><button class="link" data-bk="${x.t.id}" aria-label="פרטים">‹</button></label>`).join('')}` : ''}
+        ${docsLeft ? `<a class="li" href="#/tasks/docs" style="margin-top:12px"><span class="ic">${I('doc')}</span><div class="g"><b>מסמכים ובריאות</b><div class="s">${docsLeft} פריטים: דרכון, ביטוח, הירשמות</div></div>${I('chev', 'i chev')}</a>` : ''}
+        ${fin.length ? `<details style="margin-top:12px"><summary class="monthx" style="cursor:pointer">בוצע (${fin.length})</summary>${fin.map(bookRow).join('')}</details>` : ''}
+        <button class="btn" id="icsBtn2" style="width:100%;margin-top:14px">${I('cal')}כל המועדים ליומן, עם תזכורות</button>
+        <p class="tiny" style="margin-top:8px">הסימון נשמר במכשיר הזה ועובר בסנכרון.</p>
       </div>`;
   };
   V.tasks.after = () => {
     $('#icsBtn2')?.addEventListener('click', exportICS);
-    view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.go; }));
+    view.querySelectorAll('[data-bk]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); bookSheet(b.dataset.bk); }));
     view.querySelectorAll('[data-done]').forEach(cb => cb.addEventListener('change', () => { const m = done(); m[cb.dataset.done] = cb.checked; LS.set('tg.done', m); toast(cb.checked ? 'סומן כבוצע' : 'הוחזר לפתוחות'); route(); }));
   };
 
@@ -598,9 +846,10 @@
     return `<section class="hero md" style="${bg(im)}">${topnav('#/region/' + o.region, region(o.region)?.name || '')}<div class="in"><div class="eyebrow">${esc(o.tag || '')}${o.rec ? ' · מומלץ' : ''}</div><h1>${esc(o.title)}</h1><div class="credit">${credit(im)}</div></div></section>
       <div class="body" style="padding-top:14px">
         <p class="lead" style="margin:0 2px 12px">${esc(o.summary)}</p>
-        <div class="facts">${o.time ? `<div class="fact"><div class="k">${I('clock')}כמה זמן</div><div class="v">${esc(o.time)}</div></div>` : ''}${o.from ? `<div class="fact"><div class="k">${I('bus')}איך מגיעים</div><div class="v">${esc(o.from)}</div></div>` : ''}</div>
+        ${o.path ? statsHtml(pathStats(o.path)) : `<div class="facts">${o.time ? `<div class="fact"><div class="k">${I('clock')}כמה זמן</div><div class="v">${esc(o.time)}</div></div>` : ''}${o.from ? `<div class="fact"><div class="k">${I('bus')}איך מגיעים</div><div class="v">${esc(o.from)}</div></div>` : ''}</div>`}
         ${(o.tips || []).map(t => `<div class="notice">${esc(t)}</div>`).join('')}
-        <div class="h2 bh"><span>התחנות</span><small>${o.stops.length}</small></div>
+        ${o.path ? `<div class="h2 bh"><span>הדרך, צעד אחר צעד</span><small>${esc(o.time || '')}</small></div>${pathHtml(o.path)}<p class="est">דקות ומטרים בהליכה: חישוב לפי מפת רחובות (OpenStreetMap). קווים, זמנים ומחירים: הערכה.</p>` : ''}
+        <div class="h2 bh"><span>${o.path ? 'המדריך לכל מקום' : 'התחנות'}</span><small>${o.stops.length}</small></div>
         <div class="list">${o.stops.map(point).filter(Boolean).map((p, k) => `<a class="li" href="#/point/${p.id}">${firstImg(p.id) ? `<img src="${esc(firstImg(p.id).file)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<div class="g"><b>${k + 1}. ${esc(p.name)}</b><div class="s">${esc([p.visit, p.see].filter(Boolean).join(' · '))}</div></div>${I('chev', 'i chev')}</a>`).join('')}</div>
         ${p0 && wxDate ? `<div class="fact wide" style="margin-top:12px"><div class="k">${I('cloud')}מזג אוויר באזור</div><div class="v">${wx(p0.lat, p0.lng, wxDate)}</div></div>` : ''}
         <a class="btn dark" style="width:100%;margin-top:10px" href="${gDir(o.stops, o.mode || 'transit')}" target="_blank" rel="noopener">${I('pin')}המסלול בגוגל מפות</a>
@@ -1046,7 +1295,7 @@
 
 
   /* ---------- sync between devices (no server, no keys): share a link that merges on the other phone ---------- */
-  const SYNC_MAPS = ['tg.done', 'tg.visited', 'tg.notes', 'tg.pack', 'tg.packQty', 'tg.attrDec', 'tg.routeDone', 'tg.routePick'];
+  const SYNC_MAPS = ['tg.done', 'tg.visited', 'tg.notes', 'tg.pack', 'tg.packQty', 'tg.attrDec', 'tg.routeDone', 'tg.routePick', 'tg.arrived'];
   const SYNC_OBJ = ['tg.insurance', 'tg.rates', 'tg.packNames', 'tg.extMaps'];
   const b64u = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -1131,7 +1380,7 @@
   function route() {
     const [, name = 'journey', a] = (location.hash || '#/journey').split('/');
     const v = V[name] || V.journey;
-    maps.forEach(m => m.remove()); maps = [];
+    maps.forEach(m => m.remove()); maps = []; closeSheet();
     const b = (location.hash || '').split('/')[3];
     view.innerHTML = (EDIT() ? `<div class="editbar"><span>מצב עריכה · השינויים נשמרים רק במכשיר הזה</span><a href="#/more/offline">ייצוא וסיום</a></div>` : '') + v(a, b);
     const after = name === 'more' && a ? V['more_' + a]?.after : v.after;
