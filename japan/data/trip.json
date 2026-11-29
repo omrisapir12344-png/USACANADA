@@ -995,9 +995,9 @@
       "sub": "סנדאי, אוטובוס Loople",
       "visit": "45 דק׳",
       "see": "אתר הטירה על הגבעה, עם תצפית על העיר ופסל Date Masamune",
-      "imageQuery": "Aoba Castle Sendai",
+      "imageQuery": "Sendai Castle",
       "imageMatch": [
-        "aoba"
+        "castle"
       ],
       "days": [],
       "guide": {
@@ -3955,9 +3955,9 @@
       "see": "מקדש גדול למרגלות מגדל טוקיו, עם שורות פסלי ג׳יזו. גם כאן טקס סטסובון ב־3.2",
       "visit": "45 דק׳",
       "sub": "מינאטו",
-      "imageQuery": "Zojoji Tokyo Tower",
+      "imageQuery": "Zojo-ji temple Minato Tokyo",
       "imageMatch": [
-        "zōjō"
+        "zoj"
       ],
       "days": [],
       "guide": {

@@ -975,6 +975,24 @@
         "licenseUrl": "",
         "source": "https://commons.wikimedia.org/wiki/File:SakunamiOnsen2007-11,.jpg"
       }
+    ],
+    "zojoji": [
+      {
+        "file": "assets/img/zojoji/1.webp",
+        "title": "File:Zojo-ji Temple Minata Tokyo August 2014 35.JPG",
+        "author": "User:Piotrus",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Zojo-ji_Temple_Minata_Tokyo_August_2014_35.JPG"
+      },
+      {
+        "file": "assets/img/zojoji/2.webp",
+        "title": "File:Zojo-ji Temple Minata Tokyo August 2014 08.JPG",
+        "author": "User:Piotrus",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Zojo-ji_Temple_Minata_Tokyo_August_2014_08.JPG"
+      }
     ]
   }
 }
