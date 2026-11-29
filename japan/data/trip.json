@@ -243,8 +243,8 @@
       "nameEn": "Kaminoyama-Onsen Station",
       "region": "yamagata",
       "kind": "transport",
-      "lat": 38.1562,
-      "lng": 140.2777,
+      "lat": 38.1521,
+      "lng": 140.2785,
       "sub": "שינקנסן יאמגאטה",
       "days": [
         "2027-01-26",
@@ -638,8 +638,8 @@
       "nameEn": "Akiu Otaki waterfall",
       "region": "sendai",
       "kind": "viewpoint",
-      "lat": 38.281,
-      "lng": 140.611,
+      "lat": 38.2735,
+      "lng": 140.6041,
       "approx": true,
       "optional": true,
       "sub": "אקיו",
@@ -5133,8 +5133,8 @@
       "nameEn": "Nikka Miyagikyo distillery",
       "region": "sendai",
       "kind": "attraction",
-      "lat": 38.3069,
-      "lng": 140.6401,
+      "lat": 38.3078,
+      "lng": 140.6511,
       "see": "מזקקת הוויסקי של Nikka בין ההרים, עם סיור וטעימות",
       "visit": "1.5–2 שעות",
       "sub": "קו Senzan ל־Sakunami ואוטובוס",
@@ -5563,7 +5563,72 @@
       "notes": "בערב: לשון בקר צלויה (gyutan), המאכל של סנדאי. לבדוק אפשרות טבעונית מראש. רכבות: Narita Express והשינקנסן לסנדאי עם מקומות שמורים, מזמינים מראש (נפתח 21.12).",
       "estTime": "יום מעבר",
       "line": "נריטה 13:25, רכבת לטוקיו ושינקנסן. בערב: gyutan.",
-      "emoji": "🚄"
+      "emoji": "🚄",
+      "path": [
+        {
+          "stop": "nrt"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת הרכבת בקומה התחתונה של הטרמינל",
+          "m": 830,
+          "min": 12
+        },
+        {
+          "go": "train",
+          "line": "JR Narita Express (N'EX)",
+          "dir": "לכיוון Tokyo",
+          "from": "Narita Airport Terminal 2·3",
+          "to": "Tokyo",
+          "min": 52,
+          "fare": 3140,
+          "fromLL": [
+            35.7732,
+            140.38721
+          ],
+          "toLL": [
+            35.68124,
+            139.76712
+          ],
+          "note": "מקומות שמורים בלבד. מטרמינל 1 עולים בתחנת Narita Airport. כל הרכבות עוצרות ב־Tokyo"
+        },
+        {
+          "go": "walk",
+          "note": "החלפה בתוך תחנת Tokyo: מהרציפים התת־קרקעיים של N'EX לרציפי שינקנסן Tohoku. מעבר ארוך",
+          "m": 30,
+          "min": 1
+        },
+        {
+          "go": "shinkansen",
+          "line": "Tohoku Shinkansen (Hayabusa)",
+          "dir": "לכיוון Shin-Aomori",
+          "from": "Tokyo",
+          "to": "Sendai",
+          "min": 91,
+          "fare": 11430,
+          "fromLL": [
+            35.68124,
+            139.76712
+          ],
+          "toLL": [
+            38.26035,
+            140.88239
+          ],
+          "note": "מקומות שמורים בלבד. כ־1.5 שעות"
+        },
+        {
+          "stop": "sendai-st"
+        },
+        {
+          "go": "walk",
+          "note": "מתחנת JR Sendai למלון",
+          "m": 610,
+          "min": 9
+        },
+        {
+          "stop": "mitsui-sendai"
+        }
+      ]
     },
     {
       "date": "2027-01-22",
@@ -5625,7 +5690,88 @@
       "summary": "רכבת בקו Senzan ליאמגאטה והחלפה לקמינויאמה אונסן. אחרי הצ׳ק־אין (15:00–19:00): אונסן והליכה בעיירה.",
       "notes": "אם יאמאדרה בוטלה בגלל מזג האוויר, היא בדרך, אבל רק אם המזוודות נשלחו מראש. רכבות רגילות (Senzan ו־Ōu), לא צריך להזמין מראש. משלמים ב־Suica.",
       "line": "רכבת דרך יאמגאטה, צ׳ק־אין 15:00, אונסן.",
-      "emoji": "♨️"
+      "emoji": "♨️",
+      "path": [
+        {
+          "stop": "mitsui-sendai"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת JR Sendai עם המזוודות",
+          "m": 610,
+          "min": 9
+        },
+        {
+          "stop": "sendai-st"
+        },
+        {
+          "go": "train",
+          "line": "JR Senzan Line",
+          "dir": "לכיוון Yamagata",
+          "from": "Sendai",
+          "to": "Yamagata",
+          "min": 80,
+          "fare": 1230,
+          "fromLL": [
+            38.26035,
+            140.88239
+          ],
+          "toLL": [
+            38.24847,
+            140.3278
+          ],
+          "note": "Rapid כשעה ורבע, מקומית כשעה וחצי. רכבת בערך כל שעה"
+        },
+        {
+          "go": "train",
+          "line": "JR Ou Line (Yamagata Line)",
+          "dir": "לכיוון Yonezawa",
+          "from": "Yamagata",
+          "to": "Kaminoyama-Onsen",
+          "stops": 3,
+          "min": 10,
+          "fare": 260,
+          "fromLL": [
+            38.24847,
+            140.3278
+          ],
+          "toLL": [
+            38.1521,
+            140.27853
+          ],
+          "note": "רכבת מקומית בערך כל שעה. חלופה: שינקנסן Tsubasa, 8 דקות, תוספת ¥760"
+        },
+        {
+          "stop": "kaminoyama-st"
+        },
+        {
+          "go": "walk",
+          "note": "לריוקאן",
+          "m": 660,
+          "min": 9
+        },
+        {
+          "stop": "azumaya"
+        },
+        {
+          "go": "walk",
+          "note": "לטירה",
+          "m": 460,
+          "min": 7
+        },
+        {
+          "stop": "kaminoyama-castle"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לריוקאן",
+          "m": 460,
+          "min": 7
+        },
+        {
+          "stop": "azumaya"
+        }
+      ]
     },
     {
       "date": "2027-01-27",
@@ -5640,7 +5786,118 @@
       "notes": "חוזרים אחרי שעת ארוחת הערב בריוקאן. לבדוק אם ארוחת ערב כלולה, ולתאם עם הריוקאן מראש. לדאוג לארוחה טבעונית.",
       "estTime": "אחר הצהריים וערב",
       "line": "כפר עץ עם פנסי גז בשלג, כשמחשיך.",
-      "emoji": "🏮"
+      "emoji": "🏮",
+      "path": [
+        {
+          "stop": "azumaya"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת Kaminoyama-Onsen",
+          "m": 660,
+          "min": 9
+        },
+        {
+          "go": "shinkansen",
+          "line": "Yamagata Shinkansen (Tsubasa)",
+          "dir": "לכיוון Shinjo",
+          "from": "Kaminoyama-Onsen",
+          "to": "Oishida",
+          "stops": 5,
+          "min": 42,
+          "fare": 2170,
+          "fromLL": [
+            38.1521,
+            140.27853
+          ],
+          "toLL": [
+            38.59563,
+            140.37531
+          ],
+          "time": "14:33",
+          "note": "Tsubasa 137. כדאי להזמין מקום מראש"
+        },
+        {
+          "go": "bus",
+          "line": "Ginzan Onsen bus",
+          "dir": "לכיוון Ginzan Onsen",
+          "from": "Oishida Station",
+          "to": "Ginzan Onsen",
+          "min": 40,
+          "fare": 2750,
+          "fromLL": [
+            38.59563,
+            140.37531
+          ],
+          "toLL": [
+            38.57042,
+            140.53007
+          ],
+          "time": "16:10",
+          "note": "אוטובוס בהזמנה מראש, כ־¥5,500 לאדם הלוך־חזור. יוצא מול התחנה"
+        },
+        {
+          "go": "walk",
+          "note": "לרחוב הראשי של הכפר",
+          "m": 40,
+          "min": 1
+        },
+        {
+          "stop": "ginzan"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת האוטובוס",
+          "m": 40,
+          "min": 1
+        },
+        {
+          "go": "bus",
+          "line": "Ginzan Onsen bus",
+          "dir": "לכיוון Oishida Station",
+          "from": "Ginzan Onsen",
+          "to": "Oishida Station",
+          "min": 40,
+          "fromLL": [
+            38.57042,
+            140.53007
+          ],
+          "toLL": [
+            38.59563,
+            140.37531
+          ],
+          "note": "חזרה בסביבות 19:00, לפי שעת ההזמנה. לא לפספס את הרכבת של 20:12"
+        },
+        {
+          "go": "shinkansen",
+          "line": "Yamagata Shinkansen (Tsubasa)",
+          "dir": "לכיוון Tokyo",
+          "from": "Oishida",
+          "to": "Kaminoyama-Onsen",
+          "stops": 5,
+          "min": 40,
+          "fare": 2170,
+          "fromLL": [
+            38.59563,
+            140.37531
+          ],
+          "toLL": [
+            38.1521,
+            140.27853
+          ],
+          "time": "20:12",
+          "note": "Tsubasa 160, מגיעה ב־20:52"
+        },
+        {
+          "go": "walk",
+          "note": "לריוקאן",
+          "m": 660,
+          "min": 9
+        },
+        {
+          "stop": "azumaya"
+        }
+      ]
     },
     {
       "date": "2027-01-28",
@@ -5655,7 +5912,144 @@
       "weatherAlt": "בבוקר לבדוק רוח וראות. ברוח חזקה הרכבל נסגר, ונשארים בכפר Zao Onsen.",
       "estTime": "יום",
       "line": "שני רכבלים לעצים מכוסי שלג וקרח.",
-      "emoji": "❄️"
+      "emoji": "❄️",
+      "path": [
+        {
+          "stop": "azumaya"
+        },
+        {
+          "go": "walk",
+          "note": "למרכז המידע לתיירים מול תחנת Kaminoyama-Onsen",
+          "m": 660,
+          "min": 9
+        },
+        {
+          "go": "bus",
+          "line": "Zao Snow Shuttle (Kaminoyama Onsen - Zao Onsen)",
+          "dir": "לכיוון Zao Onsen",
+          "from": "Kaminoyama Onsen Tourist Information Center",
+          "to": "Zao Onsen Bus Terminal",
+          "min": 40,
+          "fare": 2000,
+          "fromLL": [
+            38.1521,
+            140.27853
+          ],
+          "toLL": [
+            38.16743,
+            140.3937
+          ],
+          "time": "09:05",
+          "note": "בהזמנה מראש באתר. המחיר לפי עונת 2025, לבדוק את הלוח של עונת 2026-27"
+        },
+        {
+          "go": "walk",
+          "note": "עלייה לתחנת הרכבל Zao Sanroku",
+          "m": 790,
+          "min": 11
+        },
+        {
+          "go": "ropeway",
+          "line": "Zao Ropeway Sanroku Line",
+          "from": "Zao Sanroku",
+          "to": "Juhyo Kogen",
+          "min": 7,
+          "fare": 4400,
+          "fromLL": [
+            38.16162,
+            140.39521
+          ],
+          "toLL": [
+            38.15179,
+            140.41006
+          ],
+          "note": "כרטיס הלוך־חזור לשני הקווים עד Jizo Sancho ¥4,400"
+        },
+        {
+          "go": "ropeway",
+          "line": "Zao Ropeway Sancho Line",
+          "from": "Juhyo Kogen",
+          "to": "Jizo Sancho",
+          "min": 10,
+          "fromLL": [
+            38.15179,
+            140.41006
+          ],
+          "toLL": [
+            38.15474,
+            140.43108
+          ],
+          "note": "מחליפים קו באותה תחנה"
+        },
+        {
+          "stop": "zao-juhyo"
+        },
+        {
+          "go": "ropeway",
+          "line": "Zao Ropeway Sancho Line",
+          "from": "Jizo Sancho",
+          "to": "Juhyo Kogen",
+          "min": 10,
+          "fromLL": [
+            38.15474,
+            140.43108
+          ],
+          "toLL": [
+            38.15179,
+            140.41006
+          ],
+          "note": "ירידה אחרונה בערך 16:30, אבל צריך לרדת מוקדם בשביל האוטובוס"
+        },
+        {
+          "go": "ropeway",
+          "line": "Zao Ropeway Sanroku Line",
+          "from": "Juhyo Kogen",
+          "to": "Zao Sanroku",
+          "min": 7,
+          "fromLL": [
+            38.15179,
+            140.41006
+          ],
+          "toLL": [
+            38.16162,
+            140.39521
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת האוטובוסים של Zao Onsen",
+          "m": 790,
+          "min": 11
+        },
+        {
+          "go": "bus",
+          "line": "Zao Snow Shuttle (Zao Onsen - Kaminoyama Onsen)",
+          "dir": "לכיוון Kaminoyama Onsen",
+          "from": "Zao Onsen Bus Terminal",
+          "to": "Kaminoyama Onsen Tourist Information Center",
+          "min": 40,
+          "fare": 2000,
+          "fromLL": [
+            38.16743,
+            140.3937
+          ],
+          "toLL": [
+            38.1521,
+            140.27853
+          ],
+          "time": "15:40",
+          "note": "מגיע ב־16:20. בהזמנה מראש"
+        },
+        {
+          "go": "walk",
+          "note": "לריוקאן",
+          "m": 660,
+          "min": 9
+        },
+        {
+          "stop": "azumaya"
+        }
+      ]
     },
     {
       "date": "2027-01-29",
@@ -5852,7 +6246,7 @@
       "due": "2026-12-28",
       "status": "toclose",
       "priority": true,
-      "notes": "שאטל מקמינויאמה אונסן לזאו, רק בהזמנה מראש. 09:05, חזור 15:40. ההזמנה נפתחת כחודש מראש (לא מופיע באתר במדויק).",
+      "notes": "שאטל מקמינויאמה אונסן לזאו, רק בהזמנה מראש. 09:05, חזור 15:40. ההזמנה נפתחת כחודש מראש (לא מופיע באתר במדויק). לבדוק את השעות כשיתפרסם לוח הזמנים לעונת 2026–27: בעונה הקודמת השאטל יצא ב־08:30, 11:00 ו־14:00, וחזר ב־10:00, 12:00 ו־15:50.",
       "url": "https://japanbusonline.com/en/CourseDetail/index/10600060001",
       "short": "שאטל לזאו (28.1)",
       "sub": "09:05 מקמינויאמה, חזרה 15:40",
@@ -6650,7 +7044,78 @@
       "rec": true,
       "recNote": "אם המדרגות קפואות, יום אחר",
       "emoji": "⛩️",
-      "line": "מקדש על צוק: 1,015 מדרגות ביער מושלג."
+      "line": "מקדש על צוק: 1,015 מדרגות ביער מושלג.",
+      "path": [
+        {
+          "stop": "mitsui-sendai"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת JR Sendai",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Senzan Line",
+          "dir": "לכיוון Yamagata",
+          "from": "Sendai",
+          "to": "Yamadera",
+          "min": 61,
+          "fare": 900,
+          "fromLL": [
+            38.26035,
+            140.88239
+          ],
+          "toLL": [
+            38.30959,
+            140.43473
+          ],
+          "note": "Rapid כשעה, מקומית קצת יותר. רכבת בערך כל שעה. לא כל רכבת ממשיכה עד הסוף, חלק מסתיימות ב־Ayashi. לבדוק לוח זמנים"
+        },
+        {
+          "go": "walk",
+          "note": "מהתחנה, חוצים את הנהר לשער המקדש",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "yamadera"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Yamadera",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Senzan Line",
+          "dir": "לכיוון Sendai",
+          "from": "Yamadera",
+          "to": "Sendai",
+          "min": 68,
+          "fare": 900,
+          "fromLL": [
+            38.30959,
+            140.43473
+          ],
+          "toLL": [
+            38.26035,
+            140.88239
+          ],
+          "note": "רכבת בערך כל שעה. כדאי לבדוק מראש את שעת החזרה"
+        },
+        {
+          "go": "walk",
+          "note": "מתחנת JR Sendai למלון",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "mitsui-sendai"
+        }
+      ]
     },
     {
       "id": "s-akiu",
@@ -6671,7 +7136,111 @@
       "rec": true,
       "recNote": "עדיף 23–24.1, יש יותר אוטובוסים בסוף שבוע",
       "emoji": "💧",
-      "line": "קניון Rairaikyo, מפל Akiu Otaki ואונסן."
+      "line": "קניון Rairaikyo, מפל Akiu Otaki ואונסן.",
+      "path": [
+        {
+          "stop": "mitsui-sendai"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת האוטובוסים ביציאה המערבית של תחנת Sendai",
+          "m": 550,
+          "min": 8
+        },
+        {
+          "go": "bus",
+          "line": "Miyagi Kotsu Akiu Line",
+          "dir": "לכיוון Akiu Onsen",
+          "from": "Sendai Station West Exit Bus Pool",
+          "to": "Akiu Onsen Yumoto",
+          "min": 55,
+          "fare": 940,
+          "fromLL": [
+            38.26,
+            140.8811
+          ],
+          "toLL": [
+            38.2273,
+            140.72041
+          ],
+          "note": "עולים ברציף 8. משלמים ב־Suica"
+        },
+        {
+          "go": "walk",
+          "note": "שביל לאורך הקניון",
+          "m": 490,
+          "min": 7
+        },
+        {
+          "stop": "rairaikyo"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Akiu Onsen Yumoto",
+          "m": 490,
+          "min": 7
+        },
+        {
+          "go": "bus",
+          "line": "Miyagi Kotsu Akiu Line (Rapid)",
+          "dir": "לכיוון Akiu Otaki",
+          "from": "Akiu Onsen Yumoto",
+          "to": "Akiu Otaki",
+          "min": 25,
+          "fare": 750,
+          "fromLL": [
+            38.2273,
+            140.72041
+          ],
+          "toLL": [
+            38.27347,
+            140.60409
+          ],
+          "note": "בחורף רק בסופי שבוע וחגים (עד 28.2.2027), מעט נסיעות ביום. בימי חול כמעט אין חיבור. לבדוק לוח"
+        },
+        {
+          "go": "walk",
+          "note": "מהתחנה למפל",
+          "m": 30,
+          "min": 1
+        },
+        {
+          "stop": "akiu-otaki"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנה",
+          "m": 30,
+          "min": 1
+        },
+        {
+          "go": "bus",
+          "line": "Miyagi Kotsu Akiu Line (Rapid)",
+          "dir": "לכיוון Sendai Station",
+          "from": "Akiu Otaki",
+          "to": "Sendai Station",
+          "min": 80,
+          "fare": 1230,
+          "fromLL": [
+            38.27347,
+            140.60409
+          ],
+          "toLL": [
+            38.26,
+            140.8811
+          ],
+          "note": "מעט אוטובוסים אחר הצהריים. לבדוק מראש את שעת החזרה"
+        },
+        {
+          "go": "walk",
+          "note": "למלון",
+          "m": 550,
+          "min": 8
+        },
+        {
+          "stop": "mitsui-sendai"
+        }
+      ]
     },
     {
       "id": "s-matsushima",
@@ -6692,7 +7261,104 @@
       "rec": true,
       "recNote": "ביום בלי רוח חזקה",
       "emoji": "⛵",
-      "line": "שיט בין 260 איים, ומקדש הזן Zuiganji."
+      "line": "שיט בין 260 איים, ומקדש הזן Zuiganji.",
+      "path": [
+        {
+          "stop": "mitsui-sendai"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת JR Sendai, רציפי קו Senseki בקומה התת־קרקעית",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Senseki Line",
+          "dir": "לכיוון Takagimachi או Ishinomaki",
+          "from": "Sendai",
+          "to": "Matsushima-Kaigan",
+          "min": 39,
+          "fare": 440,
+          "fromLL": [
+            38.26035,
+            140.88239
+          ],
+          "toLL": [
+            38.36785,
+            141.059
+          ],
+          "note": "רכבת כל 15 עד 30 דקות"
+        },
+        {
+          "go": "walk",
+          "note": "למזח השיט",
+          "m": 370,
+          "min": 5
+        },
+        {
+          "stop": "matsushima"
+        },
+        {
+          "go": "ship",
+          "line": "Matsushima Shimameguri Cruise (Niomaru course)",
+          "from": "Matsushima Kaigan Pier",
+          "to": "Matsushima Kaigan Pier",
+          "min": 50,
+          "fare": 1500,
+          "fromLL": [
+            38.3694,
+            141.0646
+          ],
+          "toLL": [
+            38.3694,
+            141.0646
+          ],
+          "note": "שיט מעגלי. יציאה כל שעה עגולה, בחורף בערך 9:00 עד 15:00. ברוח חזקה מבוטל"
+        },
+        {
+          "go": "walk",
+          "note": "מהמזח למקדש",
+          "m": 520,
+          "min": 7
+        },
+        {
+          "stop": "zuiganji"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Matsushima-Kaigan",
+          "m": 500,
+          "min": 7
+        },
+        {
+          "go": "train",
+          "line": "JR Senseki Line",
+          "dir": "לכיוון Aoba-dori",
+          "from": "Matsushima-Kaigan",
+          "to": "Sendai",
+          "min": 37,
+          "fare": 440,
+          "fromLL": [
+            38.36785,
+            141.059
+          ],
+          "toLL": [
+            38.26035,
+            140.88239
+          ],
+          "note": "רכבת כל 15 עד 30 דקות"
+        },
+        {
+          "go": "walk",
+          "note": "מתחנת JR Sendai למלון",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "mitsui-sendai"
+        }
+      ]
     },
     {
       "id": "s-hiraizumi",
@@ -6713,7 +7379,191 @@
       "rec": true,
       "recNote": "או יום גיבוי למה שהתבטל",
       "emoji": "🏯",
-      "line": "אולם מוזהב בשלג, וסירה מחוממת בנקיק."
+      "line": "אולם מוזהב בשלג, וסירה מחוממת בנקיק.",
+      "path": [
+        {
+          "stop": "mitsui-sendai"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת JR Sendai",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "shinkansen",
+          "line": "Tohoku Shinkansen (Yamabiko)",
+          "dir": "לכיוון Morioka",
+          "from": "Sendai",
+          "to": "Ichinoseki",
+          "stops": 3,
+          "min": 35,
+          "fare": 3660,
+          "fromLL": [
+            38.26035,
+            140.88239
+          ],
+          "toLL": [
+            38.92688,
+            141.1389
+          ],
+          "note": "מחיר לקרון ללא שמירת מקום. רק רכבות Yamabiko עוצרות ב־Ichinoseki"
+        },
+        {
+          "go": "train",
+          "line": "JR Tohoku Line",
+          "dir": "לכיוון Morioka",
+          "from": "Ichinoseki",
+          "to": "Hiraizumi",
+          "stops": 2,
+          "min": 8,
+          "fare": 210,
+          "fromLL": [
+            38.92688,
+            141.1389
+          ],
+          "toLL": [
+            38.98809,
+            141.11764
+          ],
+          "note": "רכבת בערך כל שעה, לבדוק לוח זמנים"
+        },
+        {
+          "go": "walk",
+          "note": "לצ׳וסון־ג׳י, בסוף עלייה בשביל Tsukimizaka",
+          "m": 2330,
+          "min": 32
+        },
+        {
+          "alt": "אוטובוס Runrun מתחנת Hiraizumi לתחנת Chusonji"
+        },
+        {
+          "stop": "chusonji"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Hiraizumi",
+          "m": 2330,
+          "min": 32
+        },
+        {
+          "go": "train",
+          "line": "JR Tohoku Line",
+          "dir": "לכיוון Ichinoseki",
+          "from": "Hiraizumi",
+          "to": "Ichinoseki",
+          "stops": 2,
+          "min": 8,
+          "fare": 210,
+          "fromLL": [
+            38.98809,
+            141.11764
+          ],
+          "toLL": [
+            38.92688,
+            141.1389
+          ],
+          "note": "רכבת בערך כל שעה"
+        },
+        {
+          "go": "train",
+          "line": "JR Ofunato Line",
+          "dir": "לכיוון Kesennuma",
+          "from": "Ichinoseki",
+          "to": "Geibikei",
+          "stops": 5,
+          "min": 30,
+          "fare": 530,
+          "fromLL": [
+            38.92688,
+            141.1389
+          ],
+          "toLL": [
+            38.98878,
+            141.25324
+          ],
+          "note": "רכבת כל שעה וחצי עד שעתיים וחצי. לתכנן לפי הלוח. חלופה: אוטובוס Tohban Kotsu מתחנת Ichinoseki"
+        },
+        {
+          "go": "walk",
+          "note": "למזח הסירות",
+          "m": 460,
+          "min": 7
+        },
+        {
+          "stop": "geibikei"
+        },
+        {
+          "go": "ship",
+          "line": "Geibikei boat ride",
+          "from": "Geibikei boat pier",
+          "to": "Geibikei boat pier",
+          "min": 90,
+          "fare": 1800,
+          "fromLL": [
+            38.9892,
+            141.2548
+          ],
+          "toLL": [
+            38.9892,
+            141.2548
+          ],
+          "note": "הלוך־חזור עם עצירה קצרה. בחורף סירות עם kotatsu, השייט האחרון בערך 15:00"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Geibikei",
+          "m": 650,
+          "min": 9
+        },
+        {
+          "go": "train",
+          "line": "JR Ofunato Line",
+          "dir": "לכיוון Ichinoseki",
+          "from": "Geibikei",
+          "to": "Ichinoseki",
+          "stops": 5,
+          "min": 33,
+          "fare": 530,
+          "fromLL": [
+            38.98878,
+            141.25324
+          ],
+          "toLL": [
+            38.92688,
+            141.1389
+          ],
+          "note": "רכבות מעטות. לבדוק מראש את שעת החזרה"
+        },
+        {
+          "go": "shinkansen",
+          "line": "Tohoku Shinkansen (Yamabiko)",
+          "dir": "לכיוון Tokyo",
+          "from": "Ichinoseki",
+          "to": "Sendai",
+          "stops": 3,
+          "min": 35,
+          "fare": 3660,
+          "fromLL": [
+            38.92688,
+            141.1389
+          ],
+          "toLL": [
+            38.26035,
+            140.88239
+          ],
+          "note": "מחיר לקרון ללא שמירת מקום"
+        },
+        {
+          "go": "walk",
+          "note": "מתחנת JR Sendai למלון",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "mitsui-sendai"
+        }
+      ]
     },
     {
       "id": "s-city",
@@ -6730,7 +7580,154 @@
       "time": "חצי יום עד יום",
       "from": "אוטובוס התיירים Loople מהתחנה",
       "summary": "מקדש Ōsaki Hachimangū, המאוזוליאום Zuihōden, תצפית מאתר טירת Aoba, ובערב הרחובות המקורים עם גיוטאן.",
-      "emoji": "🏙️"
+      "emoji": "🏙️",
+      "path": [
+        {
+          "stop": "mitsui-sendai"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת האוטובוסים ביציאה המערבית של תחנת Sendai",
+          "m": 550,
+          "min": 8
+        },
+        {
+          "go": "bus",
+          "line": "Sendai City Bus 855",
+          "dir": "לכיוון Hatamae-kita",
+          "from": "Sendai Station (West Exit, stop 14)",
+          "to": "Osaki Hachimangu-mae",
+          "min": 18,
+          "fare": 260,
+          "fromLL": [
+            38.26,
+            140.8811
+          ],
+          "toLL": [
+            38.26956,
+            140.8454
+          ],
+          "note": "משלמים ב־Suica. אפשר גם Loople, אבל הוא מגיע לכאן רק בסוף הסיבוב"
+        },
+        {
+          "go": "walk",
+          "note": "לשער המקדש",
+          "m": 1490,
+          "min": 20
+        },
+        {
+          "stop": "osaki-hachimangu"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Osaki Hachimangu",
+          "m": 1490,
+          "min": 20
+        },
+        {
+          "go": "bus",
+          "line": "Loople Sendai",
+          "dir": "לכיוון Sendai Station (סיבוב חד־כיווני)",
+          "from": "Osaki Hachimangu",
+          "to": "Zuihoden",
+          "min": 45,
+          "fare": 300,
+          "fromLL": [
+            38.26956,
+            140.8454
+          ],
+          "toLL": [
+            38.25372,
+            140.8671
+          ],
+          "note": "Loople נוסע רק בכיוון אחד ועובר דרך תחנת Sendai, לכן הנסיעה ארוכה. כל 20 דקות בימי חול, אחרון מהתחנה ב־16:00. כרטיס יומי ¥700"
+        },
+        {
+          "go": "walk",
+          "note": "עלייה קצרה למאוזוליאום",
+          "m": 1570,
+          "min": 21
+        },
+        {
+          "stop": "zuihoden"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Zuihoden",
+          "m": 1570,
+          "min": 21
+        },
+        {
+          "go": "bus",
+          "line": "Loople Sendai",
+          "dir": "לכיוון Sendai Station (סיבוב חד־כיווני)",
+          "from": "Zuihoden",
+          "to": "Sendai Castle Site",
+          "min": 10,
+          "fare": 300,
+          "fromLL": [
+            38.25372,
+            140.8671
+          ],
+          "toLL": [
+            38.25365,
+            140.85546
+          ],
+          "note": "תחנה 6 בסיבוב"
+        },
+        {
+          "go": "walk",
+          "note": "לתצפית",
+          "m": 140,
+          "min": 2
+        },
+        {
+          "stop": "aoba-castle"
+        },
+        {
+          "go": "walk",
+          "note": "ירידה לתחנת הרכבת התחתית International Center",
+          "m": 1170,
+          "min": 16
+        },
+        {
+          "go": "train",
+          "line": "Sendai Subway Tozai Line",
+          "dir": "לכיוון Arai",
+          "from": "International Center",
+          "to": "Aoba-dori Ichibancho",
+          "code": "T",
+          "stops": 2,
+          "min": 3,
+          "fare": 210,
+          "fromLL": [
+            38.26025,
+            140.85678
+          ],
+          "toLL": [
+            38.2597,
+            140.87192
+          ]
+        },
+        {
+          "go": "walk",
+          "note": "לרחובות המקורים",
+          "m": 200,
+          "min": 3
+        },
+        {
+          "stop": "sendai-arcades"
+        },
+        {
+          "go": "walk",
+          "note": "למלון",
+          "m": 660,
+          "min": 9
+        },
+        {
+          "stop": "mitsui-sendai"
+        }
+      ]
     },
     {
       "id": "s-naruko",
@@ -6747,7 +7744,118 @@
       "tips": [
         "בחורף חלק משבילי הנקיק סגורים. לבדוק לפני."
       ],
-      "emoji": "♨️"
+      "emoji": "♨️",
+      "path": [
+        {
+          "stop": "mitsui-sendai"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת JR Sendai",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "shinkansen",
+          "line": "Tohoku Shinkansen (Yamabiko)",
+          "dir": "לכיוון Morioka",
+          "from": "Sendai",
+          "to": "Furukawa",
+          "stops": 1,
+          "min": 12,
+          "fare": 1690,
+          "fromLL": [
+            38.26035,
+            140.88239
+          ],
+          "toLL": [
+            38.57055,
+            140.96793
+          ],
+          "note": "מחיר לקרון ללא שמירת מקום"
+        },
+        {
+          "go": "train",
+          "line": "JR Rikuu East Line",
+          "dir": "לכיוון Naruko-Onsen",
+          "from": "Furukawa",
+          "to": "Naruko-Onsen",
+          "stops": 11,
+          "min": 46,
+          "fare": 720,
+          "fromLL": [
+            38.57055,
+            140.96793
+          ],
+          "toLL": [
+            38.74347,
+            140.71609
+          ],
+          "note": "רכבת כל שעה עד שלוש שעות. לתכנן את השינקנסן לפי הרכבת הזו"
+        },
+        {
+          "go": "walk",
+          "note": "מהתחנה לעיירה ולנקיק",
+          "m": 420,
+          "min": 6
+        },
+        {
+          "stop": "naruko"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Naruko-Onsen",
+          "m": 420,
+          "min": 6
+        },
+        {
+          "go": "train",
+          "line": "JR Rikuu East Line",
+          "dir": "לכיוון Kogota",
+          "from": "Naruko-Onsen",
+          "to": "Furukawa",
+          "stops": 11,
+          "min": 46,
+          "fare": 720,
+          "fromLL": [
+            38.74347,
+            140.71609
+          ],
+          "toLL": [
+            38.57055,
+            140.96793
+          ],
+          "note": "רכבות מעטות. לבדוק מראש את שעת החזרה"
+        },
+        {
+          "go": "shinkansen",
+          "line": "Tohoku Shinkansen (Yamabiko)",
+          "dir": "לכיוון Tokyo",
+          "from": "Furukawa",
+          "to": "Sendai",
+          "stops": 1,
+          "min": 13,
+          "fare": 1690,
+          "fromLL": [
+            38.57055,
+            140.96793
+          ],
+          "toLL": [
+            38.26035,
+            140.88239
+          ],
+          "note": "מחיר לקרון ללא שמירת מקום"
+        },
+        {
+          "go": "walk",
+          "note": "מתחנת JR Sendai למלון",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "mitsui-sendai"
+        }
+      ]
     },
     {
       "id": "s-whisky",
@@ -6765,7 +7873,90 @@
       "tips": [
         "לסיור במזקקה צריך להזמין מראש."
       ],
-      "emoji": "🥃"
+      "emoji": "🥃",
+      "path": [
+        {
+          "stop": "mitsui-sendai"
+        },
+        {
+          "go": "walk",
+          "note": "לתחנת JR Sendai",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "go": "train",
+          "line": "JR Senzan Line",
+          "dir": "לכיוון Yamagata",
+          "from": "Sendai",
+          "to": "Sakunami",
+          "min": 40,
+          "fare": 530,
+          "fromLL": [
+            38.26035,
+            140.88239
+          ],
+          "toLL": [
+            38.31763,
+            140.63257
+          ],
+          "note": "רכבת בערך כל שעה. לא כל רכבת ממשיכה עד הסוף, חלק מסתיימות ב־Ayashi. לבדוק לוח זמנים"
+        },
+        {
+          "go": "walk",
+          "note": "לאורך הכביש למזקקה",
+          "m": 2420,
+          "min": 33
+        },
+        {
+          "alt": "מונית מתחנת Sakunami, כ־5 דקות"
+        },
+        {
+          "stop": "miyagikyo"
+        },
+        {
+          "go": "walk",
+          "note": "לאזור האונסן",
+          "m": 410,
+          "min": 6
+        },
+        {
+          "stop": "sakunami"
+        },
+        {
+          "go": "walk",
+          "note": "חזרה לתחנת Sakunami",
+          "m": 1920,
+          "min": 26
+        },
+        {
+          "go": "train",
+          "line": "JR Senzan Line",
+          "dir": "לכיוון Sendai",
+          "from": "Sakunami",
+          "to": "Sendai",
+          "min": 40,
+          "fare": 530,
+          "fromLL": [
+            38.31763,
+            140.63257
+          ],
+          "toLL": [
+            38.26035,
+            140.88239
+          ],
+          "note": "רכבת בערך כל שעה. לבדוק מראש את שעת החזרה"
+        },
+        {
+          "go": "walk",
+          "note": "מתחנת JR Sendai למלון",
+          "m": 580,
+          "min": 8
+        },
+        {
+          "stop": "mitsui-sendai"
+        }
+      ]
     },
     {
       "id": "r-collectors",

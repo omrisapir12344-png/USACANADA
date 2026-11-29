@@ -317,8 +317,9 @@
         const col = it.color || '#5b6878';
         const parts = [it.stops ? `${it.stops} תחנות` : '', it.min ? durText(it.min) : '', it.fare ? `≈¥${it.fare.toLocaleString('en-US')}` : ''].filter(Boolean).join(' · ');
         return `<div class="leg2 ride" id="pl-${i}" style="--lc:${col}"><span class="ln"><i></i></span><div class="lb">
-          <div>${MODE_IC[it.go] || '🚆'} ${it.code ? `<span class="lbadge" style="background:${col}">${esc(it.code)}</span>` : ''}<b>${esc(it.line || '')}</b>${it.dir ? ` <span class="muted">${esc(it.dir)}</span>` : ''}</div>
-          <div>${it.time ? `<b class="num">${esc(it.time)}</b> · ` : ''}${esc(it.from || '')}${it.to ? ` ← <b>יורדים ב־${esc(it.to)}</b>` : ''}</div>
+          <div>${MODE_IC[it.go] || '🚆'} ${it.code ? `<span class="lbadge" style="background:${col}">${esc(it.code)}</span>` : ''}<b><bdi>${esc(it.line || '')}</bdi></b></div>
+          ${it.dir ? `<div class="muted">${esc(it.dir.replace(/^לכיוון\s*/, 'לכיוון '))}</div>` : ''}
+          <div>${it.time ? `<b class="num">${esc(it.time)}</b> · ` : ''}${it.from ? `עולים ב־<bdi>${esc(it.from)}</bdi>` : ''}${it.to ? `${it.from ? ' · ' : ''}<b>יורדים ב־<bdi>${esc(it.to)}</bdi></b>` : ''}</div>
           ${parts || it.exit ? `<div class="muted">${esc(parts)}${it.exit ? `${parts ? ' · ' : ''}יציאה: ${esc(it.exit)}` : ''}</div>` : ''}
           ${it.note ? `<div class="nt">${esc(it.note)}</div>` : ''}</div></div>`;
       }
