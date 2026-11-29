@@ -29,7 +29,7 @@
     cloud: '<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/>', download: '<path d="M12 3v12M8 11l4 4 4-4M4 19h16"/>',
     image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>',
     map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
-    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    food: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1.5-3 4-3 7h3v11"/>', star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     hike: '<circle cx="13" cy="4" r="1.6"/><path d="M10 21l2-6 3 3v3M8 12l2-4 4 2 3 2M11 9l-1 5M17 10l2 11"/>', city: '<path d="M4 21V8l6-4v17M10 21V10l10 3v8M3 21h18M7 9v.01M7 13v.01M14 15v.01M17 16v.01"/>', menu: '<path d="M4 7h16M4 12h16M4 17h10"/>'
   };
   const I = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
@@ -74,7 +74,8 @@
     trail: { label: 'מסלולי הליכה', icon: 'hike', color: '#2f7a55' },
     viewpoint: { label: 'תצפיות', icon: 'eye', color: '#7b4fb0' },
     attraction: { label: 'אטרקציות', icon: 'star', color: '#2d6cb5' },
-    city: { label: 'ערים ועיירות', icon: 'city', color: '#5b6878' }
+    city: { label: 'ערים ועיירות', icon: 'city', color: '#5b6878' },
+    food: { label: 'אוכל', icon: 'food', color: '#c0573a' }
   };
   const catOf = (p) => p.kind === 'transport' ? (/port|terminal/i.test(p.nameEn || '') && !/airport/i.test(p.nameEn || '') ? 'port' : 'airport')
     : ['port', 'scenic-cruising'].includes(p.kind) ? 'port' : ['lodging', 'lodging-area'].includes(p.kind) ? 'lodging'
@@ -256,7 +257,7 @@
     const stopHtml = (p) => {
       const g = p.guide, at = attrOf(p), leg = legTo(p.id);
       const how = g?.expect?.parking || (leg ? `${leg.km} ק״מ מ${point(leg.from).name}, כ־${durText(leg.min)} ${leg.mode === 'shuttle' ? 'בשאטל' : 'נסיעה'}.` : null);
-      const doList = g ? g.activities.map(a => `<span class="${a.required ? 'must' : ''}">${esc(a.name)}</span>`).join('') : '';
+      const doList = g ? (g.activities || []).map(a => `<span class="${a.required ? 'must' : ''}">${esc(a.name)}</span>`).join('') : '';
       return `${legChip(leg, leg && leg === rt.legs[0])}
       <article class="stop" style="margin-bottom:12px">
         <a class="img" href="#/point/${p.id}" style="${bg(firstImg(p.id))}"><span class="n">${++n}</span>${p.visit ? `<span class="dur">${I('clock')}${esc(p.visit)}</span>` : ''}${statusOf(p) ? `<span class="badge">${statusOf(p)}</span>` : ''}</a>
@@ -348,7 +349,7 @@
         ${g?.recommend?.length ? `<div class="sect recbox"><h4>${I('star')}ההמלצה שלנו</h4><ul>${g.recommend.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
         ${g?.where?.length ? `<div class="sect"><h4>${I('eye')}מה רואים ואיפה</h4>${g.where.map((w, k) => `<div class="act"><span class="wn num">${k + 1}</span><div><b>${esc(w.name)}</b><div class="d">${esc(w.note)}</div></div></div>`).join('')}</div>` : ''}
         <div class="sect"><h4>${I('mountain')}מה עושים</h4>
-          ${g ? g.activities.map(a => `<div class="act">${a.required ? pill('booked', 'חובה') : pill('option', 'אופציה')}<div><b>${esc(a.name)}</b><div class="d">${esc(a.note)}</div></div></div>`).join('') : `<p>${esc([p.summary, p.see].filter(Boolean).filter((x, i, arr) => arr.indexOf(x) === i).join(' ') || 'מדריך מלא יתווסף בהמשך.')}</p>`}
+          ${g ? (g.activities || []).map(a => `<div class="act">${a.required ? pill('booked', 'חובה') : pill('option', 'אופציה')}<div><b>${esc(a.name)}</b><div class="d">${esc(a.note)}</div></div></div>`).join('') : `<p>${esc([p.summary, p.see].filter(Boolean).filter((x, i, arr) => arr.indexOf(x) === i).join(' ') || 'מדריך מלא יתווסף בהמשך.')}</p>`}
           ${g?.duration.trails?.length ? `<table class="plain"><tr><th>שביל</th><th>אורך</th><th>עלייה</th></tr>${g.duration.trails.map(t => `<tr><td>${esc(t.name)}</td><td>${esc(t.length)}</td><td>${esc(t.gain)}</td></tr>`).join('')}</table>` : ''}
         </div>
         <div class="sect"><h4>${I('pin')}איך מגיעים</h4><ul>
@@ -414,16 +415,16 @@
       </div>`;
   };
   // private Google My Maps the user pasted on this device (never stored in the site files)
-  const extMaps = () => (LS.get('tg.extMaps', null) || {}).list || [];
+  const extMaps = () => [...(D.meta.extMaps || []).map(x => ({ ...x, fixed: true })), ...((LS.get('tg.extMaps', null) || {}).list || [])];
   const extMapsBlock = () => {
     const list = extMaps();
     return `<div class="sect" id="extMaps"><h4>${I('map')}מפות שקיבלתם</h4>
-      ${list.map((x, i) => `<div class="extmap"><div class="row"><b>${esc(x.label)}</b><span class="btns"><button class="btn sm" data-xshow="${i}">הצגה כאן</button><a class="btn sm" href="https://www.google.com/maps/d/viewer?mid=${encodeURIComponent(x.mid)}" target="_blank" rel="noopener">ב־Google ›</a><button class="btn sm" data-xdel="${i}" aria-label="הסרה" style="color:var(--alert)">הסרה</button></span></div><div class="xframe" id="xf-${i}"></div></div>`).join('')}
+      ${list.map((x, i) => `<div class="extmap"><div class="row"><b>${esc(x.label)}</b><span class="btns"><button class="btn sm" data-xshow="${i}">הצגה כאן</button><a class="btn sm" href="https://www.google.com/maps/d/viewer?mid=${encodeURIComponent(x.mid)}" target="_blank" rel="noopener">ב־Google ›</a>${x.fixed ? '' : `<button class="btn sm" data-xdel="${i}" aria-label="הסרה" style="color:var(--alert)">הסרה</button>`}</span></div><div class="xframe" id="xf-${i}"></div></div>`).join('')}
       <details ${list.length ? '' : 'open'}><summary>הוספת מפה מ־Google My Maps</summary>
         <label class="fld"><span>שם</span><input id="xLabel" placeholder="למשל: המפה של עומר"></label>
         <label class="fld"><span>קישור למפה</span><input id="xUrl" type="url" dir="ltr" placeholder="https://www.google.com/maps/d/...mid=..."></label>
         <button class="btn dark" id="xAdd" style="margin-top:10px">הוספה</button>
-        <p class="small muted">הקישור נשמר רק בטלפון הזה, ולא באתר עצמו, כך שמי שנכנס לאתר לא רואה אותו. כדי להעביר אותו לטלפון השני, שלחו עדכון בקישור הסנכרון. המפה נטענת מ־Google ודורשת אינטרנט.</p></details></div>`;
+        <p class="small muted">מפה שמוסיפים כאן נשמרת רק בטלפון הזה. כדי להעביר אותה לטלפון השני, שלחו עדכון בקישור הסנכרון. המפות נטענות מ־Google ודורשות אינטרנט.</p></details></div>`;
   };
   const bindExtMaps = () => {
     const box = $('#extMaps'); if (!box) return;
@@ -431,10 +432,10 @@
     $('#xAdd')?.addEventListener('click', () => {
       const m = ($('#xUrl').value || '').match(/[?&]mid=([\w-]+)/);
       if (!m) { toast('לא מצאתי מזהה מפה (mid=) בקישור'); return; }
-      save([...extMaps().filter(x => x.mid !== m[1]), { label: ($('#xLabel').value || '').trim() || 'מפה מ־Google', mid: m[1] }]);
+      save([...extMaps().filter(x => !x.fixed && x.mid !== m[1]), { label: ($('#xLabel').value || '').trim() || 'מפה מ־Google', mid: m[1] }]);
       toast('המפה נוספה');
     });
-    box.querySelectorAll('[data-xdel]').forEach(b => b.addEventListener('click', () => { if (confirm('להסיר את המפה מהטלפון הזה?')) save(extMaps().filter((_, i) => i !== +b.dataset.xdel)); }));
+    box.querySelectorAll('[data-xdel]').forEach(b => b.addEventListener('click', () => { if (confirm('להסיר את המפה מהטלפון הזה?')) save(extMaps().filter((x, i) => !x.fixed && i !== +b.dataset.xdel)); }));
     box.querySelectorAll('[data-xshow]').forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.xshow, f = $('#xf-' + i), x = extMaps()[i];
       if (f.innerHTML) { f.innerHTML = ''; b.textContent = 'הצגה כאן'; return; }

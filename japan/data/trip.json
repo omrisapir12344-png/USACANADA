@@ -23,6 +23,12 @@
         "sub": "הרוקיז, קרוז לאלסקה ולוס אנג׳לס · ספטמבר 2027",
         "url": "../"
       }
+    ],
+    "extMaps": [
+      {
+        "label": "מפת המלצות (Omer In Japan)",
+        "mid": "1HAzXcZPhRAUoRcHqu8KPIt5RoGginhs"
+      }
     ]
   },
   "statuses": {
@@ -5374,6 +5380,159 @@
           }
         ]
       }
+    },
+    {
+      "id": "jikasei-mensho",
+      "name": "Jikasei MENSHO",
+      "nameEn": "Jikasei MENSHO, Shibuya PARCO",
+      "region": "tokyo",
+      "kind": "food",
+      "lat": 35.6619,
+      "lng": 139.6985,
+      "approx": true,
+      "sub": "ראמן בקומת המרתף של Shibuya PARCO",
+      "visit": "כשעה כולל תור",
+      "see": "ראמן שמומלץ בחום (״חובה חובה חובה״), גם אם יש תור",
+      "guide": {
+        "overview": "מסעדת ראמן בקומה B1 של Shibuya PARCO, מהרשת של השף Tomoharu Shono. הגיעה אלינו כהמלצה חמה מאינסטגרם, מתויגת ע״י Omer In Japan.",
+        "recommend": [
+          "להגיע מוקדם או בשעה לא שגרתית, יש תור.",
+          "משלבים עם מסלול הראג׳וקו ושיבויה: PARCO כבר בתוכנית של 31.1."
+        ],
+        "important": [
+          "שעות: 11:00–23:00 לפי אתר PARCO (Tabelog מציג שעות אחרות, לבדוק).",
+          "טבעוני: לבדוק בתפריט אם יש אפשרות."
+        ],
+        "links": [
+          {
+            "label": "Shibuya PARCO (רשמי)",
+            "url": "https://en.shibuya.parco.jp/shop/detail/?cd=025743"
+          },
+          {
+            "label": "Time Out",
+            "url": "https://www.timeout.com/tokyo/restaurants/jikasei-mensho"
+          }
+        ],
+        "verified": false,
+        "activities": [
+          {
+            "name": "ראמן",
+            "required": true,
+            "note": "המלצה מאינסטגרם."
+          }
+        ],
+        "duration": {
+          "min": "כשעה כולל תור",
+          "recommended": "כשעה כולל תור"
+        },
+        "bestTime": "צהריים או אחר הצהריים, לפני תור הערב",
+        "clothing": [],
+        "expect": {
+          "crowds": "יש תור בשעות העומס."
+        },
+        "weatherAlt": "מקום סגור, מתאים גם בגשם."
+      }
+    },
+    {
+      "id": "shodai",
+      "name": "Shodai: קארי אודון עם קרם",
+      "nameEn": "Shusai Soba Shodai Ebisu",
+      "region": "tokyo",
+      "kind": "food",
+      "lat": 35.6448,
+      "lng": 139.7095,
+      "approx": true,
+      "sub": "אודון קארי לבן עם ענן קצפת תפוחי אדמה, באביסו",
+      "visit": "כשעה כולל תור",
+      "see": "קערת אודון קארי מכוסה קרם לבן ואוורירי",
+      "guide": {
+        "overview": "Shodai באביסו (1-1-10 Ebisu Minami), כ־5 דקות הליכה מתחנת Ebisu. המנה המפורסמת: אודון בקארי חריף מתחת לשכבה עבה של קרם תפוחי אדמה מוקצף.",
+        "recommend": [
+          "להגיע כרבע שעה לפני הפתיחה, יש תור.",
+          "מתאים למסלול נאקה־מגורו ואביסו."
+        ],
+        "important": [
+          "פותח בערב (לפי מקור אחד 17:00). השעות השתנו לאחרונה, לבדוק ב־Tabelog.",
+          "טבעוני: כנראה לא (קרם וציר). לבדוק."
+        ],
+        "links": [
+          {
+            "label": "Tabelog",
+            "url": "https://tabelog.com/en/tokyo/A1303/A130302/13118189/"
+          }
+        ],
+        "verified": false,
+        "activities": [
+          {
+            "name": "קארי אודון עם קרם",
+            "required": true,
+            "note": "המלצה מאינסטגרם."
+          }
+        ],
+        "duration": {
+          "min": "כשעה כולל תור",
+          "recommended": "כשעה כולל תור"
+        },
+        "bestTime": "להגיע כרבע שעה לפני הפתיחה",
+        "clothing": [],
+        "expect": {
+          "crowds": "יש תור בשעות העומס."
+        },
+        "weatherAlt": "מקום סגור, מתאים גם בגשם."
+      }
+    },
+    {
+      "id": "savoy",
+      "name": "Savoy: הפיצה המתוקה",
+      "nameEn": "SAVOY Azabujuban",
+      "region": "tokyo",
+      "kind": "food",
+      "lat": 35.6555,
+      "lng": 139.7357,
+      "approx": true,
+      "sub": "פיצריה נפוליטנית באזבו־ג׳ובן",
+      "visit": "כשעה וחצי",
+      "see": "פיצה קינוח עם נוטלה (לא בתפריט, מבקשים מהמלצרית)",
+      "guide": {
+        "overview": "Savoy היא פיצריה נפוליטנית מוכרת באזבו־ג׳ובן. לפי הסטורי של Omer In Japan יש שם פיצה קינוח עם נוטלה שלא מופיעה בתפריט, ומבקשים אותה מהמלצרית.",
+        "recommend": [
+          "לבקש את הפיצה עם הנוטלה.",
+          "יש כמה סניפים באזבו־ג׳ובן, לבדוק לאיזה הולכים."
+        ],
+        "important": [
+          "את הפיצה עם הנוטלה לא מצאתי בתפריט באינטרנט, רק בהמלצה.",
+          "מיקום משוער. סניפים: 2-20-12 ו־3-3-13 Azabujuban.",
+          "שעות (Time Out, אולי לא מעודכן): 12:00–14:30 ו־18:00–22:00."
+        ],
+        "links": [
+          {
+            "label": "Time Out",
+            "url": "https://www.timeout.com/tokyo/restaurants/savoy-azabu-juban"
+          },
+          {
+            "label": "Tabelog",
+            "url": "https://tabelog.com/en/tokyo/A1307/A130702/13155593/"
+          }
+        ],
+        "verified": false,
+        "activities": [
+          {
+            "name": "פיצה, ולקינוח הפיצה עם הנוטלה",
+            "required": true,
+            "note": "המלצה מאינסטגרם."
+          }
+        ],
+        "duration": {
+          "min": "כשעה וחצי",
+          "recommended": "כשעה וחצי"
+        },
+        "bestTime": "ערב, או צהריים בימים שפתוח",
+        "clothing": [],
+        "expect": {
+          "crowds": "יש תור בשעות העומס."
+        },
+        "weatherAlt": "מקום סגור, מתאים גם בגשם."
+      }
     }
   ],
   "days": [
@@ -6550,6 +6709,7 @@
         "takeshita",
         "omotesando",
         "shibuya-parco",
+        "jikasei-mensho",
         "shibuya-crossing"
       ],
       "mode": "walking",
@@ -6557,7 +6717,8 @@
       "from": "JR Yamanote משינג׳וקו להראג׳וקו, 4 דקות",
       "summary": "מתחילים במקדש מייג׳י ביער, יורדים לרחוב Takeshita, הולכים בשדרות Omotesando ובסמטאות של Ura-Harajuku, ומסיימים בשיבויה: Nintendo ו־Pokémon Center ב־Parco, ואז הצומת.",
       "tips": [
-        "בסוף שבוע Takeshita צפוף מאוד. ביום חול נעים יותר."
+        "בסוף שבוע Takeshita צפוף מאוד. ביום חול נעים יותר.",
+        "ארוחה: ראמן ב־Jikasei MENSHO בקומת המרתף של PARCO (המלצה)."
       ],
       "rec": true,
       "recNote": "עדיף ביום חול"
@@ -6764,12 +6925,16 @@
       "stops": [
         "nakameguro",
         "daikanyama",
-        "ebisu"
+        "ebisu",
+        "shodai"
       ],
       "mode": "walking",
       "time": "חצי יום",
       "from": "קו Hibiya לנאקה־מגורו",
-      "summary": "הליכה לאורך התעלה בנאקה־מגורו, עלייה לדאיקניאמה ול־T-Site, וארוחת ערב באביסו."
+      "summary": "הליכה לאורך התעלה בנאקה־מגורו, עלייה לדאיקניאמה ול־T-Site, וארוחת ערב באביסו.",
+      "tips": [
+        "בערב: קארי אודון עם קרם ב־Shodai באביסו (המלצה)."
+      ]
     },
     {
       "id": "r-shibamata",

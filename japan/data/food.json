@@ -1,1 +1,34 @@
-{"areas": {}}
+{
+  "areas": {
+    "tokyo": [
+      {
+        "name": "Jikasei MENSHO",
+        "type": "ראמן",
+        "why": "המלצה חמה: ״חובה חובה חובה״, גם עם תור",
+        "near": "Shibuya PARCO, קומה B1",
+        "query": "Jikasei MENSHO Shibuya PARCO"
+      },
+      {
+        "name": "Shodai",
+        "type": "קארי אודון עם קרם",
+        "why": "המנה המפורסמת עם ענן קרם תפוחי אדמה",
+        "near": "אביסו, 5 דקות מהתחנה",
+        "query": "Shusai Soba Shodai Ebisu"
+      },
+      {
+        "name": "Savoy",
+        "type": "פיצה נפוליטנית",
+        "why": "לבקש מהמלצרית את הפיצה עם הנוטלה (לא בתפריט)",
+        "near": "אזבו־ג׳ובן",
+        "query": "SAVOY Azabujuban"
+      },
+      {
+        "name": "Cremia",
+        "type": "גלידה רכה",
+        "why": "גלידה עם הרבה שמנת בגביע וופל דק. נמכרת בהרבה בתי קפה ודוכנים, מחפשים את השלט CREMIA",
+        "near": "בכל מקום",
+        "query": "Cremia soft serve Shinjuku"
+      }
+    ]
+  }
+}
