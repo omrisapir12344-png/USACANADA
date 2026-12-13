@@ -1,5 +1,5 @@
 /* Service worker – יומן מסע 2027 */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data';
 const TILES = 'osm-tiles';

@@ -125,9 +125,11 @@
   /* ---------- shared blocks ---------- */
   const topnav = (back, title) => `<div class="topnav">${back ? `<a class="round" href="${back}" aria-label="חזרה">${I('back')}</a>` : `<a class="brandmark" href="#/journey">${esc(D.meta.brand || D.meta.title)}</a>`}${title ? `<span class="brandmark">${esc(title)}</span>` : ''}<a class="round" href="#/more" aria-label="עוד">${I('menu')}</a></div>`;
   const pagehead = (kicker, title, back) => `<header class="pagehead">${back ? `<a class="backlink" href="${back}">${I('back')} חזרה</a>` : ''}<div class="kicker">${esc(kicker)}</div><h1>${esc(title)}</h1></header>`;
+  const cdTxt = (date) => { const n = daysTo(date); return n > 0 ? String(n) : n === 0 ? 'היום' : 'פתוח'; };
+  const cdSub = (date) => daysTo(date) > 0 ? 'ימים' : '';
   function datedItems() {
     const dn = done(), out = [];
-    D.tasks.forEach(t => { if (!dn[t.id] && t.status !== 'done' && (t.opens || t.due)) out.push({ id: t.id, title: t.title, date: t.opens || t.due, sub: t.opens ? `נפתח ${dm(t.opens)} · ${t.opens.split('T')[1] || ''} שעון ישראל` : `עד ${fFull(t.due)}`, url: t.url }); });
+    D.tasks.forEach(t => { if (!dn[t.id] && t.status !== 'done' && (t.opens || t.due)) { const live = t.opens && daysTo(t.opens) <= 0; out.push({ id: t.id, title: t.title, date: t.opens || t.due, live, sub: live ? `ההזמנה פתוחה מאז ${dm(t.opens)} · לסמן כשהוזמן` : t.opens ? `נפתח ${dm(t.opens)} · ${t.opens.split('T')[1] || ''} שעון ישראל` : `עד ${fFull(t.due)}`, url: t.url }); } });
     return out.sort((a, b) => toDate(a.date) - toDate(b.date));
   }
   function attrRow(a) {
@@ -136,7 +138,7 @@
       <div class="s"><b>${bookingLabel(a.booking)}</b>${a.opens ? ` · נפתח ${dm(a.opens)}` : ''}${a.date ? ' · ' + esc(fDay(a.date)) : ''}</div>
       ${a.notes ? `<div class="s">${esc(a.notes)}</div>` : ''}
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px">${a.url ? `<a class="link" href="${esc(a.url)}" target="_blank" rel="noopener">להזמנה / אתר רשמי ›</a>` : ''}${p ? `<a class="link" href="#/point/${p.id}">${esc(p.name)} ›</a>` : ''}</div></div>
-      ${a.opens ? `<div class="dd"><b class="num" style="color:var(--alert)">${daysTo(a.opens)}</b><span>ימים</span></div>` : pill(a.status, a.status === 'option' && p?.suggestion ? 'הצעה' : undefined)}</div>`;
+      ${a.opens ? `<div class="dd"><b class="num ${daysTo(a.opens) > 0 ? '' : 'w'}" style="color:var(--alert)">${cdTxt(a.opens)}</b><span>${cdSub(a.opens)}</span></div>` : pill(a.status, a.status === 'option' && p?.suggestion ? 'הצעה' : undefined)}</div>`;
   }
 
   /* ---------- views ---------- */
@@ -154,8 +156,8 @@
       <div class="stats"><div><b class="num">${Math.max(0, daysTo(D.meta.start))}</b><span>ימים לטיסה</span></div><div><b>${D.regions.length}</b><span>אזורים</span></div>${km ? `<div><b class="num">${km.toLocaleString('en-US')}</b><span>ק״מ ברכב</span></div>` : `<div><b class="num">${totalNights}</b><span>לילות</span></div>`}</div>
       <div class="body">
         <div class="h2"><small>מה עכשיו</small>הצעד הבא</div>
-        ${n1 ? `<a class="now" href="#/tasks"><div class="cd"><b class="num">${daysTo(n1.date)}</b><span>ימים</span></div><div><div class="t">${esc(n1.title)}</div><div class="s">${esc(n1.sub)}</div></div><span class="go">לפרטים</span></a>` : ''}
-        ${n2 ? `<a class="mini" href="#/tasks"><span class="cd2 num">${daysTo(n2.date)}</span><div><div class="t">${esc(n2.title)}</div><div class="s">${esc(n2.sub)}</div></div></a>` : ''}
+        ${n1 ? `<a class="now" href="#/tasks"><div class="cd"><b class="num ${daysTo(n1.date) > 0 ? '' : 'w'}">${cdTxt(n1.date)}</b><span>${cdSub(n1.date)}</span></div><div><div class="t">${esc(n1.title)}</div><div class="s">${esc(n1.sub)}</div></div><span class="go">לפרטים</span></a>` : ''}
+        ${n2 ? `<a class="mini" href="#/tasks"><span class="cd2 num ${daysTo(n2.date) > 0 ? '' : 'w'}">${cdTxt(n2.date)}</span><div><div class="t">${esc(n2.title)}</div><div class="s">${esc(n2.sub)}</div></div></a>` : ''}
         <div class="h2"><small>המסלול</small>${D.regions.length} פרקים</div>
         <div class="chapters">${D.regions.map((r, i) => { const n = nights(r.from, r.to); return `<div class="chap"><div class="rail"><span class="dot">${i + 1}</span><span class="ln"></span></div><div class="g">
           <a class="rcard" href="#/region/${r.id}"><span class="ph" style="${bg(regionImg(r))}"></span><div><b>${esc(r.name)}</b><div class="s"><span class="num">${dm(r.from)}–${dm(r.to)}</span> · ${n} ${n === 1 ? 'לילה' : 'לילות'}</div>${r.lodgingStatus === 'booked' ? pill('booked', 'הוזמן') : r.lodgingStatus === 'toclose' ? pill('toclose', 'לינה לסגור') : pill('option', 'לינה באופציה')}</div></a>
@@ -421,7 +423,7 @@
     const t = today(), first = toDate(D.days[0].date);
     return `${pagehead(`${D.days.length} ימים · ${dm(D.days[0].date)}–${dm(D.days[D.days.length - 1].date)}`, 'הימים')}
       ${dayStrip(null)}
-      <div class="body" style="padding-top:4px">${t < first ? `<p class="small muted" style="margin:0 2px 8px">בזמן הטיול, הלשונית הזו תיפתח ישר על היום של אותו יום.</p>` : ''}
+      <div class="body dlist" style="padding-top:4px">${t < first ? `<p class="small muted" style="margin:0 2px 8px">בזמן הטיול, הלשונית הזו תיפתח ישר על היום של אותו יום.</p>` : ''}
       ${D.days.filter(d => !d.region).length && !D.days[0].region ? dayCard(D.days[0]) : ''}
       ${D.regions.map(r => { const n = nights(r.from, r.to), h = D.hotels.find(x => x.id === (D.days.find(d => d.region === r.id) || {}).lodging); return `<div class="rhx"><b>${esc(r.name)}</b><span><span class="num">${dm(r.from)}–${dm(r.to)}</span> · ${n} ${n === 1 ? 'לילה' : 'לילות'}${h ? `<br>${esc(h.name)}` : ''}</span></div>${D.days.filter(d => d.region === r.id).map(dayCard).join('')}`; }).join('')}
       ${D.days.filter((d, i) => !d.region && i > 0).map(dayCard).join('')}</div>`;
@@ -574,7 +576,7 @@
           ${warn ? `<div class="q"><span class="ic qr">⚠️</span><div><b>שימו לב</b>${esc(warn)}</div></div>` : ''}
         </div>
         ${statusOf(p) ? `<p style="margin:0 2px 12px">${statusOf(p)} <span class="small muted">${p.suggestion ? 'לא חלק מהתוכנית. רעיון לאזור.' : 'לא חובה. לפי זמן ומזג אוויר.'}</span></p>` : ''}
-        ${at.map(a => `<a class="book ${a.booking === 'required' ? '' : 'soft'}" href="${esc(a.url || '#/tasks')}" ${a.url ? 'target="_blank" rel="noopener"' : ''}>${a.opens ? `<div class="bx"><b class="num">${daysTo(a.opens)}</b><span>ימים</span></div>` : `<div class="bx">${I('ticket')}</div>`}<div><div class="t">${esc(a.name)}: ${bookingLabel(a.booking)}</div><div class="s">${a.opens ? `נפתח ${fFull(a.opens)} · ${esc(a.opensNote || '')}` : esc(a.notes || '')}${a.url ? ' ›' : ''}</div></div></a>`).join('')}
+        ${at.map(a => `<a class="book ${a.booking === 'required' ? '' : 'soft'}" href="${esc(a.url || '#/tasks')}" ${a.url ? 'target="_blank" rel="noopener"' : ''}>${a.opens ? `<div class="bx"><b class="num ${daysTo(a.opens) > 0 ? '' : 'w'}">${cdTxt(a.opens)}</b><span>${cdSub(a.opens)}</span></div>` : `<div class="bx">${I('ticket')}</div>`}<div><div class="t">${esc(a.name)}: ${bookingLabel(a.booking)}</div><div class="s">${a.opens ? `נפתח ${fFull(a.opens)} · ${esc(a.opensNote || '')}` : esc(a.notes || '')}${a.url ? ' ›' : ''}</div></div></a>`).join('')}
         <div class="ptabs" role="tablist">${tabs.map(([k, l], i) => `<button role="tab" data-ptab="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
         ${tabs.map(([k, , h], i) => `<div class="ppane" data-pane="${k}" ${i ? 'hidden' : ''}>${h}</div>`).join('')}
       </div>`;

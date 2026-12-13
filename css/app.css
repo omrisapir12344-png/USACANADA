@@ -565,3 +565,20 @@ body.noscroll { overflow: hidden; }
 .pv b { color: var(--ink); font-size: 14.5px; display: block; }
 details.sect > summary { cursor: pointer; list-style: none; } details.sect > summary::-webkit-details-marker { display: none; }
 button.link { background: none; border: 0; padding: 0; color: var(--blue); font: inherit; cursor: pointer; }
+
+/* ---------- desktop: keep everything on the content column ---------- */
+@media (min-width: 900px) {
+  .dstrip { max-width: 880px; margin: 0 auto; flex-wrap: wrap; justify-content: center; overflow: visible; }
+  .actsx { padding-inline: max(12px, calc((100% - 856px) / 2)); }
+  .tabbar { padding-inline: max(env(safe-area-inset-left), calc((100% - 720px) / 2)); }
+  .dlist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+  .dlist > p, .dlist > .rhx { grid-column: 1 / -1; }
+  .dlist > .rhx { margin-top: 10px; }
+  .dlist .dcard { flex-direction: column; margin: 0; }
+  .dlist .dcard .im { width: 100%; height: 170px; }
+  .dlist .dcard.transit { grid-column: 1 / -1; flex-direction: row; }
+  .dlist .dcard.transit .im { width: 96px; height: auto; }
+  .dlist .dcard .bd { padding: 12px 14px 14px; }
+}
+
+.cd b.w, .mini .cd2.w, .dd b.w, .bx b.w { font-size: 16px; }

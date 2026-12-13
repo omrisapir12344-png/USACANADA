@@ -1,5 +1,5 @@
 /* Service worker – יפן 2027 (own caches, so it doesn't touch the USA site) */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `jp-shell-${VERSION}`;
 const DATA = 'jp-data';
 const TILES = 'osm-tiles';
