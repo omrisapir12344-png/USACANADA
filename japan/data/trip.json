@@ -5,7 +5,7 @@
     "start": "2027-01-20",
     "end": "2027-02-04",
     "version": 1,
-    "updated": "2026-11-28",
+    "updated": "2026-12-18",
     "travelers": 2,
     "note": "אין בקובץ מספרי הזמנה, פרטי דרכון, שמות נוסעים או אמצעי תשלום – בכוונה.",
     "googleMyMapsEmbed": null,
@@ -5627,8 +5627,8 @@
       "points": [],
       "lodging": "sendai",
       "summary": "יום פנוי. המסלולים המומלצים שעוד לא עשיתם מופיעים כאן, וכל המסלולים בעמוד האזור.",
-      "estTime": "חצי יום",
-      "planRoute": "s-yamadera"
+      "estTime": "חצי יום עד יום",
+      "planRoute": "s-matsushima"
     },
     {
       "date": "2027-01-23",
@@ -5650,8 +5650,8 @@
       "points": [],
       "lodging": "sendai",
       "summary": "יום פנוי. המסלולים המומלצים שעוד לא עשיתם מופיעים כאן, וכל המסלולים בעמוד האזור.",
-      "estTime": "חצי יום עד יום",
-      "planRoute": "s-matsushima"
+      "estTime": "חצי יום",
+      "planRoute": "s-yamadera"
     },
     {
       "date": "2027-01-25",
@@ -6819,7 +6819,7 @@
       "name": "שיט במפרץ מצושימה",
       "region": "sendai",
       "point": "matsushima",
-      "date": "2027-01-24",
+      "date": "2027-01-22",
       "booking": "none",
       "status": "planning",
       "url": "https://www.matsushima.or.jp/en/platform/",
