@@ -2179,7 +2179,7 @@
       "imageMatch": [
         "teamlab"
       ],
-      "summary": "אם עוד לא הייתם. כרטיסים לשעה מסוימת, מראש.",
+      "summary": "כבר הייתם, נשמר כאופציה בלבד. כרטיסים לשעה מסוימת, מראש.",
       "days": [],
       "guide": {
         "verified": false,
@@ -2271,7 +2271,7 @@
       "imageMatch": [
         "teamlab"
       ],
-      "summary": "אם הייתם ב־Planets או במיקום הישן ב־Odaiba. כרטיסים מראש.",
+      "summary": "כבר הייתם ב־teamLab, נשמר כאופציה בלבד. כרטיסים מראש.",
       "days": [],
       "guide": {
         "verified": false,
@@ -5417,6 +5417,1211 @@
         },
         "weatherAlt": "מקום סגור, מתאים גם בגשם."
       }
+    },
+    {
+      "id": "ueno-zoo",
+      "name": "גן החיות של אואנו",
+      "nameEn": "Ueno Zoo",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7166,
+      "lng": 139.7713,
+      "approx": true,
+      "optional": true,
+      "sub": "אואנו",
+      "visit": "שעתיים–3 שעות",
+      "see": "גן החיות הוותיק בפארק אואנו",
+      "imageQuery": "Ueno Zoo",
+      "imageMatch": [
+        "ueno"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "גן החיות הוותיק בפארק אואנו. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעתיים–3 שעות"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "yoyogi-park",
+      "name": "פארק יויוגי",
+      "nameEn": "Yoyogi Park",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.6717,
+      "lng": 139.6949,
+      "approx": true,
+      "optional": true,
+      "sub": "הראג׳וקו / שיבויה",
+      "visit": "שעה–שעתיים",
+      "see": "פארק גדול ליד מקדש מייג׳י, טוב להליכה רגועה",
+      "imageQuery": "Yoyogi Park",
+      "imageMatch": [
+        "yoyogi"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "פארק גדול ליד מקדש מייג׳י, טוב להליכה רגועה. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה–שעתיים"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "suga-jinja",
+      "name": "מקדש Suga Jinja",
+      "nameEn": "Suga Jinja Shrine Yotsuya",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6853,
+      "lng": 139.7228,
+      "approx": true,
+      "optional": true,
+      "sub": "יוצויה",
+      "visit": "20–30 דק׳",
+      "see": "מקדש קטן עם מדרגות מפורסמות מהסרט Your Name",
+      "imageQuery": "Suga Jinja Shrine Yotsuya",
+      "imageMatch": [
+        "suga"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מקדש קטן עם מדרגות מפורסמות מהסרט Your Name. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "20–30 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "toyokawa-inari-tokyo",
+      "name": "Toyokawa Inari Tokyo Betsuin",
+      "nameEn": "Toyokawa Inari Tokyo Betsuin Akasaka",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6745,
+      "lng": 139.73,
+      "approx": true,
+      "optional": true,
+      "sub": "אקסאקה",
+      "visit": "30–45 דק׳",
+      "see": "מקדש עם פסלי שועלים רבים בלב אקסאקה",
+      "imageQuery": "Toyokawa Inari Tokyo Betsuin Akasaka",
+      "imageMatch": [
+        "toyokawa"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מקדש עם פסלי שועלים רבים בלב אקסאקה. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "30–45 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "kameido-tenjinja",
+      "name": "מקדש Kameido Tenjinja",
+      "nameEn": "Kameido Tenjinja Shrine",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7027,
+      "lng": 139.8206,
+      "approx": true,
+      "optional": true,
+      "sub": "קמיידו",
+      "visit": "30–45 דק׳",
+      "see": "מקדש עם גשרים אדומים מעל בריכות, ליד הסקייטרי",
+      "imageQuery": "Kameido Tenjinja Shrine",
+      "imageMatch": [
+        "kameido"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מקדש עם גשרים אדומים מעל בריכות, ליד הסקייטרי. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "30–45 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "atago-shrine",
+      "name": "מקדש Atago",
+      "nameEn": "Atago Shrine Tokyo",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.665,
+      "lng": 139.7485,
+      "approx": true,
+      "optional": true,
+      "sub": "מינאטו",
+      "visit": "30–45 דק׳",
+      "see": "מקדש על גבעה עם מדרגות תלולות, ליד מגדל טוקיו",
+      "imageQuery": "Atago Shrine Tokyo",
+      "imageMatch": [
+        "atago"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מקדש על גבעה עם מדרגות תלולות, ליד מגדל טוקיו. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "30–45 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "hie-shrine",
+      "name": "מקדש Hie",
+      "nameEn": "Hie Shrine Tokyo",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6746,
+      "lng": 139.7393,
+      "approx": true,
+      "optional": true,
+      "sub": "אקסאקה",
+      "visit": "30–45 דק׳",
+      "see": "מקדש עם שערי טורי אדומים בין גורדי שחקים",
+      "imageQuery": "Hie Shrine Tokyo",
+      "imageMatch": [
+        "hie"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מקדש עם שערי טורי אדומים בין גורדי שחקים. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "30–45 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "tsurugaoka-hachimangu",
+      "name": "מקדש Tsurugaoka Hachimangu",
+      "nameEn": "Tsurugaoka Hachimangu Kamakura",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.326,
+      "lng": 139.5564,
+      "approx": true,
+      "optional": true,
+      "sub": "קמקורה",
+      "visit": "שעה",
+      "see": "המקדש המרכזי של קמקורה, בסוף שדרת הקניות",
+      "imageQuery": "Tsurugaoka Hachimangu Kamakura",
+      "imageMatch": [
+        "tsurugaoka"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "המקדש המרכזי של קמקורה, בסוף שדרת הקניות. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "kotoku-in",
+      "name": "Kotoku-in, הבודהה הגדול",
+      "nameEn": "Kotoku-in Great Buddha Kamakura",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.3167,
+      "lng": 139.5358,
+      "approx": true,
+      "optional": true,
+      "sub": "קמקורה",
+      "visit": "45 דק׳–שעה",
+      "see": "פסל הבודהה הגדול של קמקורה תחת כיפת השמיים",
+      "imageQuery": "Kotoku-in Great Buddha Kamakura",
+      "imageMatch": [
+        "kotoku"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "פסל הבודהה הגדול של קמקורה תחת כיפת השמיים. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "45 דק׳–שעה"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "hasedera-kamakura",
+      "name": "מקדש Hase-dera",
+      "nameEn": "Hasedera Temple Kamakura",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.3125,
+      "lng": 139.5329,
+      "approx": true,
+      "optional": true,
+      "sub": "קמקורה",
+      "visit": "שעה",
+      "see": "מקדש על גבעה עם נוף לים ופסלי ג׳יזו",
+      "imageQuery": "Hasedera Temple Kamakura",
+      "imageMatch": [
+        "hasedera"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מקדש על גבעה עם נוף לים ופסלי ג׳יזו. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "enoshima-shrine",
+      "name": "מקדש Enoshima",
+      "nameEn": "Enoshima Shrine",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.2996,
+      "lng": 139.4798,
+      "approx": true,
+      "optional": true,
+      "sub": "אנושימה, ליד קמקורה",
+      "visit": "שעה–שעתיים",
+      "see": "מקדש על אי אנושימה, אפשר לשלב עם קמקורה ביום ארוך",
+      "imageQuery": "Enoshima Shrine",
+      "imageMatch": [
+        "enoshima"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מקדש על אי אנושימה, אפשר לשלב עם קמקורה ביום ארוך. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה–שעתיים"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "sugamo-jizo-dori",
+      "name": "רחוב Sugamo Jizo Dori",
+      "nameEn": "Sugamo Jizo Dori Shopping Street",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7335,
+      "lng": 139.7395,
+      "approx": true,
+      "optional": true,
+      "sub": "סוגאמו",
+      "visit": "שעה",
+      "see": "רחוב קניות מקומי ורגוע, הרחק מההמונים",
+      "imageQuery": "Sugamo Jizo Dori Shopping Street",
+      "imageMatch": [
+        "sugamo"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "רחוב קניות מקומי ורגוע, הרחק מההמונים. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "ueno-park",
+      "name": "פארק אואנו",
+      "nameEn": "Ueno Park Tokyo",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.7148,
+      "lng": 139.7732,
+      "approx": true,
+      "optional": true,
+      "sub": "אואנו",
+      "visit": "שעה–שעתיים",
+      "see": "פארק עם מוזיאונים, מקדשים ובריכת שינובאזו",
+      "imageQuery": "Ueno Park Tokyo",
+      "imageMatch": [
+        "ueno"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "פארק עם מוזיאונים, מקדשים ובריכת שינובאזו. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה–שעתיים"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "kaminarimon",
+      "name": "שער Kaminarimon",
+      "nameEn": "Kaminarimon Gate Asakusa",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.711,
+      "lng": 139.7964,
+      "approx": true,
+      "optional": true,
+      "sub": "אסאקוסה",
+      "visit": "15–30 דק׳",
+      "see": "שער הפנס הענק בכניסה לסנסוג׳י",
+      "imageQuery": "Kaminarimon Gate Asakusa",
+      "imageMatch": [
+        "kaminarimon"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "שער הפנס הענק בכניסה לסנסוג׳י. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "15–30 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "nakamise-dori",
+      "name": "רחוב Nakamise-dori",
+      "nameEn": "Nakamise-dori Street Asakusa",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7118,
+      "lng": 139.7964,
+      "approx": true,
+      "optional": true,
+      "sub": "אסאקוסה",
+      "visit": "30–45 דק׳",
+      "see": "רחוב החנויות והמזכרות בדרך לסנסוג׳י",
+      "imageQuery": "Nakamise-dori Street Asakusa",
+      "imageMatch": [
+        "nakamise"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "רחוב החנויות והמזכרות בדרך לסנסוג׳י. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "30–45 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "asakusa-culture-center",
+      "name": "מרכז התרבות של אסאקוסה",
+      "nameEn": "Asakusa Culture Tourist Information Center",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.7105,
+      "lng": 139.7963,
+      "approx": true,
+      "optional": true,
+      "sub": "אסאקוסה",
+      "visit": "20–30 דק׳",
+      "see": "בניין עם מרפסת תצפית חינמית מול סנסוג׳י",
+      "imageQuery": "Asakusa Culture Tourist Information Center",
+      "imageMatch": [
+        "asakusa"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "בניין עם מרפסת תצפית חינמית מול סנסוג׳י. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "20–30 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "imperial-palace",
+      "name": "הארמון הקיסרי",
+      "nameEn": "Imperial Palace Tokyo",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6852,
+      "lng": 139.7528,
+      "approx": true,
+      "optional": true,
+      "sub": "מרונואוצ׳י",
+      "visit": "שעה–שעתיים",
+      "see": "הגנים המזרחיים והחפירים של הארמון הקיסרי",
+      "imageQuery": "Imperial Palace Tokyo",
+      "imageMatch": [
+        "imperial"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "הגנים המזרחיים והחפירים של הארמון הקיסרי. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה–שעתיים"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "national-art-center",
+      "name": "המרכז הלאומי לאמנות",
+      "nameEn": "National Art Center Tokyo Roppongi",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6653,
+      "lng": 139.7264,
+      "approx": true,
+      "optional": true,
+      "sub": "רופונגי",
+      "visit": "שעה–שעתיים",
+      "see": "מוזיאון תערוכות גדול בבניין גלי מזכוכית",
+      "imageQuery": "National Art Center Tokyo Roppongi",
+      "imageMatch": [
+        "national"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מוזיאון תערוכות גדול בבניין גלי מזכוכית. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה–שעתיים"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "hanazono-shrine",
+      "name": "מקדש Hanazono",
+      "nameEn": "Hanazono Shrine Shinjuku",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6938,
+      "lng": 139.7053,
+      "approx": true,
+      "optional": true,
+      "sub": "שינג׳וקו, ליד המלון",
+      "visit": "20–30 דק׳",
+      "see": "מקדש שקט בלב שינג׳וקו, דקות מהמלון",
+      "imageQuery": "Hanazono Shrine Shinjuku",
+      "imageMatch": [
+        "hanazono"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מקדש שקט בלב שינג׳וקו, דקות מהמלון. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "20–30 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "inokashira-zoo",
+      "name": "גן החיות של פארק Inokashira",
+      "nameEn": "Inokashira Park Zoo Kichijoji",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6995,
+      "lng": 139.57,
+      "approx": true,
+      "optional": true,
+      "sub": "קיצ׳יג׳וג׳י",
+      "visit": "שעה–שעתיים",
+      "see": "גן חיות קטן בתוך פארק אינוקשירה",
+      "imageQuery": "Inokashira Park Zoo Kichijoji",
+      "imageMatch": [
+        "inokashira"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "גן חיות קטן בתוך פארק אינוקשירה. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה–שעתיים"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "shibuya-109",
+      "name": "Shibuya 109",
+      "nameEn": "Shibuya 109",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6595,
+      "lng": 139.6986,
+      "approx": true,
+      "optional": true,
+      "sub": "שיבויה",
+      "visit": "30–45 דק׳",
+      "see": "בניין האופנה המפורסם מעל צומת שיבויה",
+      "imageQuery": "Shibuya 109",
+      "imageMatch": [
+        "shibuya"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "בניין האופנה המפורסם מעל צומת שיבויה. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "30–45 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "shibuya-center-gai",
+      "name": "Shibuya Center-Gai",
+      "nameEn": "Shibuya Center-Gai",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6599,
+      "lng": 139.6988,
+      "approx": true,
+      "optional": true,
+      "sub": "שיבויה",
+      "visit": "30–45 דק׳",
+      "see": "רחוב הבילויים והחנויות של שיבויה",
+      "imageQuery": "Shibuya Center-Gai",
+      "imageMatch": [
+        "shibuya"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "רחוב הבילויים והחנויות של שיבויה. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "30–45 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "tokyu-plaza-harajuku",
+      "name": "Tokyu Plaza Omotesando Harajuku",
+      "nameEn": "Tokyu Plaza Omotesando Harajuku",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6689,
+      "lng": 139.7062,
+      "approx": true,
+      "optional": true,
+      "sub": "הראג׳וקו",
+      "visit": "30–45 דק׳",
+      "see": "בניין עם כניסת מראות מפורסמת וגג ירוק",
+      "imageQuery": "Tokyu Plaza Omotesando Harajuku",
+      "imageMatch": [
+        "tokyu"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "בניין עם כניסת מראות מפורסמת וגג ירוק. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "30–45 דק׳"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "shibuya-sky",
+      "name": "Shibuya SKY",
+      "nameEn": "Shibuya SKY Scramble Square",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.6585,
+      "lng": 139.7019,
+      "approx": true,
+      "optional": true,
+      "sub": "שיבויה",
+      "visit": "שעה",
+      "see": "תצפית גג מעל צומת שיבויה. כבר הייתם",
+      "imageQuery": "Shibuya SKY Scramble Square",
+      "imageMatch": [
+        "shibuya"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "תצפית גג מעל צומת שיבויה. כבר הייתם. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      },
+      "summary": "כבר הייתם, נשמר כאופציה בלבד."
+    },
+    {
+      "id": "national-museum-western-art",
+      "name": "המוזיאון הלאומי לאמנות מערבית",
+      "nameEn": "National Museum of Western Art Ueno",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.7154,
+      "lng": 139.7758,
+      "approx": true,
+      "optional": true,
+      "sub": "אואנו",
+      "visit": "שעה–שעתיים",
+      "see": "מוזיאון לאמנות מערבית בבניין של לה קורבוזיה",
+      "imageQuery": "National Museum of Western Art Ueno",
+      "imageMatch": [
+        "national"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מוזיאון לאמנות מערבית בבניין של לה קורבוזיה. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה–שעתיים"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "don-quijote-shinjuku",
+      "name": "Don Quijote שינג׳וקו",
+      "nameEn": "Don Quijote Shinjuku Kabukicho",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.6943,
+      "lng": 139.7029,
+      "approx": true,
+      "optional": true,
+      "sub": "קבוקיצ׳ו, שינג׳וקו",
+      "visit": "45 דק׳–שעה",
+      "see": "חנות הענק של דון קיחוטה ליד המלון",
+      "imageQuery": "Don Quijote Shinjuku Kabukicho",
+      "imageMatch": [
+        "don"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "חנות הענק של דון קיחוטה ליד המלון. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "45 דק׳–שעה"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "yasukuni-shrine",
+      "name": "מקדש Yasukuni",
+      "nameEn": "Yasukuni Shrine Tokyo",
+      "region": "tokyo",
+      "kind": "attraction",
+      "lat": 35.694,
+      "lng": 139.7439,
+      "approx": true,
+      "optional": true,
+      "sub": "צ׳יודה",
+      "visit": "45 דק׳–שעה",
+      "see": "מקדש שנוי במחלוקת עם מוזיאון מלחמה צמוד",
+      "imageQuery": "Yasukuni Shrine Tokyo",
+      "imageMatch": [
+        "yasukuni"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מקדש שנוי במחלוקת עם מוזיאון מלחמה צמוד. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "45 דק׳–שעה"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
+    },
+    {
+      "id": "tokyo-skytree",
+      "name": "Tokyo Skytree",
+      "nameEn": "Tokyo Skytree",
+      "region": "tokyo",
+      "kind": "viewpoint",
+      "lat": 35.7101,
+      "lng": 139.8107,
+      "approx": true,
+      "optional": true,
+      "sub": "סומידה",
+      "visit": "שעה–שעתיים",
+      "see": "מגדל התצפית הגבוה ביפן",
+      "imageQuery": "Tokyo Skytree",
+      "imageMatch": [
+        "tokyo"
+      ],
+      "days": [],
+      "guide": {
+        "verified": false,
+        "overview": "מגדל התצפית הגבוה ביפן. נוסף ממפת ההמלצות Omer In Japan.",
+        "recommend": [],
+        "where": [],
+        "activities": [],
+        "duration": {
+          "min": "",
+          "recommended": "שעה–שעתיים"
+        },
+        "distances": [],
+        "clothing": [
+          "מעיל, בערך 2°–10° בסוף ינואר",
+          "נעליים נוחות להליכה"
+        ],
+        "expect": {
+          "crowds": "",
+          "tips": ""
+        },
+        "bestTime": "",
+        "important": [],
+        "weatherAlt": "",
+        "links": []
+      }
     }
   ],
   "days": [
@@ -6068,8 +7273,8 @@
       "title": "יום חופשי בטוקיו",
       "points": [],
       "lodging": "tokyo",
-      "summary": "יום טוקיו גמיש בשכונות, בלי תוכנית נעולה: שימוקיטזאווה לוינטג׳ וקפה, קיצ׳יג׳וג׳י ופארק אינוקשירה, או יאנאקה השקטה. מחליטים במקום לפי מזג האוויר והאנרגיה.",
-      "notes": "יום שני: הרבה מוזיאונים סגורים, אז עדיף יום שכונות. teamLab אפשרי רק אם מזמינים מראש.",
+      "summary": "יום טוקיו גמיש בשכונות, בלי תוכנית נעולה: שימוקיטזאווה לוינטג׳ וקפה, קיצ׳יג׳וג׳י ופארק אינוקשירה, או יאנאקה השקטה. מחליטים במקום לפי מזג האוויר והאנרגיה. אופציה נוספת: טיול יום לקמקורה (Tsurugaoka Hachimangu, הבודהה הגדול ב־Kotoku-in ו־Hase-dera), כשעה ברכבת משינג׳וקו.",
+      "notes": "יום שני: הרבה מוזיאונים סגורים, אז עדיף יום שכונות. teamLab אפשרי רק אם מזמינים מראש. קמקורה היא חלופה ליום בהיר עם אנרגיה, לא מחליפה את ברירת המחדל של שימוקיטזאווה.",
       "planRoute": "r-setagaya"
     },
     {
