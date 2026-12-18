@@ -131,7 +131,7 @@
       "arrive": "שינקנסן יאמגאטה מקמינויאמה אונסן ישר לטוקיו.",
       "lodging": "Shinjuku Prince Hotel, ליד תחנת שינג׳וקו. 6 לילות, משלמים במלון.",
       "lodgingStatus": "booked",
-      "summary": "פעם שלישית בטוקיו: לכל יום פנוי יש מסלול מתוכנן, ואפשר להחליף מתוך 16 מסלולים. PokéPark KANTO ב־1.2 קבוע, ואאוטלט Gotemba ליד פוג׳י ב־2.2.",
+      "summary": "פעם שלישית בטוקיו: לכל יום פנוי יש מסלול מתוכנן, ואפשר להחליף מתוך 16 מסלולים. ב־1.2 יום טוקיו גמיש בשכונות, ואאוטלט Gotemba ליד פוג׳י ב־2.2.",
       "clothing": {
         "summary": "קר ויבש, בערך 2°–10°.",
         "bring": [
@@ -140,7 +140,6 @@
         ]
       },
       "beforeYouGo": [
-        "כרטיסים ל־PokéPark KANTO (חובה)",
         "אוטובוס ל־Gotemba (להזמין מראש)",
         "במסלולים שבחרתם: teamLab, ג׳יבלי או Pokémon Café מזמינים מראש",
         "תשלום במלון בהגעה"
@@ -2093,111 +2092,6 @@
         "links": []
       },
       "days": []
-    },
-    {
-      "id": "pokepark",
-      "name": "PokéPark KANTO",
-      "nameEn": "PokéPark KANTO Yomiuriland",
-      "region": "tokyo",
-      "kind": "attraction",
-      "lat": 35.6253,
-      "lng": 139.518,
-      "approx": true,
-      "sub": "Yomiuriland, כ־25 דקות מתחנת שינג׳וקו",
-      "visit": "יום",
-      "see": "פארק פוקימון שנפתח בפברואר 2026 בתוך Yomiuriland, עם מאות פוקימונים ביער ובעיירה",
-      "imageQuery": "Yomiuriland",
-      "imageMatch": [
-        "yomiuriland"
-      ],
-      "guide": {
-        "verified": false,
-        "overview": "PokéPark KANTO הוא פארק פוקימון קבוע שנפתח בפברואר 2026 בתוך פארק השעשועים Yomiuriland, בגבעות בדרום־מערב טוקיו. יש שני אזורים: Pokémon Forest, יער עם מאות דמויות פוקימון בגדלים שונים בין העצים, ו־Sedge Town, עיירה עם חנויות, אוכל ופעילויות.",
-        "recommend": [
-          "לקנות כרטיס שכולל את Pokémon Forest, לא רק את העיירה.",
-          "להגיע בפתיחה: בשעות הראשונות פחות תורים בצילומים ובחנויות.",
-          "לתכנן ארוחה בפארק, ולבדוק מראש אם יש אפשרות טבעונית.",
-          "לקחת סוללה נוספת לטלפון: מצלמים הרבה."
-        ],
-        "where": [
-          {
-            "name": "תחנת Keio-Yomiuriland",
-            "note": "יוצאים ועולים לרכבל Sky Shuttle לכניסה של Yomiuriland."
-          },
-          {
-            "name": "הכניסה ל־Yomiuriland",
-            "note": "משם כ־10 דקות הליכה לכניסה של PokéPark."
-          },
-          {
-            "name": "Sedge Town",
-            "note": "העיירה: חנויות עם מוצרים בלעדיים, אוכל ופעילויות."
-          },
-          {
-            "name": "Pokémon Forest",
-            "note": "יער עם מאות פוקימונים בין העצים, לאורך שביל."
-          }
-        ],
-        "activities": [
-          {
-            "name": "Pokémon Forest",
-            "required": true,
-            "note": "היער עם מאות דמויות. לא בכל סוגי הכרטיסים, לבדוק לפני הקנייה."
-          },
-          {
-            "name": "Sedge Town",
-            "required": true,
-            "note": "העיירה עם החנויות והאוכל."
-          },
-          {
-            "name": "Yomiuriland",
-            "required": false,
-            "note": "פארק השעשועים מסביב. כרטיס נפרד."
-          }
-        ],
-        "duration": {
-          "min": "חצי יום",
-          "recommended": "יום"
-        },
-        "distances": [
-          {
-            "from": "מהמלון (שינג׳וקו)",
-            "value": "קו Keio לתחנת Keio-Yomiuriland, כ־25–30 דקות"
-          },
-          {
-            "from": "התחנה → הכניסה",
-            "value": "רכבל Sky Shuttle, כמה דקות, ועוד כ־10 דקות הליכה"
-          }
-        ],
-        "clothing": [
-          "מעיל, בערך 2°–10° בסוף ינואר",
-          "נעליים נוחות להליכה"
-        ],
-        "expect": {
-          "crowds": "עמוס מאוד, לכן הכרטיסים לתאריך מסוים.",
-          "tips": "האפליקציה הרשמית מציגה את הכרטיס בלחיצה."
-        },
-        "bestTime": "מהפתיחה",
-        "important": [
-          "מפברואר 2027 פתוח 10:00–18:00, וכרטיסי הכניסה לאזורים המוגבלים מ־9:45. דרכון לכל אחד בכניסה (לפי האתר הרשמי).",
-          "כרטיסים רק מראש, לתאריך מסוים, באתר הרשמי. לפעמים בהגרלה או בסבבים.",
-          "מחירים ב־2026 (לפי מדריכים): עיירה בלבד מכ־¥4,700, כרטיס מלא כולל היער מכ־¥14,000 לאדם.",
-          "שעות 2026 בערך 10:00–18:00, ימי סגירה משתנים. לבדוק בלוח הרשמי שהפארק פתוח ב־1.2."
-        ],
-        "weatherAlt": "הפארק בחוץ. בגשם עדיין פתוח, צריך מעיל גשם.",
-        "links": [
-          {
-            "label": "PokéPark KANTO (Go Tokyo)",
-            "url": "https://www.gotokyo.org/en/new-and-now/new-and-trending/261013/topics.html"
-          },
-          {
-            "label": "מדריך כרטיסים (Tokyo Cheapo)",
-            "url": "https://tokyocheapo.com/place/pokepark-kanto-pokemon-park-in-tokyo/"
-          }
-        ]
-      },
-      "days": [
-        "2027-02-01"
-      ]
     },
     {
       "id": "pokemon-center",
@@ -6169,136 +6063,14 @@
     },
     {
       "date": "2027-02-01",
-      "type": "explore",
+      "type": "free",
       "region": "tokyo",
-      "title": "PokéPark KANTO",
-      "points": [
-        "pokepark"
-      ],
+      "title": "יום חופשי בטוקיו",
+      "points": [],
       "lodging": "tokyo",
-      "summary": "קו Keio משינג׳וקו לתחנת Keio-Yomiuriland (כ־25 דקות), רכבל קצר לכניסה, ומשם כ־10 דקות הליכה לפארק. יום חול, פחות עמוס.",
-      "notes": "כרטיסים רק מראש ולתאריך מסוים: המכירה ל־1.2 נפתחת ב־1.12 ב־12:00 בישראל. בפברואר פתוח 10:00–18:00. להביא דרכון לכל אחד. Pikachu Week (5–17.2) לא נופל על היום הזה. לוח הפתיחה הרשמי לא נבדק, לבדוק שהפארק פתוח.",
-      "line": "הפארק של פוקימון ביומיאורילנד. כרטיסים מראש.",
-      "emoji": "⚡",
-      "path": [
-        {
-          "stop": "shinjuku-prince"
-        },
-        {
-          "go": "walk",
-          "note": "לתחנת Keio Shinjuku בצד המערבי של התחנה",
-          "m": 590,
-          "min": 8
-        },
-        {
-          "go": "train",
-          "line": "Keio Line / Keio Sagamihara Line",
-          "code": "KO",
-          "dir": "לכיוון Hashimoto",
-          "from": "Keio Shinjuku",
-          "to": "Keio-yomiuri-land",
-          "min": 30,
-          "fare": 314,
-          "fromLL": [
-            35.69045,
-            139.69913
-          ],
-          "toLL": [
-            35.63297,
-            139.51685
-          ],
-          "note": "רכבת לכיוון Hashimoto. אם היא לא עוצרת ב־Keio-yomiuri-land, מחליפים ב־Chofu לרכבת מקומית"
-        },
-        {
-          "go": "walk",
-          "note": "לתחנת הגונדולה ליד התחנה",
-          "m": 150,
-          "min": 3
-        },
-        {
-          "go": "ropeway",
-          "line": "Yomiuriland Sky Shuttle (gondola)",
-          "dir": "לכיוון Yomiuriland",
-          "from": "Keio-yomiuri-land",
-          "to": "Yomiuriland",
-          "min": 10,
-          "fare": 300,
-          "fromLL": [
-            35.6322,
-            139.51747
-          ],
-          "toLL": [
-            35.62416,
-            139.51787
-          ],
-          "note": "הלוך־חזור ¥500. ברוח חזקה עוצרת, אז יש אוטובוס מ־Yomiuriland-mae (Odakyu)"
-        },
-        {
-          "go": "walk",
-          "note": "בשטח Yomiuriland לפי השלטים ל־PokéPark",
-          "m": 310,
-          "min": 5
-        },
-        {
-          "stop": "pokepark"
-        },
-        {
-          "go": "walk",
-          "note": "חזרה לגונדולה",
-          "m": 310,
-          "min": 5
-        },
-        {
-          "go": "ropeway",
-          "line": "Yomiuriland Sky Shuttle (gondola)",
-          "dir": "לכיוון Keio-yomiuri-land",
-          "from": "Yomiuriland",
-          "to": "Keio-yomiuri-land",
-          "min": 10,
-          "fare": 300,
-          "fromLL": [
-            35.62416,
-            139.51787
-          ],
-          "toLL": [
-            35.6322,
-            139.51747
-          ]
-        },
-        {
-          "go": "walk",
-          "m": 150,
-          "min": 3
-        },
-        {
-          "go": "train",
-          "line": "Keio Line / Keio Sagamihara Line",
-          "code": "KO",
-          "dir": "לכיוון Shinjuku",
-          "from": "Keio-yomiuri-land",
-          "to": "Keio Shinjuku",
-          "min": 30,
-          "fare": 314,
-          "fromLL": [
-            35.63297,
-            139.51685
-          ],
-          "toLL": [
-            35.69045,
-            139.69913
-          ],
-          "note": "אם צריך, מחליפים ב־Chofu לרכבת מהירה לשינג׳וקו"
-        },
-        {
-          "go": "walk",
-          "note": "מהתחנה צפונה דרך מעבר תת־קרקעי",
-          "m": 590,
-          "min": 8
-        },
-        {
-          "stop": "shinjuku-prince"
-        }
-      ]
+      "summary": "יום טוקיו גמיש בשכונות, בלי תוכנית נעולה: שימוקיטזאווה לוינטג׳ וקפה, קיצ׳יג׳וג׳י ופארק אינוקשירה, או יאנאקה השקטה. מחליטים במקום לפי מזג האוויר והאנרגיה.",
+      "notes": "יום שני: הרבה מוזיאונים סגורים, אז עדיף יום שכונות. teamLab אפשרי רק אם מזמינים מראש.",
+      "planRoute": "r-setagaya"
     },
     {
       "date": "2027-02-02",
@@ -6614,20 +6386,6 @@
       "sub": "סנדאי, יאמגאטה וטוקיו"
     },
     {
-      "id": "t-pokepark",
-      "title": "לקנות כרטיסים ל־PokéPark KANTO (1.2): המכירה פתוחה מ־1.12",
-      "category": "הזמנות",
-      "status": "toclose",
-      "priority": true,
-      "notes": "ההגרלה לפברואר כבר נסגרה (1–12.11). אם נרשמתם אליה וזכיתם, צריך לשלם עד 30.11. מכירה לפי סדר הגעה לכל יום נפתחת חודשיים לפני, ב־19:00 שעון יפן. ל־1.2 זה 1.12 ב־12:00 בצהריים בישראל, ונגמר מהר. הקישור לחנות הרשמית באנגלית. האתר היפני מיועד לתושבי יפן, ולא בטוח שבחנות האנגלית יש גם מכירה כזו (לא הצלחתי לבדוק). בכניסה בודקים דרכון לכל אחד, והשם בכרטיס צריך להתאים. מחירים לפי תאריך: Trainer's Pass מ־¥7,900, Elite מ־¥14,000.",
-      "url": "https://ticket-en.pokepark-kanto.co.jp/",
-      "opens": "2026-12-01T12:00",
-      "due": "2026-12-01",
-      "short": "כרטיסים ל־PokéPark (1.2)",
-      "sub": "ההגרלה נסגרה. מכירה לפי סדר הגעה, נגמר מהר.",
-      "day": "2027-02-01"
-    },
-    {
       "id": "t-teamlab",
       "title": "אם בוחרים מסלול teamLab: לקנות כרטיסים מראש",
       "category": "הזמנות",
@@ -6836,19 +6594,6 @@
       "notes": "אופציה ליום הגיבוי. לבדוק שהסירות פועלות בסוף ינואר."
     },
     {
-      "id": "a-pokepark",
-      "name": "PokéPark KANTO",
-      "region": "tokyo",
-      "point": "pokepark",
-      "date": "2027-02-01",
-      "booking": "required",
-      "status": "toclose",
-      "url": "https://ticket-en.pokepark-kanto.co.jp/",
-      "notes": "כרטיסים רק מראש. Trainer's Pass מ־¥7,900, Elite מ־¥14,000, לפי תאריך. דרכון לכל אחד בכניסה. בפברואר פתוח 10:00–18:00.",
-      "opens": "2026-12-01T12:00",
-      "opensNote": "19:00 שעון יפן. ההגרלה לפברואר כבר נסגרה"
-    },
-    {
       "id": "a-teamlab",
       "name": "teamLab Borderless או Planets",
       "region": "tokyo",
@@ -7004,13 +6749,6 @@
         "label": "אטרקציות",
         "budget": null,
         "items": [
-          {
-            "label": "PokéPark KANTO לשניים (כרטיס עם היער, משוער)",
-            "amount": 28000,
-            "currency": "JPY",
-            "status": "planning",
-            "approx": true
-          },
           {
             "label": "teamLab לשניים",
             "amount": null,
